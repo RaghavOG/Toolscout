@@ -11,7 +11,7 @@ import sys
 import types
 from pathlib import Path
 
-from toolscout.scanner import file_hash
+from toolscout.scanner import code_hash
 
 
 def run(request: dict):
@@ -19,7 +19,7 @@ def run(request: dict):
     path = root / request["file"]
     data = path.read_bytes()
     # Check and run the same bytes, so the file cannot change in between.
-    if file_hash(data) != request["hash"]:
+    if code_hash(data) != request["hash"]:
         raise RuntimeError("code changed since approval")
     name = ".".join(Path(request["file"]).with_suffix("").parts)
     module = types.ModuleType(name)

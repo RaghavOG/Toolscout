@@ -1,10 +1,9 @@
 """The tool list file (toolscout.tools.json): what exists and what you approved."""
 
 import json
-import re
 from pathlib import Path
 
-from toolscout.scanner import file_hash, scan
+from toolscout.scanner import code_hash, scan
 
 MANIFEST = "toolscout.tools.json"
 
@@ -23,23 +22,42 @@ def save(root: Path, tools: dict) -> None:
     (root / MANIFEST).write_text(text, encoding="utf-8")
 
 
-def sync(root: Path) -> dict:
-    """Compare the code with the tool list. New or changed tools need approval."""
+def sync(root: Path, check: bool = False) -> dict:
+    """Compare the code with the tool list. With check=True nothing is written."""
     old = load(root)
     found, problems = scan(root)
-    report = {"new": [], "changed": [], "removed": [], "problems": problems}
+    report = {"new": [], "changed": [], "described": [], "removed": [], "disabled": [],
+              "problems": [f"{where}: {why}" for where, why in problems.items()]}
     tools = {}
     for tool_id, entry in found.items():
         before = old.get(tool_id)
-        if before and all(before.get(key) == value for key, value in entry.items()):
-            tools[tool_id] = before
+        if before is None:
+            report["new"].append(tool_id)
+            tools[tool_id] = {**entry, "status": "pending"}
             continue
-        report["changed" if before else "new"].append(tool_id)
-        # A blocked tool stays blocked when its code changes.
-        status = "blocked" if before and before["status"] == "blocked" else "pending"
+        different = {key for key, value in entry.items() if before.get(key) != value}
+        status = before["status"]
+        if different - {"description"}:
+            report["changed"].append(tool_id)
+            # A blocked tool stays blocked when its code changes.
+            status = "blocked" if status == "blocked" else "pending"
+        elif different:
+            report["described"].append(tool_id)
         tools[tool_id] = {**entry, "status": status}
-    report["removed"] = sorted(set(old) - set(found))
-    save(root, tools)
+    for tool_id in sorted(set(old) - set(found)):
+        before = old[tool_id]
+        # A broken file is not a deleted one: keep the entry, but switch it off.
+        broken = tool_id in problems or before["file"] in problems or (
+            set(before.get("dependencies", {})) & set(problems))
+        if broken:
+            report["disabled"].append(tool_id)
+            status = "blocked" if before["status"] == "blocked" else "pending"
+            tools[tool_id] = {**before, "status": status}
+        else:
+            report["removed"].append(tool_id)
+    if not check:
+        save(root, tools)
+    report["stale"] = tools != old
     return report
 
 
@@ -56,29 +74,14 @@ def approved(root: Path, tool_id: str) -> dict:
     entry = load(root).get(tool_id)
     if entry is None or entry["status"] != "approved":
         raise ToolError(f"Tool not available: {tool_id}")
-    path = root / entry["file"]
-    if not path.is_file() or file_hash(path.read_bytes()) != entry["hash"]:
-        raise ToolError(f"Tool code changed since approval, run sync: {tool_id}")
+    for file, expected in {entry["file"]: entry["hash"], **entry.get("dependencies", {})}.items():
+        try:
+            current = code_hash((root / file).read_bytes())
+        except (OSError, SyntaxError, ValueError):
+            current = None
+        if current != expected:
+            raise ToolError(f"Tool code changed since approval, run sync: {tool_id}")
     return entry
-
-
-def search(root: Path, query: str, limit: int = 5) -> list[dict]:
-    """Simple word matching. Week 2 replaces this with keyword + vector search."""
-    wanted = _words(query)
-    scored = []
-    for tool_id, entry in load(root).items():
-        if entry["status"] != "approved":
-            continue
-        score = len(wanted & _words(f"{tool_id} {entry['description']}"))
-        if score:
-            scored.append((-score, tool_id, entry["description"].split("\n")[0]))
-    return [{"id": i, "description": d} for _, i, d in sorted(scored)[: max(1, min(limit, 20))]]
-
-
-def _words(text: str) -> set[str]:
-    words = re.findall(r"[a-z0-9]+", text.lower())
-    # Drop a plural "s" so "orders" matches "order".
-    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words}
 
 
 def check_arguments(schema: dict, arguments: dict) -> None:

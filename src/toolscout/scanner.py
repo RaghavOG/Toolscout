@@ -12,49 +12,94 @@ class ScanError(Exception):
     pass
 
 
-def file_hash(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+def code_hash(data: bytes) -> str:
+    """Hash what the code does: comments, layout and tool descriptions are ignored."""
+    tree = ast.parse(data)
+    names = _tool_names(tree)
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and _marker(node, names):
+            if ast.get_docstring(node) is not None:
+                node.body = node.body[1:]
+    return hashlib.sha256(ast.dump(tree).encode()).hexdigest()
 
 
-def scan(root: Path) -> tuple[dict, list[str]]:
-    """Return tools by id, plus a list of problems."""
+def scan(root: Path) -> tuple[dict, dict]:
+    """Return tools by id, plus problems keyed by file path or tool id."""
     tools: dict = {}
-    problems: list[str] = []
+    problems: dict = {}
     for path in sorted(root.rglob("*.py")):
         relative = path.relative_to(root)
         if SKIP & set(relative.parts):
             continue
-        data = path.read_bytes()
+        name = relative.as_posix()
         try:
+            data = path.read_bytes()
             tree = ast.parse(data)
-        except (SyntaxError, ValueError) as error:
-            problems.append(f"{relative.as_posix()}: cannot parse ({error})")
+        except (OSError, SyntaxError, ValueError) as error:
+            problems[name] = f"cannot read or parse ({error})"
             continue
         names = _tool_names(tree)
         if not names:
             continue
-        for node in tree.body:
-            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                continue
-            marker = _marker(node, names)
-            if marker is None:
-                continue
+        functions = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        marked = [(n, m) for n in functions if (m := _marker(n, names)) is not None]
+        if not marked:
+            continue
+        try:
+            dependencies = _dependencies(root, path)
+        except (OSError, SyntaxError, ValueError) as error:
+            problems[name] = f"a file it imports cannot be parsed ({error})"
+            continue
+        for node, marker in marked:
             tool_id = f"{'.'.join(relative.with_suffix('').parts)}:{node.name}"
             try:
                 schema = _schema(node)
             except ScanError as error:
-                problems.append(f"{tool_id}: {error}")
+                problems[tool_id] = str(error)
                 continue
             tools[tool_id] = {
-                "file": relative.as_posix(),
+                "file": name,
                 "function": node.name,
                 "description": ast.get_docstring(node) or "",
                 "parameters": schema,
                 "writes": marker["writes"],
-                # Any edit to the file sends the tool back to review.
-                "hash": file_hash(data),
+                "hash": code_hash(data),
+                "dependencies": dependencies,
             }
     return tools, problems
+
+
+def _dependencies(root: Path, start: Path) -> dict:
+    """Hashes of the project files this file imports, directly or indirectly."""
+    seen: dict = {}
+    queue = [start]
+    while queue:
+        path = queue.pop()
+        for found in _imported_files(root, path):
+            key = found.relative_to(root).as_posix()
+            if found != start and key not in seen:
+                seen[key] = code_hash(found.read_bytes())
+                queue.append(found)
+    return dict(sorted(seen.items()))
+
+
+def _imported_files(root: Path, path: Path):
+    modules: list[list[str]] = []
+    package = list(path.relative_to(root).parts[:-1])
+    for node in ast.walk(ast.parse(path.read_bytes())):
+        if isinstance(node, ast.Import):
+            modules += [alias.name.split(".") for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            base = package[: len(package) - node.level + 1] if node.level else []
+            base = base + (node.module.split(".") if node.module else [])
+            modules.append(base)
+            modules += [base + [alias.name] for alias in node.names]
+    for parts in modules:
+        for end in range(1, len(parts) + 1):
+            target = root.joinpath(*parts[:end])
+            for candidate in (target.parent / f"{target.name}.py", target / "__init__.py"):
+                if candidate.is_file() and not SKIP & set(candidate.relative_to(root).parts):
+                    yield candidate
 
 
 def _tool_names(tree: ast.Module) -> set[str]:
