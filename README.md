@@ -41,7 +41,7 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 | `sdk.py` | `@tool` labels a function |
 | `scanner.py` | Reads source code (without running it) and builds each parameter schema |
 | `registry.py` | `toolscout.tools.json`: approval and change detection |
-| `index.py` | BM25 keyword search plus optional vectors, merged with Reciprocal Rank Fusion |
+| `index.py` | Vector search when switched on, BM25 keywords otherwise |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
 | `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool` |
 | `runner.py` | Checks approval, code hash and arguments |
@@ -49,7 +49,7 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 
 ## Limits today
 
-- Search quality has not been measured yet (week 3).
+- Search quality is modest: see `benchmarks/results_v2.md`. Adding example requests to docstrings helps.
 - Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
 - `writes=True` tools cannot be called; per-call approval is week 5.
 - The tool does not detect writes itself: it trusts the `writes` label until week 4.

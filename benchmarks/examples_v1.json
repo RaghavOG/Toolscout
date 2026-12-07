@@ -1,0 +1,2502 @@
+{
+ "bench:archive_api_key": [
+  "Can you hide this API key without deleting it?",
+  "I want to archive this key instead of removing it.",
+  "Please conceal this API key without deleting its details."
+ ],
+ "bench:archive_appointment": [
+  "Please hide this appointment without deleting it.",
+  "Can you archive this appointment instead of canceling it?",
+  "I\u2019d like to make this appointment invisible but keep it on record."
+ ],
+ "bench:archive_appointment_slot": [
+  "Conceal an appointment slot without deleting it.",
+  "Hide an appointment slot but keep it in the system.",
+  "Store away an appointment slot instead of removing it."
+ ],
+ "bench:archive_audit_log": [
+  "Please hide an audit log instead of deleting it.",
+  "I want to archive an audit log for later use.",
+  "Can you help me store an audit log without losing it?"
+ ],
+ "bench:archive_coupon": [
+  "Hide this coupon, but do not delete it.",
+  "Can you archive this coupon instead of tossing it?",
+  "Please keep this coupon on record and just hide it."
+ ],
+ "bench:archive_coupon_batch": [
+  "Conceal a coupon batch without deleting it.",
+  "Archive the coupon batch for future reference.",
+  "Hide the coupon batch but keep it stored."
+ ],
+ "bench:archive_customer": [
+  "I need to hide this customer without deleting them.",
+  "Can you archive this customer instead of removing them?",
+  "Please conceal this customer record without deletion."
+ ],
+ "bench:archive_customer_address": [
+  "Hide this customer address instead of deleting it.",
+  "Can you archive this address for the customer?",
+  "Please store this customer address away without deleting."
+ ],
+ "bench:archive_document": [
+  "Hide this document without deleting it.",
+  "Can you archive this document instead of discarding it?",
+  "Please make this document less visible but keep it on record."
+ ],
+ "bench:archive_document_version": [
+  "Conceal this document version without deleting it.",
+  "Archive the document version for later.",
+  "Hide the specified document version temporarily."
+ ],
+ "bench:archive_email_template": [
+  "Hide this email template without deleting it.",
+  "Can you archive the email template for future use?",
+  "I need to conceal an email template instead of deleting it."
+ ],
+ "bench:archive_employee": [
+  "Can you conceal this employee profile without deleting it?",
+  "I want to archive this employee without removing their record.",
+  "Please hide this employee without deleting their data."
+ ],
+ "bench:archive_employee_salary": [
+  "Hide this employee's salary record without deleting it.",
+  "Archive the salary data for this individual.",
+  "Please store this salary record away instead of deleting it."
+ ],
+ "bench:archive_gift_card": [
+  "Hide gift card number 1213 without deleting it.",
+  "Can you store this gift card without erasing it?",
+  "I want to archive gift card ID 1415."
+ ],
+ "bench:archive_invoice": [
+  "Hide this invoice, but don\u2019t delete it.",
+  "Can you archive this invoice without erasing it?",
+  "Please keep this invoice on file but make it invisible."
+ ],
+ "bench:archive_invoice_line": [
+  "Hide invoice line 141 without deleting it.",
+  "Archive invoice line ID 202.",
+  "I want to make invoice line 303 hidden."
+ ],
+ "bench:archive_leave_balance": [
+  "Hide this leave balance record instead of deleting it.",
+  "Archive the leave balance data of this worker.",
+  "Store this leave balance entry away without removal."
+ ],
+ "bench:archive_leave_request": [
+  "Hide this leave request without deleting it.",
+  "Can you archive this request instead of discarding it?",
+  "Please make this leave request invisible but keep it on file."
+ ],
+ "bench:archive_order": [
+  "Can you conceal this order without removing it?",
+  "Please hide this order; do not delete it.",
+  "I want to archive this order instead of deleting it."
+ ],
+ "bench:archive_order_item": [
+  "Hide order item 321 without deleting it.",
+  "Archive order item ID 654.",
+  "I want to make order item 987 hidden."
+ ],
+ "bench:archive_payment": [
+  "Hide this payment record but do not delete it.",
+  "Please archive this payment without removing it.",
+  "I need to make this payment invisible without erasing it."
+ ],
+ "bench:archive_payment_method": [
+  "How can I hide a payment method without deleting it?",
+  "I'd like to archive a payment method for later.",
+  "Can you help me make a payment method inactive?"
+ ],
+ "bench:archive_product": [
+  "Hide this product without erasing it.",
+  "Please archive this product and don\u2019t delete it.",
+  "I want to make this product less visible but keep it."
+ ],
+ "bench:archive_product_category": [
+  "Can you hide a certain product category for now?",
+  "I need to temporarily remove a product category without deleting it.",
+  "Please archive a product category instead of removing it completely."
+ ],
+ "bench:archive_project": [
+  "Hide this project without deleting any details.",
+  "Please archive this project instead of removing it.",
+  "I want to make this project less visible but maintain its info."
+ ],
+ "bench:archive_project_milestone": [
+  "Hide a project milestone without deletion.",
+  "Store away milestone id 54321, please.",
+  "Conceal this project milestone from the view."
+ ],
+ "bench:archive_return_request": [
+  "Hide return request number 789.",
+  "Can you archive this return request instead of deleting it?",
+  "I need to store return request 1010 without removing it."
+ ],
+ "bench:archive_review": [
+  "Can you hide this review without deleting it?",
+  "I want to archive this review instead of removing it.",
+  "Please make this review less visible without throwing it away."
+ ],
+ "bench:archive_review_reply": [
+  "Hide this review reply instead of deleting it.",
+  "Could you archive the review reply for later?",
+  "I want to store this review reply without removing it."
+ ],
+ "bench:archive_shipment": [
+  "Can you conceal this shipment without throwing it away?",
+  "Please archive this shipment instead of deleting it.",
+  "I want to hide this shipment from view, not delete it."
+ ],
+ "bench:archive_shipment_label": [
+  "Hide a shipment label without actually deleting it.",
+  "Can you archive this shipment label?",
+  "Please make this shipment label inactive for now."
+ ],
+ "bench:archive_subscription": [
+  "Can you hide this subscription without deleting it?",
+  "Please archive this subscription instead of canceling it.",
+  "I\u2019d like to make this subscription less visible but keep it."
+ ],
+ "bench:archive_subscription_plan": [
+  "Can I hide a subscription plan without deleting it?",
+  "I need to archive a subscription plan for future reference.",
+  "Please assist me in marking a subscription plan as inactive."
+ ],
+ "bench:archive_supplier": [
+  "Hide this supplier without deleting their info.",
+  "Please archive this supplier but do not remove it.",
+  "I need to conceal this supplier profile instead of erasing it."
+ ],
+ "bench:archive_supplier_contract": [
+  "Hide supplier contract ID 101 without deleting it.",
+  "Please archive contract number 202.",
+  "I want to conceal contract ID 303."
+ ],
+ "bench:archive_support_ticket": [
+  "I need to hide this support ticket without deletion.",
+  "Can you archive this ticket instead of removing it?",
+  "Please make this support ticket invisible without deleting it."
+ ],
+ "bench:archive_task": [
+  "Can you hide this task without erasing it?",
+  "Please archive this task but do not delete it.",
+  "I need to make this task invisible while keeping it on file."
+ ],
+ "bench:archive_task_label": [
+  "Hide this task label for now.",
+  "Archive a task label without deleting it.",
+  "Store this task label away temporarily."
+ ],
+ "bench:archive_tax_rate": [
+  "Can you hide this tax rate instead of deleting it?",
+  "I want to archive this tax rate.",
+  "Please set this tax rate to be archived."
+ ],
+ "bench:archive_ticket_comment": [
+  "Hide a ticket comment without deleting it.",
+  "Conceal the ticket comment for later viewing.",
+  "Archive the ticket comment while keeping it accessible."
+ ],
+ "bench:archive_user_role": [
+  "Can you conceal a user role without removing it?",
+  "Please hide a user role for future reference.",
+  "I need to archive a user role instead of deleting it."
+ ],
+ "bench:archive_warehouse": [
+  "Can you hide this warehouse without deleting its details?",
+  "Please archive this warehouse instead of removing it.",
+  "I want to make this warehouse less visible without erasing it."
+ ],
+ "bench:archive_warehouse_shelf": [
+  "Hide shelf ID 123 without deleting it.",
+  "Please archive warehouse shelf number 456.",
+  "I want to conceal the shelf with ID 789."
+ ],
+ "bench:archive_webhook": [
+  "Hide this webhook without deleting it.",
+  "Please archive this webhook instead of removing it.",
+  "I\u2019d like to make this webhook less visible without erasing it."
+ ],
+ "bench:archive_webhook_delivery": [
+  "Hide a webhook delivery instead of deleting it.",
+  "I want to archive a webhook delivery record.",
+  "Can you store a webhook delivery without losing it?"
+ ],
+ "bench:count_api_key": [
+  "Count the number of API keys we have issued.",
+  "How many API key records exist?",
+  "Can you provide a total for the API keys?"
+ ],
+ "bench:count_appointment": [
+  "How many appointments are scheduled?",
+  "Can you count all the appointment records?",
+  "What\u2019s the total appointment count?"
+ ],
+ "bench:count_appointment_slot": [
+  "How many appointment slots do I have?",
+  "Count all my appointment slot entries.",
+  "Get the total number of appointment slots."
+ ],
+ "bench:count_audit_log": [
+  "Tell me the number of records in my audit log.",
+  "How many entries are in the audit log?",
+  "I need a count of all audit log records."
+ ],
+ "bench:count_coupon": [
+  "How many coupon records do we have?",
+  "Count the total coupons issued so far.",
+  "What's the tally of coupon entries?"
+ ],
+ "bench:count_coupon_batch": [
+  "Get the total number of coupon batches.",
+  "Count how many coupon batch records exist.",
+  "Determine the number of coupon batches present."
+ ],
+ "bench:count_customer": [
+  "What is the total number of customers in the database?",
+  "Can you give me a count of all customer records?",
+  "How many customer profiles do we currently have?"
+ ],
+ "bench:count_customer_address": [
+  "How many customer address records do we have?",
+  "Count the total customer addresses available.",
+  "Can you tell me the number of customer addresses?"
+ ],
+ "bench:count_document": [
+  "What\u2019s the total count of documents stored?",
+  "Please count all document records in the database.",
+  "How many documents do we have on file?"
+ ],
+ "bench:count_document_version": [
+  "How many document versions are there?",
+  "Count all the existing document versions.",
+  "Tell me the number of document version records."
+ ],
+ "bench:count_email_template": [
+  "How many email templates exist?",
+  "Can you count the email template records?",
+  "I'd like to know the total number of email templates."
+ ],
+ "bench:count_employee": [
+  "What\u2019s the total number of employees on file?",
+  "Can you tell me how many staff members we have?",
+  "Count the employee records in the system."
+ ],
+ "bench:count_employee_salary": [
+  "How many employee salary records do we have?",
+  "Count all the salary entries for our staff.",
+  "Tell me the total number of salary records."
+ ],
+ "bench:count_gift_card": [
+  "How many gift cards do I have?",
+  "Can you tell me the total count of gift cards?",
+  "Show me the number of gift card records in the system."
+ ],
+ "bench:count_invoice": [
+  "Tell me the number of invoices recorded.",
+  "How many invoice entries exist?",
+  "Count all the invoices for me."
+ ],
+ "bench:count_invoice_line": [
+  "How many invoice lines do I have?",
+  "Count my invoice line records for me.",
+  "Get the total number of invoice lines."
+ ],
+ "bench:count_leave_balance": [
+  "How many leave balance records exist?",
+  "Count all the leave entries for our employees.",
+  "Tell me the total number of leave balance records."
+ ],
+ "bench:count_leave_request": [
+  "How many leave requests have been made?",
+  "Please count the total number of leave applications.",
+  "What\u2019s the total count of leave requests?"
+ ],
+ "bench:count_order": [
+  "How many order records do we have?",
+  "Can you count the total number of orders?",
+  "What's the total count of order entries?"
+ ],
+ "bench:count_order_item": [
+  "How many order items do I have?",
+  "Count my order item records for me.",
+  "Get the total number of order items."
+ ],
+ "bench:count_payment": [
+  "How many payment records are in the database?",
+  "Can you tally up the total number of payments?",
+  "Count all payment transactions, please."
+ ],
+ "bench:count_payment_method": [
+  "How many payment method records do I have?",
+  "Can you count the total payment methods for me?",
+  "I need the number of payment method entries."
+ ],
+ "bench:count_product": [
+  "How many products are listed in the inventory?",
+  "Please count the total number of products we have.",
+  "Can you provide a tally of product records?"
+ ],
+ "bench:count_product_category": [
+  "How many records do we have in this product category?",
+  "Count the number of entries for a specific product category.",
+  "I need the total count of products in this category."
+ ],
+ "bench:count_project": [
+  "Count the total number of projects we are handling.",
+  "Can you provide a tally of all active projects?",
+  "How many projects are in the records?"
+ ],
+ "bench:count_project_milestone": [
+  "Count how many project milestones exist.",
+  "Get the total number of project milestones.",
+  "How many milestones do I have recorded?"
+ ],
+ "bench:count_return_request": [
+  "How many return requests do I have?",
+  "Can you give me a count of all my return requests?",
+  "Tell me the total number of return requests."
+ ],
+ "bench:count_review": [
+  "How many reviews have been submitted?",
+  "Count the total number of reviews we received.",
+  "What\u2019s the overall count of review entries?"
+ ],
+ "bench:count_review_reply": [
+  "How many review replies do we have on record?",
+  "Count all the review response entries.",
+  "Give me the total number of review replies."
+ ],
+ "bench:count_shipment": [
+  "Count the number of shipment records we have.",
+  "How many shipments are recorded in the system?",
+  "What\u2019s the total shipment count?"
+ ],
+ "bench:count_shipment_label": [
+  "How many shipment labels do we have?",
+  "Please count the total records of shipment labels.",
+  "I need to know the quantity of shipment labels in our system."
+ ],
+ "bench:count_subscription": [
+  "What is the total number of subscriptions?",
+  "Count how many active subscriptions we currently have.",
+  "Can you provide a list of subscription counts?"
+ ],
+ "bench:count_subscription_plan": [
+  "How many subscription plans do I have in total?",
+  "Can you count the subscription plan records for me?",
+  "I need the total number of subscription plans."
+ ],
+ "bench:count_supplier": [
+  "What is the total number of suppliers in our system?",
+  "Can you provide a count of all supplier records?",
+  "How many suppliers do we have listed?"
+ ],
+ "bench:count_supplier_contract": [
+  "How many supplier contracts do we have?",
+  "Count the total records of supplier contracts.",
+  "Give me the number of supplier contract documents."
+ ],
+ "bench:count_support_ticket": [
+  "How many support tickets are open?",
+  "Can you count the total support requests?",
+  "Give me a count of all support tickets, please."
+ ],
+ "bench:count_task": [
+  "How many tasks are currently assigned?",
+  "Can you give me a count of all task records?",
+  "What's the total number of tasks in the system?"
+ ],
+ "bench:count_task_label": [
+  "How many task labels do I have?",
+  "Count the total number of task labels.",
+  "Tell me the number of task label records."
+ ],
+ "bench:count_tax_rate": [
+  "How many tax rate records are there?",
+  "Can you tell me the total count of tax rates?",
+  "I need to know the number of tax rate records in the system."
+ ],
+ "bench:count_ticket_comment": [
+  "Count the number of ticket comments.",
+  "Get the total comment records for tickets.",
+  "Determine how many comments have been made on tickets."
+ ],
+ "bench:count_user_role": [
+  "How many user roles are there?",
+  "Can you tally the number of user role records?",
+  "I'd like to know the count of user roles present."
+ ],
+ "bench:count_warehouse": [
+  "How many warehouses are registered?",
+  "Can you tally the total number of warehouses?",
+  "Count all warehouse records available."
+ ],
+ "bench:count_warehouse_shelf": [
+  "How many warehouse shelves do we have?",
+  "Count the total number of shelves in the inventory.",
+  "Give me the number of shelf records currently available."
+ ],
+ "bench:count_webhook": [
+  "What\u2019s the total number of webhooks created?",
+  "Can you count all the webhook records?",
+  "How many webhooks are currently set up?"
+ ],
+ "bench:count_webhook_delivery": [
+  "How many webhook deliveries do I have?",
+  "Count the records of webhook deliveries.",
+  "I need a total of all webhook delivery entries."
+ ],
+ "bench:create_api_key": [
+  "I need to generate a new API key.",
+  "Create a new API key for me.",
+  "Help me to set up a new API key."
+ ],
+ "bench:create_appointment": [
+  "Schedule a new appointment in the system.",
+  "I want to create an appointment record.",
+  "Help me set up a new appointment."
+ ],
+ "bench:create_appointment_slot": [
+  "Schedule a new appointment slot.",
+  "I want to create a new time slot for appointments.",
+  "Help me set up a new appointment slot."
+ ],
+ "bench:create_audit_log": [
+  "I need to create a new audit log.",
+  "Can you help me set up an audit log?",
+  "Please generate a fresh audit log for me."
+ ],
+ "bench:create_coupon": [
+  "I want to create a new coupon.",
+  "Help me set up a coupon for the sale.",
+  "Can you initiate a coupon creation process?"
+ ],
+ "bench:create_coupon_batch": [
+  "Help me create a new batch of coupons.",
+  "I want to generate a fresh coupon batch.",
+  "Can you assist me in adding a new coupon batch?"
+ ],
+ "bench:create_customer": [
+  "I want to add a new customer to the system.",
+  "Help me register a new customer.",
+  "Set up a profile for a customer named A."
+ ],
+ "bench:create_customer_address": [
+  "Add a new address for a customer.",
+  "Create a customer address record.",
+  "I need to enter a new address for a customer."
+ ],
+ "bench:create_document": [
+  "Help me create a new document.",
+  "I want to generate a document.",
+  "Please set up a document for me."
+ ],
+ "bench:create_document_version": [
+  "Make a new version of the document.",
+  "Create a fresh document version.",
+  "Add a new version for this document."
+ ],
+ "bench:create_email_template": [
+  "I want to set up a new email template.",
+  "Can you help me create an email template?",
+  "Please create a fresh email template for me."
+ ],
+ "bench:create_employee": [
+  "I want to add a new employee to the database.",
+  "Please create a profile for a new staff member.",
+  "Can you help me onboard a new employee?"
+ ],
+ "bench:create_employee_salary": [
+  "Add a new salary for an employee.",
+  "I need to create a salary entry for a staff member.",
+  "Input a fresh employee salary record."
+ ],
+ "bench:create_gift_card": [
+  "I want to create a new gift card.",
+  "Help me generate a gift card for a friend.",
+  "Can you assist in issuing a new gift card?"
+ ],
+ "bench:create_invoice": [
+  "I want to generate a new invoice.",
+  "Help me issue an invoice for the last order.",
+  "Set up an invoice for customer Z."
+ ],
+ "bench:create_invoice_line": [
+  "Add a new invoice line to the list.",
+  "I want to create an invoice line.",
+  "Make a new entry for an invoice line."
+ ],
+ "bench:create_leave_balance": [
+  "Add a new leave balance for an employee.",
+  "I need to create a leave record for my staff.",
+  "Insert a fresh leave balance entry."
+ ],
+ "bench:create_leave_request": [
+  "I need to submit a new leave request.",
+  "Please create a leave application for me.",
+  "Can you help me file a new leave request?"
+ ],
+ "bench:create_order": [
+  "I want to place a new order.",
+  "Help me create an order for item X.",
+  "Set up a new order for customer Y."
+ ],
+ "bench:create_order_item": [
+  "Add a new order item to the list.",
+  "I want to create an order item.",
+  "Make a new entry for order item."
+ ],
+ "bench:create_payment": [
+  "I want to initiate a new payment.",
+  "Help me set up a payment for invoice 404.",
+  "Can you create a payment for this order?"
+ ],
+ "bench:create_payment_method": [
+  "Help me set up a new payment method.",
+  "I want to create a new way to accept payments.",
+  "Can you assist in generating a new payment method?"
+ ],
+ "bench:create_product": [
+  "I want to add a new product to the inventory.",
+  "Help me set up a product for sale.",
+  "Create a new product for the catalog."
+ ],
+ "bench:create_product_category": [
+  "Add a new category for products.",
+  "I need to create a product category record.",
+  "Can you help me set up a new product category?"
+ ],
+ "bench:create_project": [
+  "Create a new project record.",
+  "I want to initiate a new project.",
+  "Help me set up a new project in the system."
+ ],
+ "bench:create_project_milestone": [
+  "Add a new milestone to my project.",
+  "Create a milestone for the upcoming phase.",
+  "Insert a new project milestone record."
+ ],
+ "bench:create_report_schedule": [
+  "I want to establish a new report schedule.",
+  "Can you help me generate a report schedule?",
+  "Please create a new schedule for generating reports."
+ ],
+ "bench:create_return_request": [
+  "I want to initiate a new return request.",
+  "Help me create a return request for my item.",
+  "Can you assist in setting up a new return request?"
+ ],
+ "bench:create_review": [
+  "Create a new review in the system.",
+  "I want to add a review record.",
+  "Help me write and submit a new review."
+ ],
+ "bench:create_review_reply": [
+  "Add a new reply to the review.",
+  "I want to create a response for the review.",
+  "Help me compose a new review reply."
+ ],
+ "bench:create_shipment": [
+  "I want to create a new shipment today.",
+  "Help me set up a shipment for this package.",
+  "Can we start a shipment process for these items?"
+ ],
+ "bench:create_shipment_label": [
+  "Help me create a new shipment label.",
+  "I need to generate a shipment label for a package.",
+  "Can you set up a new shipment label for me?"
+ ],
+ "bench:create_subscription": [
+  "I want to start a new subscription.",
+  "Help me set up a subscription for this service.",
+  "Can you initiate a subscription process?"
+ ],
+ "bench:create_subscription_plan": [
+  "I want to create a new subscription plan.",
+  "Help me set up a fresh subscription plan.",
+  "Can you assist me in adding a new subscription plan?"
+ ],
+ "bench:create_supplier": [
+  "Add a new supplier to the database.",
+  "I want to create a supplier record.",
+  "Can you help me set up a new supplier?"
+ ],
+ "bench:create_supplier_contract": [
+  "Draft a new supplier contract.",
+  "I need to create a fresh contract with our supplier.",
+  "Set up a new supplier agreement, please."
+ ],
+ "bench:create_support_ticket": [
+  "I need to open a new support ticket.",
+  "Please create a new ticket for me.",
+  "Can you help me submit a support request?"
+ ],
+ "bench:create_task": [
+  "I want to add a new task.",
+  "Please create a task for me.",
+  "Help me to set up a new task."
+ ],
+ "bench:create_task_label": [
+  "Add a new label for a task.",
+  "Create a fresh task label entry.",
+  "Insert a new task label into the system."
+ ],
+ "bench:create_tax_rate": [
+  "I need to establish a new tax rate.",
+  "Can you help me set up a tax rate?",
+  "Please generate a new tax rate record."
+ ],
+ "bench:create_ticket_comment": [
+  "Add a new comment to a ticket.",
+  "Post a comment for a specific ticket.",
+  "Create a comment on the ticket."
+ ],
+ "bench:create_user_role": [
+  "I need to create a new user role.",
+  "Can you help me set up a user role?",
+  "Please generate a new user role record."
+ ],
+ "bench:create_warehouse": [
+  "I need to set up a new warehouse.",
+  "Please create a new warehouse in the system.",
+  "Can you help me add a new storage facility?"
+ ],
+ "bench:create_warehouse_shelf": [
+  "Add a new shelf to the warehouse inventory.",
+  "I need to create a shelf for storing items.",
+  "Set up a new warehouse shelf, please."
+ ],
+ "bench:create_webhook": [
+  "Help me create a new webhook.",
+  "I want to generate a new webhook.",
+  "Please set up a webhook for me."
+ ],
+ "bench:create_webhook_delivery": [
+  "I want to make a new webhook delivery.",
+  "Please create a webhook delivery for me.",
+  "Can you set up a fresh webhook delivery?"
+ ],
+ "bench:delete_api_key": [
+  "Permanently delete API key ID 2222.",
+  "Remove API key number 2323 for good.",
+  "I need to erase API key with ID 2424."
+ ],
+ "bench:delete_appointment": [
+  "Permanently remove appointment ID 29.",
+  "Can you delete appointment number 4 from the records?",
+  "I want to eliminate the appointment linked to ID 18."
+ ],
+ "bench:delete_appointment_slot": [
+  "Permanently delete this appointment slot.",
+  "Can you remove the appointment slot completely?",
+  "I want to erase this appointment slot from the records."
+ ],
+ "bench:delete_audit_log": [
+  "Remove a specific audit log permanently.",
+  "I need to delete an audit log entirely.",
+  "Can you erase the audit log from the system?"
+ ],
+ "bench:delete_coupon": [
+  "Permanently remove coupon ID 808.",
+  "Delete the record for coupon number 909.",
+  "Can you erase coupon ID 1010 entirely?"
+ ],
+ "bench:delete_coupon_batch": [
+  "Remove a coupon batch permanently.",
+  "Erase the coupon batch from the system.",
+  "Delete the selected coupon batch for good."
+ ],
+ "bench:delete_customer": [
+  "Permanently delete customer ID 4647.",
+  "I want to remove customer number 4849.",
+  "Can you erase customer 5051 from the records?"
+ ],
+ "bench:delete_customer_address": [
+  "Permanently remove this customer address.",
+  "Can you delete this customer address for me?",
+  "Erase the customer address from the records."
+ ],
+ "bench:delete_document": [
+  "Permanently delete document ID 1313.",
+  "Remove document number 1414 for good.",
+  "I need to erase document with ID 1515."
+ ],
+ "bench:delete_document_version": [
+  "Permanently delete this document version.",
+  "Remove the document version completely.",
+  "Erase this version of the document."
+ ],
+ "bench:delete_email_template": [
+  "Permanently remove this email template.",
+  "Can you delete the selected email template?",
+  "I want to erase an email template completely."
+ ],
+ "bench:delete_employee": [
+  "Permanently remove employee ID 101.",
+  "Can you delete employee number 202?",
+  "Please eliminate employee with ID 303 from the system."
+ ],
+ "bench:delete_employee_salary": [
+  "Remove the salary record for this employee permanently.",
+  "I want to delete an employee's salary data.",
+  "Permanently erase the salary entry for an individual."
+ ],
+ "bench:delete_gift_card": [
+  "Permanently delete gift card number 909.",
+  "I want to remove this gift card from my account.",
+  "Can you erase gift card ID 1011?"
+ ],
+ "bench:delete_invoice": [
+  "Permanently delete the invoice with number 252627.",
+  "I want to erase invoice ID 282930.",
+  "Can you remove invoice 313233 from the records?"
+ ],
+ "bench:delete_invoice_line": [
+  "Permanently remove invoice line 131.",
+  "Delete the invoice line with ID 202.",
+  "I want to get rid of invoice line 303."
+ ],
+ "bench:delete_leave_balance": [
+  "Permanently remove this leave balance record.",
+  "I want to erase a leave balance entry.",
+  "Delete this employee's leave balance data for good."
+ ],
+ "bench:delete_leave_request": [
+  "Permanently delete leave request ID 001.",
+  "Can you remove leave request number 002?",
+  "Please eliminate leave request ID 003 from the system."
+ ],
+ "bench:delete_order": [
+  "Permanently remove order ID 004.",
+  "I want to delete the order with number 005.",
+  "Can you erase order 006 from the system?"
+ ],
+ "bench:delete_order_item": [
+  "Permanently remove order item 123.",
+  "Delete the order item with ID 456.",
+  "I want to get rid of order item 789."
+ ],
+ "bench:delete_payment": [
+  "Permanently remove payment ID 101.",
+  "Delete the record for payment number 202.",
+  "Can you erase payment ID 303 entirely?"
+ ],
+ "bench:delete_payment_method": [
+  "Permanently remove this payment method from the system.",
+  "I want to delete a specific payment method completely.",
+  "Can you erase this payment method from the records?"
+ ],
+ "bench:delete_product": [
+  "Permanently delete product ID 6465.",
+  "I want to remove product number 6667.",
+  "Can you erase product 6869 from the inventory?"
+ ],
+ "bench:delete_product_category": [
+  "Permanently remove this product category.",
+  "Can you delete this category from the product records?",
+  "Erase the specified product category."
+ ],
+ "bench:delete_project": [
+  "Permanently delete project ID 17.",
+  "Can you remove project number 8 from the records?",
+  "I want to erase project linked to ID 46."
+ ],
+ "bench:delete_project_milestone": [
+  "Permanently remove a project milestone.",
+  "Delete milestone id 98765 from the system.",
+  "Erase this project milestone completely."
+ ],
+ "bench:delete_report_schedule": [
+  "Permanently remove this report schedule.",
+  "Can you delete the selected report schedule?",
+  "I want to erase a report schedule completely."
+ ],
+ "bench:delete_return_request": [
+  "Permanently remove return request number 123.",
+  "I want to delete this return request from the system.",
+  "Can you erase the return request with ID 456?"
+ ],
+ "bench:delete_review": [
+  "Permanently delete review ID 70.",
+  "Can you remove review number 3 from the records?",
+  "I want to erase the review linked to ID 12."
+ ],
+ "bench:delete_review_reply": [
+  "Permanently remove this review reply.",
+  "Can you delete the review response?",
+  "I want to erase the review reply completely."
+ ],
+ "bench:delete_shipment": [
+  "Permanently remove shipment ID 123 from the system.",
+  "Delete the shipment with number 456 for good.",
+  "Can you erase shipment ID 789 completely?"
+ ],
+ "bench:delete_shipment_label": [
+  "Permanently remove this shipment label.",
+  "I want to delete a specific shipment label forever.",
+  "Can you erase this shipment label from the records?"
+ ],
+ "bench:delete_subscription": [
+  "Permanently delete subscription ID 505.",
+  "Erase my subscription number 606 completely.",
+  "Remove subscription ID 707 from the system."
+ ],
+ "bench:delete_subscription_plan": [
+  "I want to permanently remove a subscription plan.",
+  "Can you delete this subscription plan for me?",
+  "Please help me get rid of a specific subscription plan."
+ ],
+ "bench:delete_supplier": [
+  "Permanently remove supplier ID 30.",
+  "Can you delete supplier number 5 from the records?",
+  "I want to eliminate the supplier linked to ID 16."
+ ],
+ "bench:delete_supplier_contract": [
+  "Permanently remove supplier contract ID 101.",
+  "Delete the contract number 202 from the records.",
+  "I want to erase supplier contract ID 303."
+ ],
+ "bench:delete_support_ticket": [
+  "Permanently remove support ticket ID 123.",
+  "Can you delete ticket number 456 for me?",
+  "Please eliminate support ticket ID 789."
+ ],
+ "bench:delete_task": [
+  "Permanently remove task ID 404.",
+  "Delete task number 505 for good.",
+  "I need to erase task with ID 606."
+ ],
+ "bench:delete_task_label": [
+  "Remove a task label permanently.",
+  "Erase this task label from my records.",
+  "Delete the specified task label entirely."
+ ],
+ "bench:delete_tax_rate": [
+  "I want to remove this tax rate permanently.",
+  "Can you delete the tax rate from the system?",
+  "Please erase this tax rate for good."
+ ],
+ "bench:delete_ticket_comment": [
+  "Permanently remove a ticket comment.",
+  "Delete the specified comment on the ticket.",
+  "Erase the ticket comment completely."
+ ],
+ "bench:delete_user_role": [
+  "I want to permanently delete this user role.",
+  "Can you erase the user role from the system?",
+  "Please remove this user role for good."
+ ],
+ "bench:delete_warehouse": [
+  "Permanently delete warehouse ID 101.",
+  "Can you remove warehouse number 202?",
+  "Please eliminate warehouse ID 303 from the database."
+ ],
+ "bench:delete_warehouse_shelf": [
+  "Permanently remove shelf ID 123 from the system.",
+  "Delete the warehouse shelf number 456.",
+  "I want to erase the shelf with ID 789."
+ ],
+ "bench:delete_webhook": [
+  "Permanently delete webhook ID 3131.",
+  "Remove webhook number 3232 for good.",
+  "I need to erase webhook with ID 3333."
+ ],
+ "bench:delete_webhook_delivery": [
+  "Permanently remove a webhook delivery.",
+  "I want to delete a specific webhook delivery.",
+  "Can you erase this webhook delivery from the system?"
+ ],
+ "bench:export_api_key": [
+  "Get a CSV file of API keys.",
+  "Export API key data to a spreadsheet.",
+  "Download all API keys in CSV format."
+ ],
+ "bench:export_appointment": [
+  "Get a CSV file of all appointments.",
+  "Export appointment records as a spreadsheet.",
+  "Download my appointment data in CSV format."
+ ],
+ "bench:export_appointment_slot": [
+  "Export appointment slots to a CSV file.",
+  "Download the appointment slot records in CSV format.",
+  "Generate a CSV file for the appointment slots."
+ ],
+ "bench:export_audit_log": [
+  "Export the audit log records to a CSV file.",
+  "I want to download my audit log as a CSV.",
+  "Please create a CSV export of the audit log data."
+ ],
+ "bench:export_coupon": [
+  "Generate a CSV file of all coupons.",
+  "Download coupon records as a spreadsheet.",
+  "Export coupon data to a CSV file."
+ ],
+ "bench:export_coupon_batch": [
+  "Download coupon batch records as a CSV file.",
+  "Export the coupon batch data to a CSV.",
+  "Save the coupon batch details in a CSV format."
+ ],
+ "bench:export_customer": [
+  "Download customer information as a CSV.",
+  "Export list of customers to a CSV file.",
+  "Get a CSV of all customer records."
+ ],
+ "bench:export_customer_address": [
+  "Export all customer addresses to a CSV file.",
+  "Can I download customer address records as CSV?",
+  "Save customer addresses in a CSV format, please."
+ ],
+ "bench:export_document": [
+  "Export documents to a CSV file.",
+  "Get a CSV file of all my documents.",
+  "Download document records in CSV format."
+ ],
+ "bench:export_document_version": [
+  "Export document version data to a CSV file.",
+  "Save document versions as a CSV.",
+  "Download the document version records as a CSV."
+ ],
+ "bench:export_email_template": [
+  "Export email templates to a CSV file, please.",
+  "Can you generate a CSV of the email template records?",
+  "I need to download email templates as a CSV."
+ ],
+ "bench:export_employee": [
+  "Export employee data to a CSV file.",
+  "Get a CSV file of all my employees.",
+  "Download employee records in CSV format."
+ ],
+ "bench:export_employee_salary": [
+  "Can I download the employee salary records as a CSV?",
+  "Export the salary information into a CSV file.",
+  "Please generate a CSV file of all employee salaries."
+ ],
+ "bench:export_gift_card": [
+  "Export all gift card records to a CSV file.",
+  "Create a CSV file with my gift card data.",
+  "Can you save the gift card information as a CSV?"
+ ],
+ "bench:export_invoice": [
+  "Save invoice data to a CSV file.",
+  "Export all invoices in CSV format.",
+  "Generate a CSV file of my invoices."
+ ],
+ "bench:export_invoice_line": [
+  "Export all invoice lines to a CSV file.",
+  "Can I get a CSV export for my invoice lines?",
+  "Download my invoice line records as a CSV."
+ ],
+ "bench:export_leave_balance": [
+  "Can I download the leave balance records as a CSV file?",
+  "Export the leave information into a CSV format.",
+  "Please generate a CSV of all the leave balances."
+ ],
+ "bench:export_leave_request": [
+  "Download leave requests in a CSV file.",
+  "Export all leave records to a spreadsheet.",
+  "Generate a CSV file of leave requests."
+ ],
+ "bench:export_order": [
+  "Download order history in CSV format.",
+  "Get a CSV file of all my order records.",
+  "Export my order details as a spreadsheet."
+ ],
+ "bench:export_order_item": [
+  "Export all order items to a CSV file.",
+  "Can I get a CSV export for my order items?",
+  "Download my order item records as a CSV."
+ ],
+ "bench:export_payment": [
+  "Get a CSV file of payment records.",
+  "Export all payment transactions to a spreadsheet.",
+  "Download payment history in CSV format."
+ ],
+ "bench:export_payment_method": [
+  "Can you export the payment method data to a CSV file?",
+  "I need to download the payment method records in CSV format.",
+  "Please create a CSV file of all payment methods."
+ ],
+ "bench:export_product": [
+  "Export product listings to a CSV file.",
+  "Generate a CSV file of my products.",
+  "Download product data as a spreadsheet."
+ ],
+ "bench:export_product_category": [
+  "Export product category records to CSV format.",
+  "Can I download the product categories as a CSV file?",
+  "Save the product category details in a CSV file, please."
+ ],
+ "bench:export_project": [
+  "Export project details to a CSV file.",
+  "Get a CSV file of all projects.",
+  "Download project records in CSV format."
+ ],
+ "bench:export_project_milestone": [
+  "Download project milestones as a CSV file.",
+  "Export milestone records to a spreadsheet.",
+  "Save project milestones into a CSV format."
+ ],
+ "bench:export_return_request": [
+  "Export all return requests to a CSV file.",
+  "Can you save the return request records as CSV?",
+  "I need a CSV file of my return requests."
+ ],
+ "bench:export_review": [
+  "Download product reviews in CSV format.",
+  "Export all reviews to a CSV file.",
+  "Get a CSV of customer reviews."
+ ],
+ "bench:export_review_reply": [
+  "Download the review replies as a CSV file.",
+  "Export the records of review replies into a CSV format.",
+  "Can you generate a CSV file for the review replies?"
+ ],
+ "bench:export_shipment": [
+  "Save shipment records to a CSV file.",
+  "Download a CSV of all shipment details.",
+  "Export shipping information as a CSV."
+ ],
+ "bench:export_shipment_label": [
+  "Export all shipment labels to a CSV file.",
+  "Can you download the shipment label records as a CSV?",
+  "I need a CSV file containing all shipment labels."
+ ],
+ "bench:export_subscription": [
+  "Export subscription data as a CSV.",
+  "Get a CSV file of all subscriptions.",
+  "Download my subscription records in CSV format."
+ ],
+ "bench:export_subscription_plan": [
+  "Can you export all subscription plans to a CSV file?",
+  "I need a CSV file of the subscription plan records.",
+  "Please create a download for subscription plans in CSV format."
+ ],
+ "bench:export_supplier": [
+  "Export supplier details to a CSV file.",
+  "Get a CSV file of all suppliers.",
+  "Download supplier records as a spreadsheet."
+ ],
+ "bench:export_supplier_contract": [
+  "Export all supplier contract records to a CSV file.",
+  "Please generate a CSV for supplier contract data.",
+  "Create a CSV export of supplier contract information."
+ ],
+ "bench:export_support_ticket": [
+  "Get a CSV of all support tickets.",
+  "Download support ticket records in CSV format.",
+  "Export ticket data as a CSV file."
+ ],
+ "bench:export_task": [
+  "Get a CSV file of all tasks.",
+  "Export task data as a spreadsheet.",
+  "Download my task records in CSV format."
+ ],
+ "bench:export_task_label": [
+  "Export task labels to a CSV file.",
+  "Download a CSV of task label data.",
+  "Create a CSV file with task label records."
+ ],
+ "bench:export_tax_rate": [
+  "Can I export the tax rates to a CSV file?",
+  "Please create a CSV export of the tax rate records.",
+  "I need to download the tax rates in CSV format."
+ ],
+ "bench:export_ticket_comment": [
+  "Export ticket comments to a CSV file.",
+  "Download ticket comment records in CSV format.",
+  "Save all ticket comments as a CSV."
+ ],
+ "bench:export_user_role": [
+  "Can I export user roles to a CSV file?",
+  "Please create a CSV file for the user role records.",
+  "I need to download user roles in CSV format."
+ ],
+ "bench:export_warehouse": [
+  "Get a CSV file of warehouse records.",
+  "Export warehouse data to a CSV.",
+  "Download warehouse information in CSV format."
+ ],
+ "bench:export_warehouse_shelf": [
+  "Export all warehouse shelf records to a CSV file.",
+  "Please generate a CSV for the shelf data.",
+  "Create a CSV export of warehouse shelf information."
+ ],
+ "bench:export_webhook": [
+  "Export webhook details as a CSV file.",
+  "Get a CSV file of all webhooks.",
+  "Download webhook records in CSV format."
+ ],
+ "bench:export_webhook_delivery": [
+  "Export webhook delivery records into a CSV file.",
+  "I need a CSV of my webhook deliveries.",
+  "Please download the webhook delivery records as a CSV."
+ ],
+ "bench:get_api_key": [
+  "Show me the details of API key ID 1616.",
+  "What can you tell me about API key number 1717?",
+  "Retrieve the information on API key ID 1818."
+ ],
+ "bench:get_appointment": [
+  "Show me the details for appointment ID 14.",
+  "Can you fetch info for appointment number 9?",
+  "I need the appointment linked to ID 32."
+ ],
+ "bench:get_appointment_slot": [
+  "Get the appointment slot details using this id.",
+  "Show me the information for the specified appointment slot.",
+  "I need the details of the appointment slot by its id."
+ ],
+ "bench:get_audit_log": [
+  "Fetch details of the audit log by its ID.",
+  "Get information on a specific audit log.",
+  "Retrieve the audit log details."
+ ],
+ "bench:get_coupon": [
+  "Show me the details for coupon ID 808.",
+  "I need information about coupon number 909.",
+  "Get the specifics of my coupon ID 1010."
+ ],
+ "bench:get_coupon_batch": [
+  "What details can I retrieve for this coupon batch?",
+  "Please provide information for the specific coupon batch id.",
+  "I need the details for a certain coupon batch."
+ ],
+ "bench:get_customer": [
+  "Show me the details for customer ID 3435.",
+  "I need information about customer number 3637.",
+  "Retrieve the profile linked to customer ID 3839."
+ ],
+ "bench:get_customer_address": [
+  "Retrieve the address details for this customer ID.",
+  "Give me the info for the customer address by its ID.",
+  "What are the details for the address associated with this customer?"
+ ],
+ "bench:get_document": [
+  "Retrieve details for document ID 707.",
+  "What's the information on document number 808?",
+  "Show me the specifics of document ID 909."
+ ],
+ "bench:get_document_version": [
+  "Fetch the details for document version by its ID.",
+  "Get info on a specific document version.",
+  "Retrieve details for this document version."
+ ],
+ "bench:get_email_template": [
+  "Retrieve the details for email template by its ID.",
+  "I need the specifics of this email template, please.",
+  "Can you pull up the information for an email template?"
+ ],
+ "bench:get_employee": [
+  "Retrieve the details for employee ID 101.",
+  "Can you show me the information for employee number 202?",
+  "I need to get data on employee with ID 303."
+ ],
+ "bench:get_employee_salary": [
+  "Get the salary details of a specific employee by ID.",
+  "Retrieve the salary information for employee number X.",
+  "Find out the salary of an employee using their ID."
+ ],
+ "bench:get_gift_card": [
+  "Get details for gift card number 505.",
+  "I need to see information about gift card ID 606.",
+  "Can you fetch the specifics of my gift card?"
+ ],
+ "bench:get_invoice": [
+  "Retrieve the details for invoice ID 789.",
+  "Show me invoice number 101112.",
+  "I need the specifics of the invoice with id 131415."
+ ],
+ "bench:get_invoice_line": [
+  "Get me the details of invoice line ID 101.",
+  "I need info on invoice line number 202.",
+  "Retrieve invoice line specifics for ID 303."
+ ],
+ "bench:get_leave_balance": [
+  "Retrieve the leave balance details by its ID.",
+  "Show me the leave balance for this specific employee.",
+  "Can I have the information on the leave balance with this ID?"
+ ],
+ "bench:get_leave_request": [
+  "Show me the details for leave request ID 001.",
+  "I'd like to view leave request number 002.",
+  "Please retrieve information for leave request ID 003."
+ ],
+ "bench:get_order": [
+  "Show me the details for order ID 12345.",
+  "I need info on the order with id 67890.",
+  "Get me the specifics of order number 54321."
+ ],
+ "bench:get_order_item": [
+  "Show me the details for order item ID 123.",
+  "I need information on order item number 456.",
+  "Retrieve the specifics of order item 789."
+ ],
+ "bench:get_payment": [
+  "Get me the details for payment ID 101.",
+  "I need information about payment number 202.",
+  "Show me the specifics of payment with ID 303."
+ ],
+ "bench:get_payment_method": [
+  "Retrieve details for a payment method using its ID.",
+  "I need information on a specific payment method by its identifier.",
+  "Can you get the details of this payment method for me?"
+ ],
+ "bench:get_product": [
+  "Show me the details for product ID 5253.",
+  "I need information on product number 5455.",
+  "Retrieve the specs for product ID 5657."
+ ],
+ "bench:get_product_category": [
+  "Retrieve details of the product category by its ID.",
+  "What information do we have for this product category?",
+  "Show me the details for the specified product category."
+ ],
+ "bench:get_project": [
+  "Get the details for project ID 25.",
+  "Can you show me the project with number 3?",
+  "I need info on the project associated with ID 40."
+ ],
+ "bench:get_project_milestone": [
+  "Fetch the details of a specific project milestone by id.",
+  "Get information on project milestone 12345.",
+  "Retrieve details for the milestone with this id."
+ ],
+ "bench:get_report_schedule": [
+  "Retrieve details for the report schedule by its ID.",
+  "Can you pull the specifics on this report schedule?",
+  "I need information about the report schedule, please."
+ ],
+ "bench:get_return_request": [
+  "Show me the details for return request number 12345.",
+  "I need information about return request ID 67890.",
+  "Can you provide the specifics of return request with this ID?"
+ ],
+ "bench:get_review": [
+  "Get details of review ID 22.",
+  "Can you show me the review with number 5?",
+  "I need the info for review associated with ID 60."
+ ],
+ "bench:get_review_reply": [
+  "Fetch the details of the review reply with this id.",
+  "Get the information for the review reply specified by its id.",
+  "Show me the review response details for that identifier."
+ ],
+ "bench:get_shipment": [
+  "Show me the details of shipment ID 123.",
+  "I need information about the shipment with ID 456.",
+  "Can you provide the specifics for shipment number 789?"
+ ],
+ "bench:get_shipment_label": [
+  "Fetch the details for shipment label with this ID.",
+  "I need information on one specific shipment label by its ID.",
+  "Can you get the data for a shipment label using its identification number?"
+ ],
+ "bench:get_subscription": [
+  "Show me the details of subscription ID 505.",
+  "I need information on my subscription number 606.",
+  "Get the specifics for subscription ID 707."
+ ],
+ "bench:get_subscription_plan": [
+  "What are the details of subscription plan with this id?",
+  "Please fetch the information for the specific subscription plan.",
+  "I need the details for a certain subscription plan."
+ ],
+ "bench:get_supplier": [
+  "Show me the information for supplier with ID 45.",
+  "Can you fetch details for supplier number 12?",
+  "I need the supplier info linked to ID 88."
+ ],
+ "bench:get_supplier_contract": [
+  "Fetch details for supplier contract ID 101.",
+  "What are the terms for contract number 202?",
+  "Please get me the info on supplier contract 303."
+ ],
+ "bench:get_support_ticket": [
+  "Can you show me the details for support ticket ID 123?",
+  "I'd like to view support ticket number 456.",
+  "Please retrieve the information for ticket ID 789."
+ ],
+ "bench:get_task": [
+  "What are the details for task ID 123?",
+  "Show me the information for task number 456.",
+  "Get the specifics of task with ID 789."
+ ],
+ "bench:get_task_label": [
+  "Get information on a specific task label by id.",
+  "Fetch the details of task label 54321.",
+  "Retrieve task label data for this id."
+ ],
+ "bench:get_tax_rate": [
+  "What are the details for tax rate ID 123?",
+  "Can you fetch the information for a specific tax rate?",
+  "I need the details associated with a certain tax rate ID."
+ ],
+ "bench:get_ticket_comment": [
+  "Retrieve details of a specific ticket comment by its ID.",
+  "Get the information for ticket comment number X.",
+  "Find the comment on the ticket with the given ID."
+ ],
+ "bench:get_user_role": [
+  "What are the details for user role ID 789?",
+  "Can you fetch information on a specific user role?",
+  "I need details on a particular user role ID."
+ ],
+ "bench:get_warehouse": [
+  "Show me the details for warehouse ID 101.",
+  "I want the information on warehouse number 202.",
+  "Get me the details for warehouse ID 303."
+ ],
+ "bench:get_warehouse_shelf": [
+  "Retrieve details for shelf ID 123.",
+  "What are the specs for warehouse shelf number 456?",
+  "Get me the information on the shelf with ID 789."
+ ],
+ "bench:get_webhook": [
+  "Get the details for webhook ID 2525.",
+  "Show me the information about webhook number 2626.",
+  "Retrieve specifics of webhook ID 2727."
+ ],
+ "bench:get_webhook_delivery": [
+  "I need the details for a specific webhook delivery.",
+  "Can you retrieve a webhook delivery by its ID?",
+  "Show me the information for one of my webhook deliveries."
+ ],
+ "bench:history_api_key": [
+  "What changes have been made to this API key?",
+  "Show me the modification history for the API key.",
+  "Provide the change log for this API key."
+ ],
+ "bench:history_appointment": [
+  "What changes have occurred in this appointment?",
+  "Display the modification history for this appointment.",
+  "Show me the appointment change log."
+ ],
+ "bench:history_appointment_slot": [
+  "Show me the revision history for this appointment slot.",
+  "What changes have been made to this appointment slot?",
+  "Display the change log of the appointment slot."
+ ],
+ "bench:history_audit_log": [
+  "Show me the change history for an audit log.",
+  "I need to see what changes have been made to the audit log.",
+  "Can you provide the history of modifications for the audit log?"
+ ],
+ "bench:history_coupon": [
+  "Display the change history of this coupon.",
+  "What modifications have been done to the coupon?",
+  "Show me the updates on the coupon records."
+ ],
+ "bench:history_coupon_batch": [
+  "View the change log for a coupon batch.",
+  "Show the modification history of a coupon batch.",
+  "Get a record of changes made to the coupon batch."
+ ],
+ "bench:history_customer": [
+  "What changes have occurred in the customer details?",
+  "Display the history of modifications for this customer.",
+  "Show me the customer change log."
+ ],
+ "bench:history_customer_address": [
+  "Show me the change history of this customer address.",
+  "What revisions have been made to the customer's address?",
+  "Can I see the historical changes for this address?"
+ ],
+ "bench:history_document": [
+  "Can you show me the document change history?",
+  "What modifications have been made to this document?",
+  "Display the updates on the document history."
+ ],
+ "bench:history_document_version": [
+  "Show me the change history for this document version.",
+  "What revisions have been made to this document version?",
+  "Display the edit history for the specified document version."
+ ],
+ "bench:history_email_template": [
+  "Show the change history of this email template.",
+  "What modifications have been made to the email template?",
+  "Can you provide the log of changes for the email template?"
+ ],
+ "bench:history_employee": [
+  "What changes have occurred to this employee's record?",
+  "Display the history of modifications for this employee.",
+  "Show me the employee change log."
+ ],
+ "bench:history_employee_salary": [
+  "Show me the change history for this salary record.",
+  "I want to see the updates made to the employee's salary.",
+  "Display the modification history of this salary entry."
+ ],
+ "bench:history_gift_card": [
+  "What changes have been made to this gift card?",
+  "Can you show me the edit history for the gift card?",
+  "I need to see the log of modifications on my gift card."
+ ],
+ "bench:history_invoice": [
+  "I need to see the changes made to the invoice.",
+  "Can you display the invoice modification history?",
+  "Show me the update trail for this invoice."
+ ],
+ "bench:history_invoice_line": [
+  "What are the changes made to this invoice line?",
+  "Show me the edit history for the invoice line.",
+  "Can you provide the revision history of this invoice line?"
+ ],
+ "bench:history_leave_balance": [
+  "Show me the change history for this leave balance.",
+  "I want to see the updates made to the leave record.",
+  "Display the modification history of this leave balance entry."
+ ],
+ "bench:history_leave_request": [
+  "Provide the change history of this leave request.",
+  "What modifications have been made to the leave request?",
+  "Show me the updates on this leave request."
+ ],
+ "bench:history_order": [
+  "What are the modifications made to this order?",
+  "Can you provide the order change log?",
+  "Show me the updates on this order history."
+ ],
+ "bench:history_order_item": [
+  "Show me the change history for order item 111.",
+  "I need to see the updates made to order item 222.",
+  "What is the history of modifications for order item 333?"
+ ],
+ "bench:history_payment": [
+  "I need to see the change history for this payment.",
+  "Can you show the modifications on the payment record?",
+  "Provide the update history for this payment."
+ ],
+ "bench:history_payment_method": [
+  "Show me the change history for a specific payment method.",
+  "I want to see all updates made to a payment method.",
+  "Can you provide the history of modifications for this payment method?"
+ ],
+ "bench:history_product": [
+  "Can you provide the product change history?",
+  "What updates have been made to this product?",
+  "Show me the history of changes for this product."
+ ],
+ "bench:history_product_category": [
+  "Show me the change history for this product category.",
+  "I want to see the modifications made to a specific product category.",
+  "Retrieve the history of updates for the product category."
+ ],
+ "bench:history_project": [
+  "Can you provide the change history for this project?",
+  "What modifications have been made to the project?",
+  "Show me the updates on this project history."
+ ],
+ "bench:history_project_milestone": [
+  "Show me the change history for a project milestone.",
+  "What modifications have been made to this milestone?",
+  "Display the change log of milestone id 24680."
+ ],
+ "bench:history_return_request": [
+  "Show me the change history for return request 202.",
+  "I need to see the updates made to my return request.",
+  "Can I get a log of changes for this return request?"
+ ],
+ "bench:history_review": [
+  "Display the change history of this review.",
+  "What updates have been made to the review?",
+  "Show me the modifications on this review."
+ ],
+ "bench:history_review_reply": [
+  "Show the change history for this review reply.",
+  "What revisions have been made to the review response?",
+  "I need the update log for the review reply."
+ ],
+ "bench:history_shipment": [
+  "Please show the shipment history of changes.",
+  "What modifications have occurred with this shipment?",
+  "Display the change log for this shipment."
+ ],
+ "bench:history_shipment_label": [
+  "Show me the update history of a particular shipment label.",
+  "Can you retrieve the change log for this shipment label?",
+  "I want to see the modifications made to this shipment label."
+ ],
+ "bench:history_subscription": [
+  "What changes have been made to the subscription?",
+  "Show me the subscription history of changes.",
+  "Can you provide the modification log for this subscription?"
+ ],
+ "bench:history_subscription_plan": [
+  "Show me the history of changes for this subscription plan.",
+  "I want to see all modifications made to the subscription plan.",
+  "Can you give me the change log for a specific subscription plan?"
+ ],
+ "bench:history_supplier": [
+  "What modifications have occurred with the supplier record?",
+  "Show me the history of changes for this supplier.",
+  "Provide the change log for this supplier."
+ ],
+ "bench:history_supplier_contract": [
+  "What is the change history of this supplier contract?",
+  "Show the revisions made to the supplier contract.",
+  "Can I see the update log for the supplier contract?"
+ ],
+ "bench:history_support_ticket": [
+  "Provide the modification history of this support ticket.",
+  "What changes have been made to the ticket?",
+  "Show me the update log for this support ticket."
+ ],
+ "bench:history_task": [
+  "What changes have been made to this task?",
+  "Display the history of modifications for this task.",
+  "Show me the task change log."
+ ],
+ "bench:history_task_label": [
+  "Show me the change history of this task label.",
+  "What changes have been made to this task label?",
+  "Display the edit history for a task label."
+ ],
+ "bench:history_tax_rate": [
+  "Show me the change log for this tax rate.",
+  "What edits have been made to the tax rate?",
+  "Can I see the modification history of a tax rate?"
+ ],
+ "bench:history_ticket_comment": [
+  "View the history of changes for a ticket comment.",
+  "Show the modification log for this ticket comment.",
+  "Retrieve the change history related to the ticket comment."
+ ],
+ "bench:history_user_role": [
+  "Show me the change log of a user role.",
+  "What is the modification history for this user role?",
+  "Can you display the prior changes made to the user role?"
+ ],
+ "bench:history_warehouse": [
+  "What changes have been made to the warehouse details?",
+  "Display the history of modifications for this warehouse.",
+  "Can you show the warehouse change log?"
+ ],
+ "bench:history_warehouse_shelf": [
+  "Show the change log for shelf ID 123.",
+  "What edits have been made to warehouse shelf 456?",
+  "Retrieve the history of changes for the shelf with ID 789."
+ ],
+ "bench:history_webhook": [
+  "Display the change history for this webhook.",
+  "What modifications have occurred with this webhook?",
+  "Show me the update history of the webhook."
+ ],
+ "bench:history_webhook_delivery": [
+  "Show me the history of changes for a webhook delivery.",
+  "I need to check the modification history for the webhook delivery.",
+  "Can you find the change record for a webhook delivery?"
+ ],
+ "bench:import_api_key": [
+  "Upload API key records in bulk from a file.",
+  "I need to import multiple API keys from my CSV document.",
+  "Can you assist me with bulk importing my API keys?"
+ ],
+ "bench:import_appointment": [
+  "Upload a batch of appointment records from a file.",
+  "I need to import multiple appointment details at once.",
+  "How do I bulk import appointment data from a spreadsheet?"
+ ],
+ "bench:import_appointment_slot": [
+  "Upload a batch of appointment slots from a file.",
+  "Import multiple appointment slot records at once.",
+  "Add several appointment slots using a spreadsheet."
+ ],
+ "bench:import_audit_log": [
+  "Bulk upload audit log records from a file.",
+  "I need to import several audit logs at once.",
+  "Can you assist me in importing audit log data?"
+ ],
+ "bench:import_coupon": [
+  "Can you help me upload coupon records in bulk from a file?",
+  "I want to import multiple coupons at once from a document.",
+  "How do I bulk upload coupon details from a CSV?"
+ ],
+ "bench:import_coupon_batch": [
+  "Bulk upload coupon batch records from a file.",
+  "Import coupon batch data using a flat file.",
+  "Load multiple coupon batches from a document."
+ ],
+ "bench:import_customer": [
+  "Upload customer details from a file all at once.",
+  "Can I import multiple customer records from a document?",
+  "Help me bulk upload customer information using a file."
+ ],
+ "bench:import_customer_address": [
+  "Bulk import customer addresses from a file.",
+  "Load customer address records from a specified file.",
+  "Can you upload customer addresses using this file?"
+ ],
+ "bench:import_document": [
+  "Can you help me upload document records in bulk from a file?",
+  "I want to import multiple documents at once from a spreadsheet.",
+  "How do I bulk upload documents using my data file?"
+ ],
+ "bench:import_document_version": [
+  "Bulk import document versions from a file.",
+  "Add multiple document versions using a file.",
+  "Upload document versions via a file import."
+ ],
+ "bench:import_email_template": [
+  "Bulk upload email templates from a file.",
+  "Can you import email templates in batch?",
+  "Please help me import email templates from this document."
+ ],
+ "bench:import_employee": [
+  "Can you assist with bulk importing employee records from a file?",
+  "I want to upload multiple employees at once from a spreadsheet.",
+  "How do I import a batch of employee data from a document?"
+ ],
+ "bench:import_employee_salary": [
+  "Bulk upload employee salary records from this file.",
+  "Import salary data for multiple employees at once.",
+  "Can I add employee salaries from an uploaded file?"
+ ],
+ "bench:import_gift_card": [
+  "Bulk import gift cards from this document.",
+  "I need to upload several gift cards using a file.",
+  "Can you help me add gift cards via file import?"
+ ],
+ "bench:import_invoice": [
+  "Import invoice records in bulk using a file.",
+  "I want to upload several invoices from an external document.",
+  "How do I bulk import invoices from my CSV?"
+ ],
+ "bench:import_invoice_line": [
+  "Bulk import invoice lines from a file.",
+  "I need to upload multiple invoice lines.",
+  "Can you help me import invoice line records?"
+ ],
+ "bench:import_leave_balance": [
+  "Bulk import leave balance records from this uploaded file.",
+  "Add leave balance entries for multiple employees at once.",
+  "Can I load leave balances from a specific file?"
+ ],
+ "bench:import_leave_request": [
+  "Please help me upload leave requests from a file all at once.",
+  "How can I bulk import multiple leave requests from a document?",
+  "I need to import several leave requests at once, what do I do?"
+ ],
+ "bench:import_order": [
+  "Upload a batch of order records from my data file.",
+  "I need to import multiple orders at once from a spreadsheet.",
+  "Can you help me bulk upload order records from a file?"
+ ],
+ "bench:import_order_item": [
+  "Bulk import order items from a file.",
+  "I need to upload multiple order items.",
+  "Can you help me import order item records?"
+ ],
+ "bench:import_payment": [
+  "Upload payment records from my data file in bulk.",
+  "I want to import multiple payments at once from a spreadsheet.",
+  "Can you assist me with bulk importing payment records?"
+ ],
+ "bench:import_payment_method": [
+  "How can I bulk upload payment methods from a file?",
+  "I want to import multiple payment method records at once.",
+  "Please help me upload payment methods using a file."
+ ],
+ "bench:import_product": [
+  "I need to import product information in bulk from a file.",
+  "How do I upload several product records at once?",
+  "Please assist me with bulk importing products from a spreadsheet."
+ ],
+ "bench:import_product_category": [
+  "Bulk import product category records from a file.",
+  "Load categories from the product category file.",
+  "Can you upload product categories using this file?"
+ ],
+ "bench:import_project": [
+  "Can you assist with bulk importing project records from a file?",
+  "I want to upload multiple projects from a document quickly.",
+  "How do I import several project records at once?"
+ ],
+ "bench:import_project_milestone": [
+  "Upload a file to bulk import project milestones.",
+  "Add multiple project milestones using a file.",
+  "Import a list of project milestones from a document."
+ ],
+ "bench:import_return_request": [
+  "Bulk upload return requests from this file.",
+  "Can you help me import multiple return requests?",
+  "I want to add return requests using a file import."
+ ],
+ "bench:import_review": [
+  "How can I bulk import review records from a CSV?",
+  "I want to upload multiple reviews from a document at once.",
+  "Can you help me with bulk importing my product reviews?"
+ ],
+ "bench:import_review_reply": [
+  "Bulk upload review reply records from a file.",
+  "Import multiple review replies from the document.",
+  "I need to add review replies using a file."
+ ],
+ "bench:import_shipment": [
+  "Can you help me upload shipment records in bulk from a file?",
+  "I need to import multiple shipments from a document.",
+  "How do I bulk upload shipment data from a CSV?"
+ ],
+ "bench:import_shipment_label": [
+  "Bulk upload shipment labels from a file.",
+  "Can we import multiple shipment labels from this document?",
+  "Help me add shipment labels in bulk from a file."
+ ],
+ "bench:import_subscription": [
+  "How can I bulk import subscription records from a file?",
+  "Upload subscription data from my document quickly.",
+  "I need to import multiple subscriptions at once, help me out."
+ ],
+ "bench:import_subscription_plan": [
+  "How do I bulk import subscription plans from a file?",
+  "I want to upload subscription plans using a document.",
+  "Help me import multiple subscription plans at once."
+ ],
+ "bench:import_supplier": [
+  "Upload multiple supplier records in bulk from a file.",
+  "I need to import supplier information all at once from a spreadsheet.",
+  "Please assist me with bulk importing suppliers from my data file."
+ ],
+ "bench:import_supplier_contract": [
+  "Bulk upload supplier contract records from this file.",
+  "Import supplier agreement data from the attached document.",
+  "Please load contract information from the specified file."
+ ],
+ "bench:import_support_ticket": [
+  "Upload support tickets in bulk from a file.",
+  "I need to import multiple support ticket records at once.",
+  "Help me bulk upload my support tickets using a document."
+ ],
+ "bench:import_task": [
+  "Please help me upload task records in bulk from a file.",
+  "I need to import multiple tasks at once from a CSV.",
+  "How can I bulk import task lists using a document?"
+ ],
+ "bench:import_task_label": [
+  "Import multiple task labels from a file.",
+  "Bulk upload task labels.",
+  "Add task labels using a file import."
+ ],
+ "bench:import_tax_rate": [
+  "How do I import tax rates from a file?",
+  "Please bulk upload the tax rate records.",
+  "I need to import tax rates using an external file."
+ ],
+ "bench:import_ticket_comment": [
+  "Import multiple ticket comments from a file.",
+  "Bulk upload ticket comments using a document.",
+  "Load ticket comments from an external file."
+ ],
+ "bench:import_user_role": [
+  "How do I import user roles from a file?",
+  "Please bulk upload the user role records.",
+  "I need to bring in user roles using an external file."
+ ],
+ "bench:import_warehouse": [
+  "Can you help me import warehouse records in bulk from a file?",
+  "I need to upload multiple warehouse details at once.",
+  "How do I bulk upload warehouse information using a document?"
+ ],
+ "bench:import_warehouse_shelf": [
+  "Bulk upload shelf records from this file.",
+  "Import warehouse shelf data from the attached document.",
+  "Please load shelf information from the specified file."
+ ],
+ "bench:import_webhook": [
+  "How can I bulk import webhook records from a file?",
+  "I want to upload multiple webhooks from a document at once.",
+  "Please help me with importing webhook details using a spreadsheet."
+ ],
+ "bench:import_webhook_delivery": [
+  "Bulk import webhook delivery records from a file.",
+  "I want to upload multiple webhook deliveries.",
+  "Can you assist in importing webhook delivery data?"
+ ],
+ "bench:list_api_key": [
+  "Can I see all my API keys?",
+  "Please list the API keys I have with filters.",
+  "Show me the records of my API keys."
+ ],
+ "bench:list_appointment": [
+  "List all upcoming appointments.",
+  "Can you show me appointments with specific conditions?",
+  "Retrieve a list of all my appointments."
+ ],
+ "bench:list_appointment_slot": [
+  "List all available appointment slots.",
+  "Can I see the records of different appointment slots?",
+  "Display the appointment slot entries, please."
+ ],
+ "bench:list_audit_log": [
+  "Show me all audit logs available.",
+  "List audit logs with specific filters.",
+  "Display a record of audit logs."
+ ],
+ "bench:list_coupon": [
+  "List all available coupons.",
+  "Can you show me my coupon history?",
+  "Filter coupons based on validity dates."
+ ],
+ "bench:list_coupon_batch": [
+  "Can you list all available coupon batches?",
+  "I want to see the records of coupon batches with filters.",
+  "Show me the coupon batches in my account."
+ ],
+ "bench:list_customer": [
+  "List all customers, please.",
+  "Can you show me a filtered list of customers?",
+  "Give me an overview of all registered customers."
+ ],
+ "bench:list_customer_address": [
+  "Show me all customer addresses available.",
+  "List down the customer address records with filters if possible.",
+  "Can I see the records of customer addresses, please?"
+ ],
+ "bench:list_document": [
+  "Can I see a list of all my documents?",
+  "Please show me documents with specific tags.",
+  "List all the documents I've created."
+ ],
+ "bench:list_document_version": [
+  "Show me all document version records.",
+  "List versions of the document with filters.",
+  "Display all document versions available."
+ ],
+ "bench:list_email_template": [
+  "List all email template records available.",
+  "Show me the email templates with any filters applied.",
+  "Can you provide a list of email templates?"
+ ],
+ "bench:list_employee": [
+  "List all employees in the system.",
+  "Can you provide a roster of staff members?",
+  "Show me the employee records with the necessary filters."
+ ],
+ "bench:list_employee_salary": [
+  "Show me all the employee salary records.",
+  "Can I get a list of salaries for my team?",
+  "Display the salary information of all employees."
+ ],
+ "bench:list_gift_card": [
+  "Please list all my gift cards.",
+  "Show me the records of gift cards available.",
+  "Can I see the summary of gift card transactions?"
+ ],
+ "bench:list_invoice": [
+  "List all invoices for this quarter.",
+  "Can you show recent invoices with some filters?",
+  "Give me a summary of all outstanding invoices."
+ ],
+ "bench:list_invoice_line": [
+  "List all invoice lines I have.",
+  "Show me the invoice line records with filters.",
+  "Get a list of my recent invoice lines."
+ ],
+ "bench:list_leave_balance": [
+  "List all leave balance records for employees.",
+  "Can you show me the leave balances?",
+  "Display the records of leave balances."
+ ],
+ "bench:list_leave_request": [
+  "List all leave requests submitted.",
+  "Can you show me the leave request records?",
+  "Display the leave requests with any filters applied."
+ ],
+ "bench:list_order": [
+  "List all my current orders, please.",
+  "Can you show me recent orders with filters?",
+  "Give me a rundown of all orders made this month."
+ ],
+ "bench:list_order_item": [
+  "List all order items I have.",
+  "Can you show the order item records with filters?",
+  "Get me a list of my recent order items."
+ ],
+ "bench:list_payment": [
+  "List all my payment records.",
+  "Show me payments made last week.",
+  "Can you filter the payments by date?"
+ ],
+ "bench:list_payment_method": [
+  "List all available payment methods.",
+  "Can you show me the records of payment methods with filters?",
+  "Please provide a list of payment methods we have."
+ ],
+ "bench:list_product": [
+  "List all available products, please.",
+  "Can you show me products with specific filters?",
+  "Give me an overview of all our products."
+ ],
+ "bench:list_product_category": [
+  "List all available product categories.",
+  "Can you show me the records of product categories?",
+  "Display the product categories with any filters if applicable."
+ ],
+ "bench:list_project": [
+  "List all projects currently in the system.",
+  "Can you display the projects with specific filters?",
+  "Retrieve a list of all ongoing projects."
+ ],
+ "bench:list_project_milestone": [
+  "Show me all project milestones with filters.",
+  "List all project milestones available.",
+  "Display project milestones based on specific criteria."
+ ],
+ "bench:list_report_schedule": [
+  "List all the report schedules available.",
+  "Show me the report schedules with the necessary filters.",
+  "Can you provide a comprehensive list of report schedules?"
+ ],
+ "bench:list_return_request": [
+  "List all return requests, please.",
+  "Can I get a summary of return requests with filters?",
+  "Show me my return request records."
+ ],
+ "bench:list_review": [
+  "List all reviews I have in the system.",
+  "Can you show me the reviews with certain filters?",
+  "Retrieve a compilation of all current reviews."
+ ],
+ "bench:list_review_reply": [
+  "List all the review replies available.",
+  "Can I see the records of review replies?",
+  "Display the review reply entries, please."
+ ],
+ "bench:list_shipment": [
+  "List all shipments for this month.",
+  "Show me my recent shipment records.",
+  "Can you filter the shipments by status?"
+ ],
+ "bench:list_shipment_label": [
+  "List all shipment labels and let me know the filters available.",
+  "Can you provide a record of shipment labels with optional criteria?",
+  "Show me the shipment labels we have, I want to see them all."
+ ],
+ "bench:list_subscription": [
+  "List all my active subscriptions.",
+  "Can you show me my subscription history?",
+  "Filter subscriptions by status for me."
+ ],
+ "bench:list_subscription_plan": [
+  "Can you list all subscription plans available?",
+  "Show me the records of subscription plans with filters.",
+  "I want to view the subscription plans currently in my account."
+ ],
+ "bench:list_supplier": [
+  "List all suppliers available in the system.",
+  "Can you show me the suppliers with specific filters?",
+  "Retrieve a list of my current suppliers."
+ ],
+ "bench:list_supplier_contract": [
+  "Display a list of all supplier contracts.",
+  "Can you provide records of contracts with filters applied?",
+  "List all available supplier contracts for review."
+ ],
+ "bench:list_support_ticket": [
+  "List all my support tickets.",
+  "Can you provide a record of the support tickets?",
+  "Show me the support tickets with filters applied."
+ ],
+ "bench:list_task": [
+  "Can you list all my tasks?",
+  "Show me the tasks I can filter by due date.",
+  "Retrieve a list of tasks with status 'pending'."
+ ],
+ "bench:list_task_label": [
+  "List all task labels available with filters.",
+  "Show me the records of task labels.",
+  "Display task labels based on selected criteria."
+ ],
+ "bench:list_tax_rate": [
+  "Can you show me all the tax rate records?",
+  "Please list the available tax rates with filters.",
+  "I want to see a collection of tax rates."
+ ],
+ "bench:list_ticket_comment": [
+  "Display all ticket comment records with filters if needed.",
+  "Show a list of comments made on tickets.",
+  "Retrieve ticket comments, optionally filtered."
+ ],
+ "bench:list_user_role": [
+  "Show me all the user role records.",
+  "Please list available user roles with filters.",
+  "I want to see the collection of user roles."
+ ],
+ "bench:list_warehouse": [
+  "List all warehouses available.",
+  "Can you provide an overview of the warehouses?",
+  "Show me the warehouse records with filters applied."
+ ],
+ "bench:list_warehouse_shelf": [
+  "Show me a list of all warehouse shelves.",
+  "Can you provide the records of shelves with specific filters?",
+  "List all available warehouse shelves for review."
+ ],
+ "bench:list_webhook": [
+  "Can you list all my webhooks?",
+  "Show me webhooks with filtering options.",
+  "List all the webhooks I've created."
+ ],
+ "bench:list_webhook_delivery": [
+  "List all webhook delivery records for me.",
+  "Can you provide a list of webhook deliveries with filters?",
+  "I want to see the records of webhook deliveries."
+ ],
+ "bench:share_api_key": [
+  "Email the API key to the development team.",
+  "Can you send the new API key to our partner?",
+  "Please share the API access key via email."
+ ],
+ "bench:share_appointment": [
+  "Send the appointment details to my client via email.",
+  "Please email the scheduled appointment to Karen.",
+  "Can you forward the appointment confirmation to James?"
+ ],
+ "bench:share_appointment_slot": [
+  "Email an appointment slot to someone.",
+  "Send this appointment slot via email.",
+  "Share an appointment slot with a colleague."
+ ],
+ "bench:share_audit_log": [
+  "Send my audit log to someone via email.",
+  "Can you share this audit log with a colleague?",
+  "Please email the audit log to another person."
+ ],
+ "bench:share_coupon": [
+  "Please email a coupon code to Alex.",
+  "Can you forward the coupon offer to Brenda?",
+  "Send the discount coupon to our customer via email."
+ ],
+ "bench:share_coupon_batch": [
+  "Email the coupon batch to someone.",
+  "Send a copy of the coupon batch via email.",
+  "Share the coupon batch with another user by email."
+ ],
+ "bench:share_customer": [
+  "Please share the customer details with Mike via email.",
+  "Send the new customer's information to Anna.",
+  "Can you email the customer profile to Lucas?"
+ ],
+ "bench:share_customer_address": [
+  "Email this customer address to someone.",
+  "Can you send this customer address via email?",
+  "Forward the customer address details to a colleague."
+ ],
+ "bench:share_document": [
+  "Send the document to my supervisor via email.",
+  "Please email the important document to Jack.",
+  "Can you forward the report document to Susan?"
+ ],
+ "bench:share_document_version": [
+  "Email this document version to someone.",
+  "Send the document version via email.",
+  "Share this version of the document with a colleague."
+ ],
+ "bench:share_email_template": [
+  "Please send this email template via email.",
+  "Can you forward the email template to someone?",
+  "I want to share this email template through email."
+ ],
+ "bench:share_employee": [
+  "Send the new employee information to HR via email.",
+  "Email the employee details to Sophia.",
+  "Please forward the employee record to Daniel."
+ ],
+ "bench:share_employee_salary": [
+  "Email this salary record to my manager.",
+  "Can you send the salary details to someone?",
+  "Share this employee's salary information via email."
+ ],
+ "bench:share_gift_card": [
+  "How can I send this gift card via email?",
+  "Please email the gift card to my friend.",
+  "Share this gift card with someone through their email, please."
+ ],
+ "bench:share_invoice": [
+  "Email the invoice to our client, please.",
+  "Send the latest invoice to James by email.",
+  "Could you forward the invoice to Rebecca?"
+ ],
+ "bench:share_invoice_line": [
+  "Email this invoice line to my colleague.",
+  "Can you send this invoice line to someone via email?",
+  "Forward the details of this invoice line to a friend."
+ ],
+ "bench:share_leave_balance": [
+  "Please email my leave balance to John.",
+  "Can you send my available leave days to Sarah via email?",
+  "Forward my leave balance details to Emily's email address."
+ ],
+ "bench:share_leave_request": [
+  "Can you send the leave request to my manager via email?",
+  "Email the leave application to HR, please.",
+  "Please share the leave request form with Peter."
+ ],
+ "bench:share_order": [
+  "Please email an order confirmation to John.",
+  "Can you send the recent order details to Mary via email?",
+  "Forward the latest order to Sarah's email address."
+ ],
+ "bench:share_order_item": [
+  "Send order item 444 to my colleague via email.",
+  "Can you email order item ID 555 to someone?",
+  "Share the details of order item 666 with Jason."
+ ],
+ "bench:share_payment": [
+  "Send the payment receipt to our accounts team via email.",
+  "Please email the payment details to Sophie.",
+  "Can you forward the recent payment confirmation to Tim?"
+ ],
+ "bench:share_payment_method": [
+  "Send a payment method to my colleague via email.",
+  "I want to share this payment method with someone.",
+  "Can you email this payment method to a friend?"
+ ],
+ "bench:share_product": [
+  "Forward the product info to our distributor via email.",
+  "Please email the product details to Charlie.",
+  "Can you send the current product list to Jane?"
+ ],
+ "bench:share_product_category": [
+  "Send this product category details to my email.",
+  "Can you share the product category information with someone?",
+  "Please email the information about this product category."
+ ],
+ "bench:share_project": [
+  "Please email the project plan to the stakeholders.",
+  "Can you send the project updates to Laura?",
+  "Share the project proposal with the team via email."
+ ],
+ "bench:share_project_milestone": [
+  "Email this project milestone to a team member.",
+  "Send project milestone details via email.",
+  "Share milestone id 13579 with someone."
+ ],
+ "bench:share_return_request": [
+  "Email the details of return request 303 to my friend.",
+  "Send this return request info to someone via email.",
+  "Help me share return request ID 404 with a colleague."
+ ],
+ "bench:share_review": [
+  "Send the customer review to the marketing team via email.",
+  "Please email the latest review to Carla.",
+  "Can you forward the product review to David?"
+ ],
+ "bench:share_review_reply": [
+  "Send this review reply to someone via email.",
+  "Could you email the review response to my team?",
+  "Share the review reply with others, please."
+ ],
+ "bench:share_shipment": [
+  "Email the shipment tracking details to Greg.",
+  "Please send the latest shipment information to Lisa.",
+  "Can you share the shipment confirmation with Rachel?"
+ ],
+ "bench:share_shipment_label": [
+  "Email this shipment label to someone.",
+  "Please forward the shipment label details to my colleague.",
+  "Send this shipment label information via email."
+ ],
+ "bench:share_subscription": [
+  "Email the subscription details to our client.",
+  "Please send the subscription confirmation to Nina.",
+  "Can you share the subscription information with Tom?"
+ ],
+ "bench:share_subscription_plan": [
+  "Send the details of this subscription plan to someone via email.",
+  "I need to share a subscription plan with a team member.",
+  "Can you email this subscription plan's details to my colleague?"
+ ],
+ "bench:share_supplier": [
+  "Email the supplier contract to Lisa.",
+  "Can you send the supplier updates to Mark?",
+  "Please share the supplier contact information with Anna."
+ ],
+ "bench:share_supplier_contract": [
+  "Email the supplier contract to my colleague.",
+  "Send this supplier contract to someone via email.",
+  "Could you share the supplier contract with others?"
+ ],
+ "bench:share_support_ticket": [
+  "Email the support ticket to the tech team.",
+  "Can you send the latest support ticket to Sam?",
+  "Please share the updated support ticket with our client."
+ ],
+ "bench:share_task": [
+  "Email the task list to my team.",
+  "Please send the assigned tasks to Sarah.",
+  "Can you forward the task details to Helen?"
+ ],
+ "bench:share_task_label": [
+  "Email this task label to a colleague.",
+  "Send the task label to someone.",
+  "Share this task label via email."
+ ],
+ "bench:share_tax_rate": [
+  "I want to send this tax rate via email.",
+  "Please share the tax rate with someone through email.",
+  "How can I email this tax rate to a colleague?"
+ ],
+ "bench:share_ticket_comment": [
+  "Email a ticket comment to someone.",
+  "Send the ticket comment via email.",
+  "Share the comment linked to a ticket through email."
+ ],
+ "bench:share_user_role": [
+  "Send this user role to my colleague via email.",
+  "Please email this user role to someone.",
+  "Can you forward this user role by email?"
+ ],
+ "bench:share_warehouse": [
+  "Send the warehouse details to the logistics team via email.",
+  "Please share the warehouse inventory list with Carla.",
+  "Can you email information about the warehouse to Frank?"
+ ],
+ "bench:share_warehouse_shelf": [
+  "Email the details of shelf ID 123 to Alex.",
+  "Send the specifications of warehouse shelf number 456 to Lisa.",
+  "Forward shelf information for ID 789 to Mark."
+ ],
+ "bench:share_webhook": [
+  "Send the webhook URL details to our integration team.",
+  "Please email the webhook setup information to Matt.",
+  "Can you share the webhook configuration with the developers?"
+ ],
+ "bench:share_webhook_delivery": [
+  "Send a webhook delivery information via email.",
+  "Can you share this webhook delivery with someone?",
+  "Please email the details of the webhook delivery to a colleague."
+ ],
+ "bench:update_api_key": [
+  "Modify the details for API key ID 1919.",
+  "Update fields for API key number 2020.",
+  "Change some information in API key ID 2121."
+ ],
+ "bench:update_appointment": [
+  "Update details for appointment ID 11.",
+  "I need to change the information for appointment number 6.",
+  "Modify the fields for appointment with ID 19."
+ ],
+ "bench:update_appointment_slot": [
+  "Change the details of the existing appointment slot.",
+  "I need to modify this appointment slot's information.",
+  "Update fields for the specified appointment slot."
+ ],
+ "bench:update_audit_log": [
+  "I want to modify an existing audit log.",
+  "Change some details in the audit log I have.",
+  "Can you update the fields in my current audit log?"
+ ],
+ "bench:update_coupon": [
+  "Change the details of coupon ID 808.",
+  "I need to modify my coupon number 909.",
+  "Edit the information for coupon ID 1010."
+ ],
+ "bench:update_coupon_batch": [
+  "Modify the fields of the current coupon batch.",
+  "Change details in the existing coupon batch.",
+  "Adjust information on a coupon batch."
+ ],
+ "bench:update_customer": [
+  "Update the contact info for customer ID 4041.",
+  "Change the address details for customer number 4243.",
+  "I need to modify the name of customer ID 4445."
+ ],
+ "bench:update_customer_address": [
+  "Modify the details of this customer address.",
+  "Change the information for this existing customer address.",
+  "Can you update the fields for the customer address?"
+ ],
+ "bench:update_document": [
+  "Change some details in document ID 1010.",
+  "Update fields for the document numbered 1111.",
+  "Modify the information in document ID 1212."
+ ],
+ "bench:update_document_version": [
+  "Edit the details of this document version.",
+  "Change some fields in the document version.",
+  "Update information for the existing document version."
+ ],
+ "bench:update_email_template": [
+  "Change details on this existing email template.",
+  "I need to modify the fields of an email template.",
+  "Can you update the information for the email template?"
+ ],
+ "bench:update_employee": [
+  "Change the details for employee ID 101.",
+  "I need to modify information for employee number 202.",
+  "Update the record for employee ID 303."
+ ],
+ "bench:update_employee_salary": [
+  "Modify the salary details for an existing employee.",
+  "Change the salary amount for this worker.",
+  "Update the current salary information of an employee."
+ ],
+ "bench:update_gift_card": [
+  "Modify the details of gift card number 707.",
+  "I need to change the information on gift card ID 808.",
+  "Help me update some fields on my gift card."
+ ],
+ "bench:update_invoice": [
+  "Modify the due date on invoice ID 161718.",
+  "Change the amount on invoice 192021.",
+  "I need to update the invoice number 222324."
+ ],
+ "bench:update_invoice_line": [
+  "Change the details of invoice line 121.",
+  "Update fields for invoice line ID 202.",
+  "Can you modify the information for invoice line 303?"
+ ],
+ "bench:update_leave_balance": [
+  "Modify the leave balance details for this employee.",
+  "Change the leave days for this staff member.",
+  "Update the existing leave balance record."
+ ],
+ "bench:update_leave_request": [
+  "Change the details on leave request ID 001.",
+  "Update leave request number 002 for me.",
+  "I need to modify request ID 003."
+ ],
+ "bench:update_order": [
+  "Change the shipping address on order 001.",
+  "Update the status of order ID 002 to shipped.",
+  "I need to modify the quantity in order 003."
+ ],
+ "bench:update_order_item": [
+  "Change the details of order item 321.",
+  "Update fields for order item ID 654.",
+  "Can you modify the information for order item 987?"
+ ],
+ "bench:update_payment": [
+  "Change the amount for payment ID 101.",
+  "I need to modify the details of payment number 202.",
+  "Edit the information for payment ID 303."
+ ],
+ "bench:update_payment_method": [
+  "Make changes to the existing payment method.",
+  "I need to modify the information related to a payment method.",
+  "Please update the fields for this payment method."
+ ],
+ "bench:update_product": [
+  "Change the price on product ID 5859.",
+  "Update the description for product number 6061.",
+  "I need to modify the stock level of product ID 6263."
+ ],
+ "bench:update_product_category": [
+  "Edit the details of this existing product category.",
+  "Update the fields for the product category.",
+  "Can you modify the product category information?"
+ ],
+ "bench:update_project": [
+  "Update the project with ID 21.",
+  "I need to modify the details of project number 10.",
+  "Change the fields for project linked to ID 34."
+ ],
+ "bench:update_project_milestone": [
+  "Edit the fields of an existing project milestone.",
+  "Change details on milestone id 67890.",
+  "Update the information for this project milestone."
+ ],
+ "bench:update_report_schedule": [
+  "Adjust the fields of the existing report schedule.",
+  "I need to change details in this report schedule.",
+  "Can you modify the information for the report schedule?"
+ ],
+ "bench:update_return_request": [
+  "I need to modify the details of my return request.",
+  "Can you change some fields on return request 12345?",
+  "Help me update the information for my return request."
+ ],
+ "bench:update_review": [
+  "Modify the review with ID 15.",
+  "I need to update the information for review number 2.",
+  "Change the details for review associated with ID 8."
+ ],
+ "bench:update_review_reply": [
+  "Modify the existing review reply details.",
+  "I need to change some fields in this review response.",
+  "Update the review reply with new information."
+ ],
+ "bench:update_shipment": [
+  "Edit the details of shipment ID 123.",
+  "I need to modify the information for shipment number 456.",
+  "Change the address on shipment 789, please."
+ ],
+ "bench:update_shipment_label": [
+  "Change the details on an existing shipment label.",
+  "I need to modify fields in a shipment label.",
+  "Please update the information for this shipment label."
+ ],
+ "bench:update_subscription": [
+  "Edit subscription ID 505 details, please.",
+  "I need to change my subscription number 606.",
+  "Modify the information for subscription ID 707."
+ ],
+ "bench:update_subscription_plan": [
+  "How can I modify an existing subscription plan?",
+  "I need to change some details on a current subscription plan.",
+  "Please help me update the fields of this subscription plan."
+ ],
+ "bench:update_supplier": [
+  "Update the details for supplier ID 10.",
+  "I need to modify supplier information for number 7.",
+  "Change the fields for supplier with ID 23."
+ ],
+ "bench:update_supplier_contract": [
+  "Change the details on supplier contract ID 101.",
+  "Modify the terms for contract number 202.",
+  "Update the information for supplier contract 303."
+ ],
+ "bench:update_support_ticket": [
+  "Change the information on support ticket ID 123.",
+  "Update the details of ticket number 456.",
+  "I need to modify support ticket ID 789."
+ ],
+ "bench:update_task": [
+  "Modify the task details for task ID 101.",
+  "Update fields for task number 202.",
+  "Change some information in task ID 303."
+ ],
+ "bench:update_task_label": [
+  "Change information on an existing task label.",
+  "Edit the task label by id 6789.",
+  "Update the fields of this task label."
+ ],
+ "bench:update_tax_rate": [
+  "I want to modify the existing tax rate details.",
+  "Can you update the information for a current tax rate?",
+  "Please change some fields on this tax rate."
+ ],
+ "bench:update_ticket_comment": [
+  "Modify an existing ticket comment.",
+  "Change the content of a ticket comment.",
+  "Edit a ticket comment with new information."
+ ],
+ "bench:update_user_role": [
+  "I want to modify the details of an existing user role.",
+  "Can you change some fields for this user role?",
+  "Please update this user role's information."
+ ],
+ "bench:update_warehouse": [
+  "Change the details for warehouse ID 101.",
+  "I want to modify warehouse information number 202.",
+  "Update the record for warehouse ID 303."
+ ],
+ "bench:update_warehouse_shelf": [
+  "Modify the details on shelf ID 123.",
+  "Change the specifications for warehouse shelf 456.",
+  "Update the information for the given shelf."
+ ],
+ "bench:update_webhook": [
+  "Change fields in webhook ID 2828.",
+  "Update details for webhook number 2929.",
+  "Modify the information in webhook ID 3030."
+ ],
+ "bench:update_webhook_delivery": [
+  "Change the details of an existing webhook delivery.",
+  "I need to modify a webhook delivery record.",
+  "Can you update the fields for my webhook delivery?"
+ ]
+}

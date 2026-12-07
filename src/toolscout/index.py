@@ -1,4 +1,7 @@
-"""Search over approved tools: BM25 keywords, plus vectors when switched on.
+"""Search over approved tools: vectors when switched on, otherwise BM25 keywords.
+
+Merging the two with Reciprocal Rank Fusion scored worse than vectors alone on the
+benchmark (benchmarks/results_v2.md), so keywords are only the fallback.
 
 The index in .toolscout/index.db is a cache. Deleting it loses nothing.
 """
@@ -14,7 +17,6 @@ from pathlib import Path
 
 from toolscout import embeddings, registry
 
-RRF_K = 60
 log = logging.getLogger(__name__)
 
 
@@ -25,22 +27,14 @@ def search(root: Path, query: str, limit: int = 5) -> list[dict]:
     folder.mkdir(exist_ok=True)
     with closing(sqlite3.connect(folder / "index.db")) as db, db:
         _refresh_keywords(db, tools)
-        rankings = [_keyword_ranking(db, query)]
         try:
-            rankings.append(_vector_ranking(db, root, tools, query))
+            ranking = _vector_ranking(db, root, tools, query)
         except embeddings.EmbeddingError as error:
             log.warning("vector search unavailable, using keywords only: %s", error)
+            ranking = []
+        ranking = ranking or _keyword_ranking(db, query)
     return [{"id": i, "description": tools[i]["description"].split("\n")[0]}
-            for i in fuse(rankings)[:limit]]
-
-
-def fuse(rankings: list[list[str]]) -> list[str]:
-    """Reciprocal Rank Fusion: merge by position, since the scores are not comparable."""
-    scores: dict = {}
-    for ranking in rankings:
-        for position, tool_id in enumerate(ranking, start=1):
-            scores[tool_id] = scores.get(tool_id, 0) + 1 / (RRF_K + position)
-    return sorted(scores, key=lambda i: (-scores[i], i))
+            for i in ranking[:limit]]
 
 
 def _text(tool_id: str, entry: dict) -> str:

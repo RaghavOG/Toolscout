@@ -58,7 +58,6 @@ def quality(size: int, queries: list, provider) -> dict:
             finally:
                 embeddings.configured = original
             results["vector"] = score(vector, answers)
-            results["combined"] = score([index.fuse([k, v]) for k, v in zip(keyword, vector)], answers)
     shutil.rmtree(root, ignore_errors=True)
     return results
 
@@ -75,7 +74,7 @@ def speed(size: int, queries: list) -> tuple[float, float]:
     original = embeddings.configured
     times = {}
     try:
-        for label, provider in (("keyword", None), ("combined", ("random", fake))):
+        for label, provider in (("keyword", None), ("vector", ("random", fake))):
             embeddings.configured = lambda _, p=provider: p
             index.search(root, "warm up")  # builds the index
             samples = []
@@ -87,7 +86,7 @@ def speed(size: int, queries: list) -> tuple[float, float]:
     finally:
         embeddings.configured = original
         shutil.rmtree(root, ignore_errors=True)
-    return times["keyword"], times["combined"]
+    return times["keyword"], times["vector"]
 
 
 def tokens(text: str) -> int:
@@ -134,10 +133,10 @@ def main() -> None:
         for method, s in quality(size, queries, provider).items():
             lines.append(f"| {size} | {method} | {s['top1']:.0%} | {s['top5']:.0%} | {s['mrr']:.2f} |")
     lines += ["", "## Local search time (median, no model or network time)", "",
-              "| Tools | Keyword | Combined |", "|---|---|---|"]
+              "| Tools | Keyword | Vector |", "|---|---|---|"]
     for size in SPEED_SIZES:
-        keyword, combined = speed(size, queries)
-        lines.append(f"| {size} | {keyword:.0f} ms | {combined:.0f} ms |")
+        keyword, vector = speed(size, queries)
+        lines.append(f"| {size} | {keyword:.0f} ms | {vector:.0f} ms |")
     lines += ["", "## Prompt size (estimated at 4 characters per token)", "",
               "| Tools | All loaded | With ToolScout | Smaller by |", "|---|---|---|---|"]
     for size in SPEED_SIZES:
