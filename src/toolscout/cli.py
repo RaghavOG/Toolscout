@@ -4,14 +4,15 @@ import argparse
 import sys
 from pathlib import Path
 
-from toolscout import registry
+from toolscout import index, registry
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="toolscout")
     parser.add_argument("--root", default=".", help="project folder (default: current)")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("sync", help="find @tool functions")
+    sync = commands.add_parser("sync", help="find @tool functions")
+    sync.add_argument("--check", action="store_true", help="write nothing, fail if the list is out of date")
     commands.add_parser("list", help="show tools and their status")
     for name in ("allow", "block"):
         commands.add_parser(name, help=f"{name} tools").add_argument("ids", nargs="+")
@@ -22,9 +23,14 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command == "sync":
-            for label, items in registry.sync(root).items():
+            report = registry.sync(root, check=args.check)
+            stale = report.pop("stale")
+            for label, items in report.items():
                 for item in items:
                     print(f"{label}: {item}")
+            if args.check:
+                print("out of date, run sync" if stale else "up to date")
+                return 1 if stale or report["problems"] else 0
             print(f"{len(registry.load(root))} tool(s) listed in {registry.MANIFEST}")
         elif args.command == "list":
             for tool_id, entry in registry.load(root).items():
@@ -35,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
                 registry.set_status(root, tool_id, status)
                 print(f"{status}: {tool_id}")
         elif args.command == "search":
-            for match in registry.search(root, args.query):
+            for match in index.search(root, args.query):
                 print(f"{match['id']}  {match['description']}")
         else:
             from toolscout.server import build

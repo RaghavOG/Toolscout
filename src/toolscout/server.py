@@ -5,7 +5,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError as McpToolError
 
-from toolscout import registry, runner
+from toolscout import index, registry, runner
 from toolscout.registry import ToolError
 
 
@@ -15,7 +15,7 @@ def build(root: Path) -> FastMCP:
     @mcp.tool
     def search_tools(query: str, limit: int = 5) -> list[dict]:
         """Find tools that match a task. Use this before load_tool or call_tool."""
-        return registry.search(root, query, limit)
+        return index.search(root, query, limit)
 
     @mcp.tool
     def load_tool(tool_id: str) -> dict:
