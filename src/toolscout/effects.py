@@ -7,6 +7,7 @@ result as "safe".
 """
 
 import ast
+import sys
 from pathlib import Path
 
 from toolscout.scanner import SKIP, _marker, _tool_names, excluded
@@ -62,13 +63,15 @@ class Project:
             return node
         seen = seen | {(file, function)}
         targets = []
+        library = module.library_variables(definition)
         # The body only: decorators such as @router.delete are not something the function does.
         for item in (child for statement in definition.body for child in ast.walk(statement)):
             node["effects"] += module.effects(item)
             if isinstance(item, ast.Call):
                 found = module.resolve(item.func)
                 matches = [found] if found else []
-                if not found and isinstance(item.func, ast.Attribute):
+                receiver = item.func.value if isinstance(item.func, ast.Attribute) else None
+                if not found and receiver is not None and not (isinstance(receiver, ast.Name) and receiver.id in library):
                     matches = self.methods(item.func.attr)
                 targets += [t for t in matches if t not in seen and t not in targets]
         node["calls"] = [self.tree(f, name, seen) for f, name in targets]
@@ -136,6 +139,35 @@ class _Module:
             if candidate.is_file() and not SKIP & set(candidate.relative_to(self.root).parts):
                 return candidate.relative_to(self.root).as_posix(), name
         return None
+
+    def library_variables(self, definition) -> set[str]:
+        """Variables only ever made by a standard library call, e.g. db = sqlite3.connect(...).
+
+        Their methods are not this project's, so db.close() must not match a project close().
+        """
+        library, other = set(), set()
+        for node in ast.walk(definition):
+            if isinstance(node, ast.Assign):
+                pairs = [(target, node.value) for target in node.targets]
+            elif isinstance(node, ast.withitem) and node.optional_vars:
+                pairs = [(node.optional_vars, node.context_expr)]
+            else:
+                continue
+            for target, value in pairs:
+                if isinstance(target, ast.Name):
+                    (library if self._from_standard_library(value) else other).add(target.id)
+        return library - other
+
+    def _from_standard_library(self, value) -> bool:
+        if not isinstance(value, ast.Call):
+            return False
+        base = value.func
+        while isinstance(base, ast.Attribute):
+            base = base.value
+        if not (isinstance(base, ast.Name) and base.id in self.names):
+            return False
+        top = self.names[base.id].split(".")[0]
+        return top in sys.stdlib_module_names and not (self.root / f"{top}.py").exists()
 
     def effects(self, node) -> list[tuple[str, str, int]]:
         if isinstance(node, ast.Global):

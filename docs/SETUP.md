@@ -34,6 +34,9 @@ A tool must be a top-level function. Parameters need type hints: `str`, `int`, `
 Wrap a class method in a top-level function. Each call runs in a fresh process, so the function must open
 its own database connection.
 
+If your connection helper also creates tables, every tool that uses it counts as a write and waits for
+approval. Create tables in a separate setup step.
+
 ## 3. Sync and approve
 
 ```powershell

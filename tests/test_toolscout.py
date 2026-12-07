@@ -467,3 +467,19 @@ def test_a_variable_named_like_a_file_is_not_that_module(tmp_path):
     assert Project(tmp_path).tree("m.py", "f")["calls"] == []
     (tmp_path / "n.py").write_text("import cache\ndef f():\n    cache.pop('a')\n")
     assert Project(tmp_path).kinds("n.py", "f") == ["file-write"]
+
+
+def test_library_objects_do_not_match_project_methods(tmp_path):
+    from toolscout.effects import Project
+
+    (tmp_path / "repo.py").write_text("class Repo:\n    def close(self):\n        self.db.commit()\n")
+    (tmp_path / "m.py").write_text(
+        "import sqlite3\nfrom repo import Repo\n"
+        "def reads():\n    db = sqlite3.connect('x')\n    db.close()\n"
+        "def writes():\n    r = Repo()\n    r.close()\n"
+        "def mixed(flag):\n    db = sqlite3.connect('x')\n    if flag:\n        db = Repo()\n    db.close()\n"
+    )
+    project = Project(tmp_path)
+    assert project.kinds("m.py", "reads") == []
+    assert project.kinds("m.py", "writes") == ["database-write"]
+    assert project.kinds("m.py", "mixed") == ["database-write"]
