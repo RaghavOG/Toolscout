@@ -75,6 +75,16 @@ The analysis errs towards false alarms: methods are matched by name across the p
 not a plain string counts as a write. It can still miss effects inside installed libraries. There is no
 way to override a false alarm yet.
 
+## Review page
+
+```powershell
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> review
+```
+
+Opens a page on your own machine listing each tool, what it was detected to touch and its call tree, with
+Approve and Block buttons. If the code changed after the page loaded, approval is refused. The link holds a
+secret that changes on every start. Pending tool *calls* are still approved with `approve <call_id>`.
+
 ## How a call flows
 
 | File | Job |
@@ -85,6 +95,7 @@ way to override a false alarm yet.
 | `index.py` | Vector search when switched on, BM25 keywords otherwise |
 | `effects.py` | Call tree and detected effects |
 | `rerank.py` | Optional model reordering of the top 20 |
+| `review.py` | Local page to approve or block tools |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
 | `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
 | `state.py` | Pending write calls and the audit log |
@@ -96,6 +107,6 @@ way to override a false alarm yet.
 
 - Search quality depends on the settings: see `benchmarks/results_v3.md`. Adding example requests to docstrings helps.
 - Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
-- Write detection is a heuristic, not proof. No visual review page yet.
+- Write detection is a heuristic, not proof.
 - Class methods cannot be tools; wrap them in a top-level function.
 - Only top-level functions with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.

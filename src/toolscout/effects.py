@@ -120,6 +120,13 @@ class _Module:
         """If a call goes to a function in this project, where is it?"""
         if isinstance(function, ast.Name) and function.id in self.functions:
             return self.file, function.id
+        # Only an imported name can stand for a module; a variable that happens to
+        # share a file's name (any letter case, on Windows) cannot.
+        base_name = function
+        while isinstance(base_name, ast.Attribute):
+            base_name = base_name.value
+        if not (isinstance(base_name, ast.Name) and base_name.id in self.names):
+            return None
         parts = self.dotted(function).split(".")
         if len(parts) < 2:
             return None

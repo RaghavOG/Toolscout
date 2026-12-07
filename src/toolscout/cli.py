@@ -1,4 +1,4 @@
-"""Command line: sync, list, allow, block, search, scan, show, pending, approve, deny, log, mcp."""
+"""Command line: sync, list, allow, block, search, scan, show, review, pending, approve, deny, log, mcp."""
 
 import argparse
 import sys
@@ -20,6 +20,9 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("search", help="search approved tools").add_argument("query")
     commands.add_parser("scan", help="list unmarked functions that could become tools")
     commands.add_parser("show", help="call tree and detected effects").add_argument("id", help="module:function")
+    page = commands.add_parser("review", help="approve or block tools in your browser")
+    page.add_argument("--port", type=int, default=0)
+    page.add_argument("--no-browser", action="store_true")
     commands.add_parser("pending", help="show write calls waiting for approval")
     for name in ("approve", "deny"):
         commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
@@ -67,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
                 raise registry.ToolError(f"No function {args.id}")
             print("\n".join(effects.render(effects.Project(root).tree(file, function))))
             print("Detected effects only; absence is not proof of safety.")
+        elif args.command == "review":
+            from toolscout import review
+
+            review.run(root, args.port, not args.no_browser)
         elif args.command == "pending":
             for call in state.pending(root):
                 print(f"{call['id']}  {call['tool_id']}  {call['arguments']}")

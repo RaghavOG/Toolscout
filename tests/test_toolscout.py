@@ -391,3 +391,77 @@ def test_writes_inside_class_methods_are_found(tmp_path):
     assert project.kinds("api.py", "run") == ["delete"]
     assert project.kinds("api.py", "vectors") == ["database-write"]
     assert project.kinds("api.py", "look") == []
+
+
+@pytest.fixture
+def review_site(project):
+    import threading
+
+    from toolscout import review
+
+    httpd, token = review.server(project)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    yield project, f"http://127.0.0.1:{httpd.server_address[1]}/", token
+    httpd.shutdown()
+    httpd.server_close()
+
+
+def fetch(url, data=None, headers=None):
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    body = urllib.parse.urlencode(data).encode() if data else None
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, body, headers or {}), timeout=10) as response:
+            return response.status, response.read().decode()
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode()
+
+
+def test_review_needs_the_secret_and_the_right_host(review_site):
+    root, url, token = review_site
+    assert fetch(url)[0] == 403
+    assert fetch(url + "?token=wrong")[0] == 403
+    assert fetch(url + f"?token={token}", headers={"Host": "evil.example"})[0] == 403
+    assert fetch(url, {"token": "wrong", "id": GET, "action": "approved", "seen": "x"})[0] == 403
+    assert registry.load(root)[GET]["status"] == "pending"
+    status, body = fetch(url + f"?token={token}")
+    assert status == 200 and GET in body and "state-write" not in body
+
+
+def test_review_approves_only_what_was_shown(review_site):
+    from toolscout import review
+
+    root, url, token = review_site
+    seen = review.fingerprint(registry.load(root)[GET])
+    edit(root / "orders.py", "order not found", "something else")
+    status, body = fetch(url, {"token": token, "id": GET, "action": "approved", "seen": seen})
+    assert status == 200 and "changed since the page was loaded" in body
+    assert registry.load(root)[GET]["status"] == "pending"
+    seen = review.fingerprint(registry.load(root)[GET])
+    fetch(url, {"token": token, "id": GET, "action": "approved", "seen": seen})
+    assert registry.load(root)[GET]["status"] == "approved"
+    fetch(url, {"token": token, "id": GET, "action": "blocked", "seen": "stale"})
+    assert registry.load(root)[GET]["status"] == "blocked"
+
+
+def test_review_escapes_text_from_the_code(tmp_path):
+    from toolscout import review
+
+    (tmp_path / "m.py").write_text(
+        "from toolscout import tool\n@tool\ndef f():\n    \"\"\"<script>alert(1)</script>\"\"\"\n"
+    )
+    body = review.page(tmp_path, "t")
+    assert "<script>" not in body and "&lt;script&gt;" in body
+
+
+def test_a_variable_named_like_a_file_is_not_that_module(tmp_path):
+    from toolscout.effects import Project
+
+    (tmp_path / "cache.py").write_text("def pop(key):\n    open(key, 'w')\n")
+    (tmp_path / "m.py").write_text("cache = {}\ndef f():\n    return cache.get('a')\n")
+    assert Project(tmp_path).tree("m.py", "f")["calls"] == []
+    (tmp_path / "n.py").write_text("import cache\ndef f():\n    cache.pop('a')\n")
+    assert Project(tmp_path).kinds("n.py", "f") == ["file-write"]
