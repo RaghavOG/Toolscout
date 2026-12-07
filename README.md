@@ -5,9 +5,9 @@ Turn approved Python functions into agent tools, found by search over one MCP se
 ## Try it (PowerShell, from this folder)
 
 ```powershell
-.\.venv\Scripts\toolscout.exe --root examples\shop sync
-.\.venv\Scripts\toolscout.exe --root examples\shop allow orders:get_order orders:list_orders
-.\.venv\Scripts\toolscout.exe --root examples\shop search "look up an order"
+.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop sync
+.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop allow orders:get_order orders:list_orders
+.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop search "look up an order"
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
