@@ -115,3 +115,11 @@ secret that changes on every start. Pending tool *calls* are still approved with
 - Write detection is a heuristic, not proof.
 - Class methods cannot be tools; wrap them in a top-level function.
 - Only top-level functions with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.
+
+## Test on Linux
+
+`docker build -f Dockerfile.test .` runs the tests and installs the built package. Releasing: [docs/RELEASING.md](docs/RELEASING.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

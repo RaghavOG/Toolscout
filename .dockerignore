@@ -1,0 +1,15 @@
+# Keep secrets and local state out of images.
+.env
+.env.*
+!.env.example
+.git
+.venv
+.toolscout
+**/.toolscout
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+dist
+build
+PRODUCTION_CHECKLIST.md

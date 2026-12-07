@@ -1,0 +1,23 @@
+# Tests on Linux, then installs the built package into a clean environment.
+#   docker build -f Dockerfile.test --build-arg PYTHON=3.12 .
+ARG PYTHON=3.12
+
+FROM python:${PYTHON}-slim AS test
+RUN useradd --create-home tester
+WORKDIR /home/tester/src
+COPY --chown=tester . .
+RUN chown tester .
+USER tester
+RUN python -m venv /home/tester/venv \
+ && /home/tester/venv/bin/pip install -q -e ".[dev]" \
+ && /home/tester/venv/bin/ruff check . \
+ && /home/tester/venv/bin/pytest -q -p no:warnings -p no:cacheprovider \
+ && /home/tester/venv/bin/pip wheel -q --no-deps -w /home/tester/dist .
+
+FROM python:${PYTHON}-slim
+COPY --from=test /home/tester/dist /dist
+COPY examples/shop /shop
+RUN pip install -q /dist/*.whl \
+ && toolscout --root /shop sync \
+ && toolscout --root /shop allow orders:get_order \
+ && toolscout --root /shop search "look up an order" | grep orders:get_order

@@ -8,11 +8,25 @@ version = "0.1.0"
 description = "Turn approved Python functions into agent tools, found by search over MCP."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Raghav Singla" }]
+keywords = ["mcp", "agents", "llm", "tools", "ast"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = ["fastmcp>=3,<4", "starlette"]
 
 [project.optional-dependencies]
 local = ["fastembed"]
 dev = ["pytest", "fastapi", "ruff"]
+
+[project.urls]
+Source = "https://github.com/RaghavOG/Toolscout"
+Issues = "https://github.com/RaghavOG/Toolscout/issues"
 
 [project.scripts]
 toolscout = "toolscout.cli:main"
