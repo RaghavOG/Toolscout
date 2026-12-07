@@ -1,0 +1,802 @@
+[
+ {
+  "query": "I need a way to automatically add special functions for my objects depending on their attributes.",
+  "answer": "lib.dataclasses:dataclass"
+ },
+ {
+  "query": "I have a bunch of formatted pairs and need to extract the info without any repeats. Help?",
+  "answer": "lib.urllib.request:parse_keqv_list"
+ },
+ {
+  "query": "I need a way to find where something was created in the code, but I'm not sure how.",
+  "answer": "lib.inspect:getsourcefile"
+ },
+ {
+  "query": "I need a way to check what a function does without looking it up. Can you help?",
+  "answer": "lib.pydoc:getdoc"
+ },
+ {
+  "query": "Need help creating a function to handle different file types for extraction based on their extensions.",
+  "answer": "lib.shutil:register_unpack_format"
+ },
+ {
+  "query": "I need help finding points to split a collection of numbers into equal parts.",
+  "answer": "lib.statistics:quantiles"
+ },
+ {
+  "query": "I need help extracting values from a tuple of names and strings based on some standard I found.",
+  "answer": "lib.email.utils:decode_params"
+ },
+ {
+  "query": "I'm trying to set up something for managing tasks, but I\u2019m not sure how to do it properly.",
+  "answer": "lib.asyncio.events:set_event_loop"
+ },
+ {
+  "query": "I need to find out who called my function, but I'm not sure how to do it.",
+  "answer": "lib.inspect:currentframe"
+ },
+ {
+  "query": "I'm trying to handle some asynchronous tasks but need help with a confusing concept or tool I've encountered.",
+  "answer": "lib.asyncio.futures:wrap_future"
+ },
+ {
+  "query": "Need a way to check if something is a special function that can pause and resume execution.",
+  "answer": "lib.asyncio.coroutines:iscoroutine"
+ },
+ {
+  "query": "I need a function that decides if certain characters need special handling for encoding.",
+  "answer": "lib.email.quoprimime:body_check"
+ },
+ {
+  "query": "I need a function to handle some old format strings that are tricky to split correctly.",
+  "answer": "lib.http.cookiejar:parse_ns_headers"
+ },
+ {
+  "query": "I need a way to get the initial part of a command for launching another program.",
+  "answer": "lib.multiprocessing.spawn:get_command_line"
+ },
+ {
+  "query": "I need a simple way to show all incoming data in a web page. Any ideas?",
+  "answer": "lib.cgi:test"
+ },
+ {
+  "query": "I need a way to retrieve an item and its identifier from a location or directly. Can you help?",
+  "answer": "lib.pydoc:resolve"
+ },
+ {
+  "query": "I'm trying to figure out when to reveal info about a certain item in my code. Any tips?",
+  "answer": "lib.pydoc:visiblename"
+ },
+ {
+  "query": "Hey, I need to break down this function into something more understandable. Any ideas on how to do that?",
+  "answer": "lib.dis:disassemble"
+ },
+ {
+  "query": "I need help figuring out how to identify text formats in my script.",
+  "answer": "lib.tokenize:detect_encoding"
+ },
+ {
+  "query": "I need a way to handle certain characters in my text. Any ideas?",
+  "answer": "lib.email.quoprimime:header_check"
+ },
+ {
+  "query": "I need help finding a way to access a specific tracking tool or the default one if I don\u2019t specify.",
+  "answer": "lib.logging:getLogger"
+ },
+ {
+  "query": "I need to run a program with specific arguments and a custom environment, but I\u2019m not sure how.",
+  "answer": "lib.os:execlpe"
+ },
+ {
+  "query": "I need to create a new process and set it up properly, but I'm not sure how to do that.",
+  "answer": "lib.pty:fork"
+ },
+ {
+  "query": "I need to combine some folder names correctly, but I\u2019m not sure how to handle certain cases.",
+  "answer": "lib.posixpath:join"
+ },
+ {
+  "query": "I need help with a function to transfer items and handle existing ones nicely.",
+  "answer": "lib.shutil:move"
+ },
+ {
+  "query": "I need a way to get two values from some input, both in lowercase. Any ideas?",
+  "answer": "lib.http.cookiejar:eff_request_host"
+ },
+ {
+  "query": "I need a function to find the middle number from a list, handling odd and even lengths differently.",
+  "answer": "lib.statistics:median_high"
+ },
+ {
+  "query": "Need help creating a URL for a local resource, but not sure how to handle it for different environments.",
+  "answer": "lib.nturl2path:pathname2url"
+ },
+ {
+  "query": "I need to check if a specific location in the filesystem connects multiple routes. Any ideas?",
+  "answer": "lib.posixpath:isjunction"
+ },
+ {
+  "query": "I need to get input without waiting for a newline, but I\u2019m not sure how to do it.",
+  "answer": "lib.tty:setcbreak"
+ },
+ {
+  "query": "I need help with a function that changes settings and returns the previous value for testing purposes.",
+  "answer": "lib.doctest:set_unittest_reportflags"
+ },
+ {
+  "query": "I need a way to get all the actions available in this object. Can you help?",
+  "answer": "lib.multiprocessing.managers:all_methods"
+ },
+ {
+  "query": "I need a way to convert some encoded characters back to normal in a text I have.",
+  "answer": "lib.xml.sax.saxutils:unescape"
+ },
+ {
+  "query": "I need a function that tells me the active regional options for character handling.",
+  "answer": "lib.locale:getlocale"
+ },
+ {
+  "query": "I need a function to grab part of a binary stream but I'm not sure how to do it.",
+  "answer": "lib.pickletools:read_bytes1"
+ },
+ {
+  "query": "I need to convert a URL-encoded string to its original format, but I don't know how to do it.",
+  "answer": "lib.urllib.parse:unquote_to_bytes"
+ },
+ {
+  "query": "Need help making a new item and adding it to another one, with some attributes.",
+  "answer": "lib.xml.etree.ElementTree:SubElement"
+ },
+ {
+  "query": "I need a way to get the architecture info, but I'm stuck figuring it out.",
+  "answer": "lib.platform:machine"
+ },
+ {
+  "query": "I need help excluding certain files while copying directories in my project. Any suggestions?",
+  "answer": "lib.shutil:ignore_patterns"
+ },
+ {
+  "query": "I need a way to list all the variations of a specific function in my code.",
+  "answer": "lib.typing:get_overloads"
+ },
+ {
+  "query": "I'm trying to retrieve something related to a variable but I'm not sure how to do it.",
+  "answer": "lib.cgitb:lookup"
+ },
+ {
+  "query": "Need a way to check if something is a specific type of execution context in Python.",
+  "answer": "lib.inspect:isframe"
+ },
+ {
+  "query": "I need a way to securely input sensitive info in my program without showing anything on the screen.",
+  "answer": "lib.getpass:win_getpass"
+ },
+ {
+  "query": "I need a function that duplicates content and attributes without following links. Any suggestions?",
+  "answer": "lib.shutil:copy2"
+ },
+ {
+  "query": "I need to check if a certain file points to another one in my code. How do I do that?",
+  "answer": "lib.genericpath:islink"
+ },
+ {
+  "query": "Need help finding out system language and character set without changing current environment.",
+  "answer": "lib.locale:getdefaultlocale"
+ },
+ {
+  "query": "I need a way to pause my program at a specific point for troubleshooting, even if it's not set up.",
+  "answer": "lib.pdb:set_trace"
+ },
+ {
+  "query": "I need to break down some encoded text into parts but keep the original format. Any help?",
+  "answer": "lib.email.header:decode_header"
+ },
+ {
+  "query": "I need a way to catch errors and show them nicely in a web format, but also log them if needed.",
+  "answer": "lib.cgitb:enable"
+ },
+ {
+  "query": "I need help getting the lowest values from a list but not sure how to do it efficiently.",
+  "answer": "lib.heapq:nsmallest"
+ },
+ {
+  "query": "Need help converting timestamps to a certain style for headers, with options for timezone handling.",
+  "answer": "lib.email.utils:format_datetime"
+ },
+ {
+  "query": "I have some code that's acting weird and I need help figuring it out.",
+  "answer": "lib.doctest:debug_script"
+ },
+ {
+  "query": "I need a way to handle multiple functions and get their results without waiting for all of them at once.",
+  "answer": "lib.asyncio.tasks:as_completed"
+ },
+ {
+  "query": "I need to break down a web address into its parts easily, but I'm not sure how.",
+  "answer": "lib.urllib.parse:urlparse"
+ },
+ {
+  "query": "I need a function to handle different date and time string patterns. Can you help?",
+  "answer": "lib.http.cookiejar:iso2time"
+ },
+ {
+  "query": "I need to figure out how to manage method lookup order in Python classes effectively.",
+  "answer": "lib.types:resolve_bases"
+ },
+ {
+  "query": "I need to check if something belongs to a certain type of system resource. Any ideas?",
+  "answer": "lib.stat:S_ISCHR"
+ },
+ {
+  "query": "I need to check if a file is in that newer format for pictures. Any suggestions?",
+  "answer": "lib.imghdr:test_webp"
+ },
+ {
+  "query": "I need a way to pull code snippets and their starting point from different parts of my program.",
+  "answer": "lib.inspect:getsourcelines"
+ },
+ {
+  "query": "Need a way to print info to the console, but not sure how to set it up if there's nothing already.",
+  "answer": "lib.logging:debug"
+ },
+ {
+  "query": "I need to add a new warning rule but I'm not sure how to do it.",
+  "answer": "lib.warnings:filterwarnings"
+ },
+ {
+  "query": "I want to check where my function is in its execution cycle. How can I do that?",
+  "answer": "lib.inspect:getgeneratorstate"
+ },
+ {
+  "query": "I need a way to handle something that might run later without messing things up. Got any ideas?",
+  "answer": "lib.asyncio.tasks:ensure_future"
+ },
+ {
+  "query": "I need help converting an address format, but I'm not sure how to handle different versions.",
+  "answer": "lib.ipaddress:ip_address"
+ },
+ {
+  "query": "I need a way to update some attributes in an immutable class instance easily.",
+  "answer": "lib.dataclasses:replace"
+ },
+ {
+  "query": "I need help with a function to convert a specific encoded string format back to its original form.",
+  "answer": "lib.base64:urlsafe_b64decode"
+ },
+ {
+  "query": "I need a way to transform some data for storage and retrieval, but I'm not sure how to start.",
+  "answer": "lib.base64:encode"
+ },
+ {
+  "query": "I need a function to determine the content format and compression from a URL.",
+  "answer": "lib.mimetypes:guess_type"
+ },
+ {
+  "query": "Hey, I need help with cleaning up some text by eliminating certain characters. Any suggestions?",
+  "answer": "lib.email.utils:unquote"
+ },
+ {
+  "query": "I need to handle some data and transform it using a specific structure but I'm not sure how.",
+  "answer": "lib.email:message_from_file"
+ },
+ {
+  "query": "I'm trying to figure out how to set up a worker for my tasks. Any tips?",
+  "answer": "lib.multiprocessing.spawn:get_preparation_data"
+ },
+ {
+  "query": "I need help figuring out how to select the right command for a specific content type.",
+  "answer": "lib.mailcap:findmatch"
+ },
+ {
+  "query": "I need to disable the thing that's waiting for connections in my code. How do I do that?",
+  "answer": "lib.logging.config:stopListening"
+ },
+ {
+  "query": "I need a way to list folders and files in a folder and its subfolders.",
+  "answer": "lib.os:walk"
+ },
+ {
+  "query": "Need a function to traverse a structure and get everything beneath a certain point without any particular sequence.",
+  "answer": "lib.ast:walk"
+ },
+ {
+  "query": "Need a way to check if the app is closing soon. Any suggestions?",
+  "answer": "lib.multiprocessing.util:is_exiting"
+ },
+ {
+  "query": "Need help checking if something is a network connection type.",
+  "answer": "lib.stat:S_ISSOCK"
+ },
+ {
+  "query": "I need help navigating through call records in my code for debugging. Any tips?",
+  "answer": "lib.traceback:walk_stack"
+ },
+ {
+  "query": "I need a function to handle 2-byte binary data and convert it to an integer.",
+  "answer": "lib.pickletools:read_uint2"
+ },
+ {
+  "query": "I need a way to find out what build I'm on, but I'm not sure how to do it.",
+  "answer": "lib.platform:version"
+ },
+ {
+  "query": "I need a way to check if a file is a specific format. Any ideas?",
+  "answer": "lib.imghdr:test_tiff"
+ },
+ {
+  "query": "I need help with parsing command line parameters in my program.",
+  "answer": "lib.getopt:getopt"
+ },
+ {
+  "query": "I need a way to find the unique origin of this item in my code. Any ideas?",
+  "answer": "lib.inspect:getabsfile"
+ },
+ {
+  "query": "I need to move a specific amount of data between two open file handles. How can I do that?",
+  "answer": "lib.tarfile:copyfileobj"
+ },
+ {
+  "query": "I need to find where I'm at in my code while keeping things efficient. Any tips?",
+  "answer": "lib.inspect:getlineno"
+ },
+ {
+  "query": "I need help adjusting regional settings for some functions, but I'm not sure how to do it.",
+  "answer": "lib.locale:setlocale"
+ },
+ {
+  "query": "I need a way to display some settings clearly and nicely. Any suggestions?",
+  "answer": "lib.dis:pretty_flags"
+ },
+ {
+  "query": "I need a way to ensure things run after an init issue, but I'm unsure how to do it.",
+  "answer": "lib.unittest.case:addModuleCleanup"
+ },
+ {
+  "query": "I need to change terminal input behavior for immediate character processing without waiting for a newline.",
+  "answer": "lib.tty:cfmakecbreak"
+ },
+ {
+  "query": "I need to figure out what kind of network options I can work with in my code.",
+  "answer": "lib.multiprocessing.connection:address_type"
+ },
+ {
+  "query": "I need a way to break up a string based on a specific pattern and control the number of breaks.",
+  "answer": "lib.re:split"
+ },
+ {
+  "query": "Need a way to annotate methods that reference the current instance in a clean way.",
+  "answer": "lib.typing:Self"
+ },
+ {
+  "query": "I need a way to create a unique folder for storing files but I'm not sure where to start.",
+  "answer": "lib.tempfile:gettempprefixb"
+ },
+ {
+  "query": "I need a way to compare different IP-related things for ordering.",
+  "answer": "lib.ipaddress:get_mixed_type_key"
+ },
+ {
+  "query": "I want to use a type directly without the long prefix. Any easy way to do that?",
+  "answer": "lib.enum:global_str"
+ },
+ {
+  "query": "Need help with a function to send data to a server and handle timeouts.",
+  "answer": "lib.urllib.request:urlopen"
+ },
+ {
+  "query": "I need to print a critical note, but it doesn't seem to show up anywhere. What's the fix?",
+  "answer": "lib.logging:error"
+ },
+ {
+  "query": "I need a way to indicate a function should not be called or doesn't return anything.",
+  "answer": "lib.typing:Never"
+ },
+ {
+  "query": "I need help checking if something is a special kind of blueprint in Python.",
+  "answer": "lib.inspect:isabstract"
+ },
+ {
+  "query": "I need a way to find the identifier for a specific piece of code, or if it doesn't exist, nothing.",
+  "answer": "lib.inspect:getmodulename"
+ },
+ {
+  "query": "Need a way to define optional fields in a dictionary-like structure for type checking.",
+  "answer": "lib.typing:NotRequired"
+ },
+ {
+  "query": "I need to explore class relationships in Python but I'm not sure how to dive into it.",
+  "answer": "lib.inspect:walktree"
+ },
+ {
+  "query": "I need a way to list all my variables in a web-friendly format. Any suggestions?",
+  "answer": "lib.cgi:print_environ"
+ },
+ {
+  "query": "Need to get some details about a function or class, but not sure how to do it properly.",
+  "answer": "lib.inspect:get_annotations"
+ },
+ {
+  "query": "I need a way to get an available location for a specific group in my code.",
+  "answer": "lib.multiprocessing.connection:arbitrary_address"
+ },
+ {
+  "query": "I need help retrieving info about a function's inputs and their settings.",
+  "answer": "lib.inspect:getfullargspec"
+ },
+ {
+  "query": "I need a way to get the current context in a specific thread, but I\u2019m stuck and confused.",
+  "answer": "lib.asyncio.events:get_running_loop"
+ },
+ {
+  "query": "I need help with a function that handles command line args and returns exit codes, but I\u2019m not sure how.",
+  "answer": "lib.timeit:main"
+ },
+ {
+  "query": "I need a way to validate an interface with isinstance and issubclass for my code. Any ideas?",
+  "answer": "lib.typing:runtime_checkable"
+ },
+ {
+  "query": "I need to convert a specific wildcard format into something more versatile for matching strings. Can you help?",
+  "answer": "lib.fnmatch:translate"
+ },
+ {
+  "query": "Hey, I need a way to check if something is a BMP format. Any ideas?",
+  "answer": "lib.imghdr:test_bmp"
+ },
+ {
+  "query": "I need a tool to ensure my setup follows standards without changing my code. Can you help?",
+  "answer": "lib.wsgiref.validate:validator"
+ },
+ {
+  "query": "I need to check if something is a custom callable with specific attributes. Any ideas?",
+  "answer": "lib.inspect:isfunction"
+ },
+ {
+  "query": "I need to combine a list of numbers into a single total, but I\u2019m not sure how to do it.",
+  "answer": "lib.functools:reduce"
+ },
+ {
+  "query": "I need a way to run a file's contents directly, but I\u2019m not sure how to do it.",
+  "answer": "lib.runpy:run_module"
+ },
+ {
+  "query": "I need to change some text into a format that ends properly for a specific use. How do I do that?",
+  "answer": "lib.tarfile:stn"
+ },
+ {
+  "query": "I need help creating a custom object for handling messages in my code.",
+  "answer": "lib.logging:setLogRecordFactory"
+ },
+ {
+  "query": "I need to log some info to a document or the console if no document is specified.",
+  "answer": "lib.dis:show_code"
+ },
+ {
+  "query": "Need a way to delay loading source code unless requested, but don\u2019t want to overwrite existing entries.",
+  "answer": "lib.linecache:lazycache"
+ },
+ {
+  "query": "I need a way to specify exact values for variables in my code. How can I do this?",
+  "answer": "lib.typing:Literal"
+ },
+ {
+  "query": "Need a way to see the active names and what they hold in a specific async context.",
+  "answer": "lib.inspect:getcoroutinelocals"
+ },
+ {
+  "query": "I need a way to create and share custom DOM-like functionality in my project. Any ideas?",
+  "answer": "lib.xml.dom.domreg:registerDOMImplementation"
+ },
+ {
+  "query": "I need help formatting input for a subprocess without losing special characters. Any ideas?",
+  "answer": "lib.shlex:join"
+ },
+ {
+  "query": "I need to convert an object to a string but want to handle certain keys and characters differently.",
+  "answer": "lib.json:dumps"
+ },
+ {
+  "query": "Need a function to handle timezone conversions for current and given date instances. Any ideas?",
+  "answer": "lib.email.utils:localtime"
+ },
+ {
+  "query": "I need a function that processes text and handles non-byte data. Can you help?",
+  "answer": "lib.tokenize:generate_tokens"
+ },
+ {
+  "query": "I need a way to access nested properties in an object safely.",
+  "answer": "lib.xmlrpc.server:resolve_dotted_attribute"
+ },
+ {
+  "query": "I need a way to get all the valid, non-duplicate locations in sys.path.",
+  "answer": "lib.pydoc:pathdirs"
+ },
+ {
+  "query": "I need help creating a secure random value for password protection. What's the best way to do this?",
+  "answer": "lib.crypt:mksalt"
+ },
+ {
+  "query": "I need a way to break up a text based on certain patterns or spaces. Can you help?",
+  "answer": "lib.shlex:split"
+ },
+ {
+  "query": "I need a way to show the call history in my code for debugging.",
+  "answer": "lib.traceback:print_stack"
+ },
+ {
+  "query": "I need a way to run a command and see what it gives back as a string.",
+  "answer": "lib.subprocess:getoutput"
+ },
+ {
+  "query": "I need to handle some text for messages that need to be readable in older clients. Any ideas?",
+  "answer": "lib.email.quoprimime:header_encode"
+ },
+ {
+  "query": "How can I set a limit for a task to finish by a specific moment?",
+  "answer": "lib.asyncio.timeouts:timeout_at"
+ },
+ {
+  "query": "I need a unique identifier format for a project, but I'm not sure how to generate it.",
+  "answer": "lib.email.utils:make_msgid"
+ },
+ {
+  "query": "I need help formatting a number as text based on regional settings.",
+  "answer": "lib.locale:str"
+ },
+ {
+  "query": "Need a way to find an object by its identifier, or return nothing if it's absent.",
+  "answer": "lib.logging:getHandlerByName"
+ },
+ {
+  "query": "I need a way to go through nested structures one step at a time in a depth-first manner.",
+  "answer": "lib.email.iterators:walk"
+ },
+ {
+  "query": "I need a way to get details about a function's parameters and return type. Any ideas?",
+  "answer": "lib.inspect:signature"
+ },
+ {
+  "query": "I need help finding something by its reference or address in the code, but I\u2019m not sure how.",
+  "answer": "lib.pydoc:locate"
+ },
+ {
+  "query": "I need a way to make a guide for all my files in a project. Any ideas?",
+  "answer": "lib.pydoc:writedocs"
+ },
+ {
+  "query": "I need a quick way to show recent errors in my code but I'm not sure how.",
+  "answer": "lib.traceback:print_last"
+ },
+ {
+  "query": "I need a way to remove the lowest value from a priority structure while keeping it organized.",
+  "answer": "lib.heapq:heappop"
+ },
+ {
+  "query": "I need help with a function to handle a special device but can't find the right way to do it.",
+  "answer": "lib.pty:slave_open"
+ },
+ {
+  "query": "I need a way to define structured data with specific keys and types for better organization in my code.",
+  "answer": "lib.typing:TypedDict"
+ },
+ {
+  "query": "I need help with a function to extract comments from code, but I\u2019m unsure how to format it properly.",
+  "answer": "lib.ast:get_docstring"
+ },
+ {
+  "query": "I need to set up an isolated space for my project dependencies. How do I do that?",
+  "answer": "lib.venv:create"
+ },
+ {
+  "query": "I need a way to limit how long a task can run, but not with the usual methods.",
+  "answer": "lib.asyncio.timeouts:timeout"
+ },
+ {
+  "query": "I need some way to stop the interpreter with a simple command, but I'm not sure how to do it.",
+  "answer": "lib.site:setquit"
+ },
+ {
+  "query": "Need a way to log messages when something goes wrong in my code. Any suggestions?",
+  "answer": "lib.warnings:showwarning"
+ },
+ {
+  "query": "I need to convert this encoded string back to its original format, but I'm not sure how.",
+  "answer": "lib.base64:decodebytes"
+ },
+ {
+  "query": "I need a way to generate a unique identifier with a specific length for my application.",
+  "answer": "lib.secrets:token_urlsafe"
+ },
+ {
+  "query": "I need help calculating a measure of spread for some numbers, but I\u2019m not sure how to do it.",
+  "answer": "lib.statistics:pvariance"
+ },
+ {
+  "query": "I need to bundle some files together with a specific format from a root directory. Can you help?",
+  "answer": "lib.shutil:make_archive"
+ },
+ {
+  "query": "I need a way to generate a sequence of unpredictable data for my application.",
+  "answer": "lib.secrets:token_bytes"
+ },
+ {
+  "query": "I need to monitor all active threads and run a specific callback on them before they begin.",
+  "answer": "lib.threading:settrace_all_threads"
+ },
+ {
+  "query": "I need a way to indicate that a certain attribute should be shared across all instances only.",
+  "answer": "lib.typing:ClassVar"
+ },
+ {
+  "query": "I need help checking if some input text is valid and complete for execution.",
+  "answer": "lib.codeop:compile_command"
+ },
+ {
+  "query": "I need to check what my async function is up to right now.",
+  "answer": "lib.inspect:getcoroutinestate"
+ },
+ {
+  "query": "I need a way to fetch a specific user ID for a process in my code. Any tips?",
+  "answer": "lib.http.server:nobody_uid"
+ },
+ {
+  "query": "I need help converting some data into a specific format, but I'm not sure how to do it.",
+  "answer": "lib.base64:b16encode"
+ },
+ {
+  "query": "I need help with a function that reads a specific number of bytes from a stream, but it\u2019s confusing.",
+  "answer": "lib.pickletools:read_bytes4"
+ },
+ {
+  "query": "Need a way to get a list of available configurations in my Python project.",
+  "answer": "lib.sysconfig:get_scheme_names"
+ },
+ {
+  "query": "I need a way to get all contents of a specific distribution in my project.",
+  "answer": "lib.importlib.metadata:files"
+ },
+ {
+  "query": "I need a way to figure out the size of a string in a specific format.",
+  "answer": "lib.email.base64mime:header_length"
+ },
+ {
+  "query": "I need a way to read XML data from a file and get a structured output.",
+  "answer": "lib.xml.etree.ElementTree:parse"
+ },
+ {
+  "query": "I need help with a function to safely format text for command line usage.",
+  "answer": "lib.shlex:quote"
+ },
+ {
+  "query": "I need a way to get info about the OS and architecture for builds.",
+  "answer": "lib.sysconfig:get_platform"
+ },
+ {
+  "query": "Need help with a function that handles some setup for a new structure and returns a few values.",
+  "answer": "lib.types:prepare_class"
+ },
+ {
+  "query": "I need to link my app to internet tools but I\u2019m not sure how to set it up.",
+  "answer": "lib.webbrowser:register"
+ },
+ {
+  "query": "I need a way to check if a file is a GIF format. Any suggestions?",
+  "answer": "lib.imghdr:test_gif"
+ },
+ {
+  "query": "I need help with a function that restores language preferences to their original state. What should I do?",
+  "answer": "lib.locale:resetlocale"
+ },
+ {
+  "query": "I need a way to get all the functions from an object that aren't private.",
+  "answer": "lib.multiprocessing.managers:public_methods"
+ },
+ {
+  "query": "I need to ask for sensitive input without showing it on the screen. Any ideas?",
+  "answer": "lib.getpass:unix_getpass"
+ },
+ {
+  "query": "Need help creating a tool that modifies another tool while keeping its original info intact.",
+  "answer": "lib.functools:wraps"
+ },
+ {
+  "query": "I need a way to wrap a function with some special behavior for existing functionality.",
+  "answer": "lib.typing:no_type_check_decorator"
+ },
+ {
+  "query": "I need to organize a collection of items based on specific criteria and in a certain order.",
+  "answer": "lib.pydoc:sort_attributes"
+ },
+ {
+  "query": "Need help creating something that keeps track of data and can be looped through.",
+  "answer": "lib.fileinput:input"
+ },
+ {
+  "query": "Need help with a function that combines a key and input for a specific hash type.",
+  "answer": "lib.hmac:new"
+ },
+ {
+  "query": "I need to rearrange a collection of items efficiently, but I'm not sure how to do it quickly.",
+  "answer": "lib.heapq:heapify"
+ },
+ {
+  "query": "I need to duplicate something but handle links and check for duplicates. Any suggestions?",
+  "answer": "lib.shutil:copy"
+ },
+ {
+  "query": "I need to transform some binary data with certain formatting rules for a project I'm working on.",
+  "answer": "lib.quopri:encode"
+ },
+ {
+  "query": "Can you help me rebuild a URL I've split into parts?",
+  "answer": "lib.urllib.parse:urlunparse"
+ },
+ {
+  "query": "I need to check if certain settings apply for specific domains in my network configuration.",
+  "answer": "lib.urllib.request:proxy_bypass_environment"
+ },
+ {
+  "query": "I need to check if something represents an error's call history in Python code.",
+  "answer": "lib.inspect:istraceback"
+ },
+ {
+  "query": "I need a way to process data from a binary stream and get a secure result based on it.",
+  "answer": "lib.hashlib:file_digest"
+ },
+ {
+  "query": "How can I check if something can be used in async code?",
+  "answer": "lib.inspect:isawaitable"
+ },
+ {
+  "query": "I need a way to create a simple class with defined attributes and their types.",
+  "answer": "lib.typing:NamedTuple"
+ },
+ {
+  "query": "I need help mapping MIME types to their associated viewing commands from available sources.",
+  "answer": "lib.mailcap:getcaps"
+ },
+ {
+  "query": "I need to track how many times a function has been accessed in my code. Any ideas?",
+  "answer": "lib.pstats:count_calls"
+ },
+ {
+  "query": "I need a way to check if something can yield values in a non-blocking way.",
+  "answer": "lib.inspect:isasyncgenfunction"
+ },
+ {
+  "query": "Hey, I need to convert a GMT date into a numerical format for my project. Any ideas?",
+  "answer": "lib.calendar:timegm"
+ },
+ {
+  "query": "I need a way to store results of expensive function calls efficiently and track how often they're accessed.",
+  "answer": "lib.functools:lru_cache"
+ },
+ {
+  "query": "I need help with something related to loading dynamic code in macOS, but I'm not sure where to start.",
+  "answer": "lib.ctypes.macholib.dyld:dyld_find"
+ },
+ {
+  "query": "I need to check if something is a certain type of system entity. Any ideas on how to do that?",
+  "answer": "lib.stat:S_ISBLK"
+ },
+ {
+  "query": "I need help extracting lines from two lists after comparing them, but I'm not sure how to do it.",
+  "answer": "lib.difflib:restore"
+ },
+ {
+  "query": "I need a way to reorganize a list of items without sorting them. Any ideas?",
+  "answer": "lib.encodings.punycode:insertion_unsort"
+ },
+ {
+  "query": "I need a way to filter components by their content format in my code.",
+  "answer": "lib.email.iterators:typed_subpart_iterator"
+ },
+ {
+  "query": "I need a function to find files using wildcards, including support for recursive searches.",
+  "answer": "lib.glob:iglob"
+ },
+ {
+  "query": "I need help transforming a string with weird symbols to normal text. How can I do that?",
+  "answer": "lib.urllib.parse:unquote"
+ }
+]

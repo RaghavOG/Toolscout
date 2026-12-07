@@ -1,0 +1,802 @@
+[
+ {
+  "query": "Create a class with automatic methods for its defined fields.",
+  "answer": "lib.dataclasses:dataclass"
+ },
+ {
+  "query": "How can I split a string of key-value pairs into a dictionary without duplicate keys?",
+  "answer": "lib.urllib.request:parse_keqv_list"
+ },
+ {
+  "query": "How can I find the file where this object's code is located?",
+  "answer": "lib.inspect:getsourcefile"
+ },
+ {
+  "query": "Can you help me get the documentation string for this object?",
+  "answer": "lib.pydoc:getdoc"
+ },
+ {
+  "query": "How can I register a new archive format with a custom unpacking function?",
+  "answer": "lib.shutil:register_unpack_format"
+ },
+ {
+  "query": "How can I divide my data into quartiles and get the cut points?",
+  "answer": "lib.statistics:quantiles"
+ },
+ {
+  "query": "How can I decode a list of parameter tuples according to RFC 2231?",
+  "answer": "lib.email.utils:decode_params"
+ },
+ {
+  "query": "How can I set a specific event loop for my asynchronous tasks?",
+  "answer": "lib.asyncio.events:set_event_loop"
+ },
+ {
+  "query": "How can I get the current execution context in my code?",
+  "answer": "lib.inspect:currentframe"
+ },
+ {
+  "query": "How can I convert a standard future object to an asyncio-compatible one?",
+  "answer": "lib.asyncio.futures:wrap_future"
+ },
+ {
+  "query": "How can I check if a variable is a coroutine object?",
+  "answer": "lib.asyncio.coroutines:iscoroutine"
+ },
+ {
+  "query": "How can I check if a character needs to be escaped in quopri encoding?",
+  "answer": "lib.email.quoprimime:body_check"
+ },
+ {
+  "query": "Can you help me parse Netscape cookie headers correctly?",
+  "answer": "lib.http.cookiejar:parse_ns_headers"
+ },
+ {
+  "query": "How can I get the command line used to start a child process?",
+  "answer": "lib.multiprocessing.spawn:get_command_line"
+ },
+ {
+  "query": "How can I create a simple script to display all CGI request data in HTML format?",
+  "answer": "lib.cgi:test"
+ },
+ {
+  "query": "How can I get the name and object from a given path or object?",
+  "answer": "lib.pydoc:resolve"
+ },
+ {
+  "query": "How can I determine if a variable's documentation should be displayed?",
+  "answer": "lib.pydoc:visiblename"
+ },
+ {
+  "query": "How can I view the bytecode of my Python function?",
+  "answer": "lib.dis:disassemble"
+ },
+ {
+  "query": "How can I detect the encoding of a Python source file?",
+  "answer": "lib.tokenize:detect_encoding"
+ },
+ {
+  "query": "How can I check if a character needs to be escaped in an email header?",
+  "answer": "lib.email.quoprimime:header_check"
+ },
+ {
+  "query": "How can I get a logger by name or the root if none is given?",
+  "answer": "lib.logging:getLogger"
+ },
+ {
+  "query": "How can I run a program with arguments and a custom environment in Python?",
+  "answer": "lib.os:execlpe"
+ },
+ {
+  "query": "How can I create a child process that becomes a session leader with a controlling terminal?",
+  "answer": "lib.pty:fork"
+ },
+ {
+  "query": "How can I combine multiple file paths with the correct separators?",
+  "answer": "lib.posixpath:join"
+ },
+ {
+  "query": "How can I move a file or directory to a new location?",
+  "answer": "lib.shutil:move"
+ },
+ {
+  "query": "How can I get the effective host name and request host from a URL?",
+  "answer": "lib.http.cookiejar:eff_request_host"
+ },
+ {
+  "query": "How can I find the higher median value from a list of numbers?",
+  "answer": "lib.statistics:median_high"
+ },
+ {
+  "query": "How can I convert a file path to a relative URL for the file scheme?",
+  "answer": "lib.nturl2path:pathname2url"
+ },
+ {
+  "query": "How can I check if a path is a junction in Python?",
+  "answer": "lib.posixpath:isjunction"
+ },
+ {
+  "query": "How can I set my terminal to cbreak mode?",
+  "answer": "lib.tty:setcbreak"
+ },
+ {
+  "query": "How can I change the unittest option flags and retrieve the old value?",
+  "answer": "lib.doctest:set_unittest_reportflags"
+ },
+ {
+  "query": "How can I get a list of all method names from an object?",
+  "answer": "lib.multiprocessing.managers:all_methods"
+ },
+ {
+  "query": "How can I replace custom HTML entities in a string with their corresponding values?",
+  "answer": "lib.xml.sax.saxutils:unescape"
+ },
+ {
+  "query": "How can I get the current locale settings for language and encoding?",
+  "answer": "lib.locale:getlocale"
+ },
+ {
+  "query": "How can I read a specific number of bytes from a bytes-like object in Python?",
+  "answer": "lib.pickletools:read_bytes1"
+ },
+ {
+  "query": "How can I decode a URL-encoded string to bytes in Python?",
+  "answer": "lib.urllib.parse:unquote_to_bytes"
+ },
+ {
+  "query": "How do I create and add a child element to an existing XML element?",
+  "answer": "lib.xml.etree.ElementTree:SubElement"
+ },
+ {
+  "query": "What type of machine am I running on?",
+  "answer": "lib.platform:machine"
+ },
+ {
+  "query": "How can I exclude specific files when copying a directory in Python?",
+  "answer": "lib.shutil:ignore_patterns"
+ },
+ {
+  "query": "How can I get all the defined overloads for a specific function?",
+  "answer": "lib.typing:get_overloads"
+ },
+ {
+  "query": "How can I get the value of a specific name from a dictionary?",
+  "answer": "lib.cgitb:lookup"
+ },
+ {
+  "query": "How can I check if an object is a frame?",
+  "answer": "lib.inspect:isframe"
+ },
+ {
+  "query": "How can I prompt for a password without showing it in the console on Windows?",
+  "answer": "lib.getpass:win_getpass"
+ },
+ {
+  "query": "How can I copy a file along with its metadata without following symlinks?",
+  "answer": "lib.shutil:copy2"
+ },
+ {
+  "query": "How can I check if a file is a symbolic link in Python?",
+  "answer": "lib.genericpath:islink"
+ },
+ {
+  "query": "How can I get the system's default language and encoding settings without changing the current locale?",
+  "answer": "lib.locale:getdefaultlocale"
+ },
+ {
+  "query": "How can I add a breakpoint in my code for debugging?",
+  "answer": "lib.pdb:set_trace"
+ },
+ {
+  "query": "How can I decode email header values with different charsets?",
+  "answer": "lib.email.header:decode_header"
+ },
+ {
+  "query": "How can I format error tracebacks as HTML and save them to a specific directory?",
+  "answer": "lib.cgitb:enable"
+ },
+ {
+  "query": "How can I get the smallest n elements from a list?",
+  "answer": "lib.heapq:nsmallest"
+ },
+ {
+  "query": "How can I format a datetime to RFC 2822 with GMT instead of +0000?",
+  "answer": "lib.email.utils:format_datetime"
+ },
+ {
+  "query": "How can I debug my test script that's written as a string?",
+  "answer": "lib.doctest:debug_script"
+ },
+ {
+  "query": "How can I wait for multiple coroutines and get their results as they complete?",
+  "answer": "lib.asyncio.tasks:as_completed"
+ },
+ {
+  "query": "How can I split a URL into its main parts like scheme, netloc, and path?",
+  "answer": "lib.urllib.parse:urlparse"
+ },
+ {
+  "query": "How do I parse ISO 8601 date and time strings in Python?",
+  "answer": "lib.http.cookiejar:iso2time"
+ },
+ {
+  "query": "How can I dynamically resolve method resolution order entries in Python?",
+  "answer": "lib.types:resolve_bases"
+ },
+ {
+  "query": "How can I check if a file is a character special device?",
+  "answer": "lib.stat:S_ISCHR"
+ },
+ {
+  "query": "How can I check if an image is in WebP format?",
+  "answer": "lib.imghdr:test_webp"
+ },
+ {
+  "query": "How can I get the source code lines and starting line number for a function?",
+  "answer": "lib.inspect:getsourcelines"
+ },
+ {
+  "query": "How can I log a debug message and ensure a console handler is added automatically?",
+  "answer": "lib.logging:debug"
+ },
+ {
+  "query": "How can I add a warning filter to customize warning behavior in my code?",
+  "answer": "lib.warnings:filterwarnings"
+ },
+ {
+  "query": "How can I check the current state of my generator?",
+  "answer": "lib.inspect:getgeneratorstate"
+ },
+ {
+  "query": "How can I wrap a coroutine in a future object?",
+  "answer": "lib.asyncio.tasks:ensure_future"
+ },
+ {
+  "query": "How can I convert a string or integer to an IP address object?",
+  "answer": "lib.ipaddress:ip_address"
+ },
+ {
+  "query": "How can I create a new instance with updated fields from an existing frozen dataclass?",
+  "answer": "lib.dataclasses:replace"
+ },
+ {
+  "query": "How can I decode a URL-safe Base64 encoded string in Python?",
+  "answer": "lib.base64:urlsafe_b64decode"
+ },
+ {
+  "query": "How can I encode a binary file to Base64 format in Python?",
+  "answer": "lib.base64:encode"
+ },
+ {
+  "query": "How can I determine a file's MIME type and encoding from its URL?",
+  "answer": "lib.mimetypes:guess_type"
+ },
+ {
+  "query": "How can I remove quotes from a string in Python?",
+  "answer": "lib.email.utils:unquote"
+ },
+ {
+  "query": "How can I read and parse an email from a file in Python?",
+  "answer": "lib.email:message_from_file"
+ },
+ {
+  "query": "How can I get information needed for a child process to unpickle its parent object?",
+  "answer": "lib.multiprocessing.spawn:get_preparation_data"
+ },
+ {
+  "query": "How can I find the best matching mailcap entry for a specific file type?",
+  "answer": "lib.mailcap:findmatch"
+ },
+ {
+  "query": "How do I stop the logging server I started earlier?",
+  "answer": "lib.logging.config:stopListening"
+ },
+ {
+  "query": "How can I iterate through all directories and files in a directory tree?",
+  "answer": "lib.os:walk"
+ },
+ {
+  "query": "Can you help me get all nodes in an AST starting from a specific node?",
+  "answer": "lib.ast:walk"
+ },
+ {
+  "query": "How can I check if my process is shutting down?",
+  "answer": "lib.multiprocessing.util:is_exiting"
+ },
+ {
+  "query": "How can I check if a file descriptor is for a socket in Python?",
+  "answer": "lib.stat:S_ISSOCK"
+ },
+ {
+  "query": "How can I get the current stack frames and line numbers in my code?",
+  "answer": "lib.traceback:walk_stack"
+ },
+ {
+  "query": "How do I read a 2-byte unsigned integer from a byte stream in Python?",
+  "answer": "lib.pickletools:read_uint2"
+ },
+ {
+  "query": "How can I get the system's release version in my code?",
+  "answer": "lib.platform:version"
+ },
+ {
+  "query": "How can I check if an image file is a TIFF format?",
+  "answer": "lib.imghdr:test_tiff"
+ },
+ {
+  "query": "Help me parse command line options and arguments in my Python script.",
+  "answer": "lib.getopt:getopt"
+ },
+ {
+  "query": "How can I get the absolute path of a file for a specific object?",
+  "answer": "lib.inspect:getabsfile"
+ },
+ {
+  "query": "How can I copy data from one file-like object to another in Python?",
+  "answer": "lib.tarfile:copyfileobj"
+ },
+ {
+  "query": "How can I get the current line number from a frame object in Python?",
+  "answer": "lib.inspect:getlineno"
+ },
+ {
+  "query": "How can I change the locale settings for my application?",
+  "answer": "lib.locale:setlocale"
+ },
+ {
+  "query": "Can you show me a nice format for displaying code flags?",
+  "answer": "lib.dis:pretty_flags"
+ },
+ {
+  "query": "How can I ensure cleanup runs even if module setup fails?",
+  "answer": "lib.unittest.case:addModuleCleanup"
+ },
+ {
+  "query": "How can I change the terminal to cbreak mode in my Python program?",
+  "answer": "lib.tty:cfmakecbreak"
+ },
+ {
+  "query": "How can I find out the address types available in Python?",
+  "answer": "lib.multiprocessing.connection:address_type"
+ },
+ {
+  "query": "How can I split a string by a pattern and get all resulting substrings?",
+  "answer": "lib.re:split"
+ },
+ {
+  "query": "How can I type the return value of self in my class methods?",
+  "answer": "lib.typing:Self"
+ },
+ {
+  "query": "What is the default byte prefix for temporary directories in Python?",
+  "answer": "lib.tempfile:gettempprefixb"
+ },
+ {
+  "query": "How can I sort IP addresses and networks together in Python?",
+  "answer": "lib.ipaddress:get_mixed_type_key"
+ },
+ {
+  "query": "How do I access an enum value without using the class name?",
+  "answer": "lib.enum:global_str"
+ },
+ {
+  "query": "How can I open a URL and send some data to the server?",
+  "answer": "lib.urllib.request:urlopen"
+ },
+ {
+  "query": "How can I log an error message and ensure a console handler is set up automatically?",
+  "answer": "lib.logging:error"
+ },
+ {
+  "query": "How can I define a function that should never be called?",
+  "answer": "lib.typing:Never"
+ },
+ {
+  "query": "How can I check if a class is an abstract base class?",
+  "answer": "lib.inspect:isabstract"
+ },
+ {
+  "query": "How can I get the module name from a file path in Python?",
+  "answer": "lib.inspect:getmodulename"
+ },
+ {
+  "query": "How can I define an optional key in a dictionary type?",
+  "answer": "lib.typing:NotRequired"
+ },
+ {
+  "query": "How can I recursively explore class hierarchies in Python?",
+  "answer": "lib.inspect:walktree"
+ },
+ {
+  "query": "How can I display the environment variables as HTML?",
+  "answer": "lib.cgi:print_environ"
+ },
+ {
+  "query": "How can I get the annotations for a callable or class in Python?",
+  "answer": "lib.inspect:get_annotations"
+ },
+ {
+  "query": "How can I get a free address for my socket connection?",
+  "answer": "lib.multiprocessing.connection:arbitrary_address"
+ },
+ {
+  "query": "How can I get the parameter names and default values of a function?",
+  "answer": "lib.inspect:getfullargspec"
+ },
+ {
+  "query": "How can I get the current event loop in my asynchronous code?",
+  "answer": "lib.asyncio.events:get_running_loop"
+ },
+ {
+  "query": "How do I run a script with command line arguments and handle exceptions?",
+  "answer": "lib.timeit:main"
+ },
+ {
+  "query": "How can I create a protocol that works with isinstance and issubclass?",
+  "answer": "lib.typing:runtime_checkable"
+ },
+ {
+  "query": "How can I convert a shell pattern to a regex expression?",
+  "answer": "lib.fnmatch:translate"
+ },
+ {
+  "query": "How can I check if an image file is a BMP format?",
+  "answer": "lib.imghdr:test_bmp"
+ },
+ {
+  "query": "How can I ensure my WSGI application is compliant with the specification?",
+  "answer": "lib.wsgiref.validate:validator"
+ },
+ {
+  "query": "How can I check if an object is a user-defined function in Python?",
+  "answer": "lib.inspect:isfunction"
+ },
+ {
+  "query": "Can you help me combine all the numbers in a list into a single total?",
+  "answer": "lib.functools:reduce"
+ },
+ {
+  "query": "How can I execute a module's code without importing it in Python?",
+  "answer": "lib.runpy:run_module"
+ },
+ {
+  "query": "How can I convert a string to a null-terminated byte sequence in Python?",
+  "answer": "lib.tarfile:stn"
+ },
+ {
+  "query": "How can I customize the creation of log records in my application?",
+  "answer": "lib.logging:setLogRecordFactory"
+ },
+ {
+  "query": "Can you show me the code details and save it to a file?",
+  "answer": "lib.dis:show_code"
+ },
+ {
+  "query": "How can I set up a delayed loading cache for a specific file in Python?",
+  "answer": "lib.linecache:lazycache"
+ },
+ {
+  "query": "How can I define a variable that only accepts specific string values?",
+  "answer": "lib.typing:Literal"
+ },
+ {
+  "query": "How can I retrieve the current values of local variables in my coroutine?",
+  "answer": "lib.inspect:getcoroutinelocals"
+ },
+ {
+  "query": "How do I register a custom DOM implementation factory function?",
+  "answer": "lib.xml.dom.domreg:registerDOMImplementation"
+ },
+ {
+  "query": "How can I create a shell-escaped string from a list of command arguments?",
+  "answer": "lib.shlex:join"
+ },
+ {
+  "query": "How can I convert a Python object to a JSON string and skip non-basic keys?",
+  "answer": "lib.json:dumps"
+ },
+ {
+  "query": "How can I get the current local time as an aware datetime object?",
+  "answer": "lib.email.utils:localtime"
+ },
+ {
+  "query": "How can I convert Python code strings into tokens using a readline function?",
+  "answer": "lib.tokenize:generate_tokens"
+ },
+ {
+  "query": "How can I access a nested attribute while avoiding private attributes in Python?",
+  "answer": "lib.xmlrpc.server:resolve_dotted_attribute"
+ },
+ {
+  "query": "Can you help me get a list of unique, absolute paths from sys.path?",
+  "answer": "lib.pydoc:pathdirs"
+ },
+ {
+  "query": "Can you help me generate a salt for password hashing?",
+  "answer": "lib.crypt:mksalt"
+ },
+ {
+  "query": "Can you help me split a string using shell-like syntax?",
+  "answer": "lib.shlex:split"
+ },
+ {
+  "query": "How can I print a stack trace from my current location in the code?",
+  "answer": "lib.traceback:print_stack"
+ },
+ {
+  "query": "How can I get the output of a shell command as a string?",
+  "answer": "lib.subprocess:getoutput"
+ },
+ {
+  "query": "How can I encode an email header line using quoted-printable encoding?",
+  "answer": "lib.email.quoprimime:header_encode"
+ },
+ {
+  "query": "How can I set a timeout for an asynchronous task using an absolute time?",
+  "answer": "lib.asyncio.timeouts:timeout_at"
+ },
+ {
+  "query": "How can I generate a unique Message-ID string for my email?",
+  "answer": "lib.email.utils:make_msgid"
+ },
+ {
+  "query": "How can I convert a float to a string using the current locale settings?",
+  "answer": "lib.locale:str"
+ },
+ {
+  "query": "How can I find a logging handler by its name?",
+  "answer": "lib.logging:getHandlerByName"
+ },
+ {
+  "query": "Can you help me iterate through all parts of an email message?",
+  "answer": "lib.email.iterators:walk"
+ },
+ {
+  "query": "How can I get the parameters of a function or method?",
+  "answer": "lib.inspect:signature"
+ },
+ {
+  "query": "How can I find an object by its name or dotted path in Python?",
+  "answer": "lib.pydoc:locate"
+ },
+ {
+  "query": "Can you help me generate HTML documentation for all my Python modules in a directory?",
+  "answer": "lib.pydoc:writedocs"
+ },
+ {
+  "query": "How can I quickly print the last exception that occurred in my code?",
+  "answer": "lib.traceback:print_last"
+ },
+ {
+  "query": "How can I remove the smallest element from a priority queue in Python?",
+  "answer": "lib.heapq:heappop"
+ },
+ {
+  "query": "How do I open a pty slave and get the file descriptor?",
+  "answer": "lib.pty:slave_open"
+ },
+ {
+  "query": "Can you help me create a typed dictionary for a 2D point with x, y, and label?",
+  "answer": "lib.typing:TypedDict"
+ },
+ {
+  "query": "How can I get the docstring from a code node and clean it up?",
+  "answer": "lib.ast:get_docstring"
+ },
+ {
+  "query": "Can you help me set up a virtual environment in a specific directory?",
+  "answer": "lib.venv:create"
+ },
+ {
+  "query": "How can I set a timeout for an async task in Python?",
+  "answer": "lib.asyncio.timeouts:timeout"
+ },
+ {
+  "query": "How can I create exit commands that close the interpreter when called?",
+  "answer": "lib.site:setquit"
+ },
+ {
+  "query": "How can I customize the way warnings are logged to a file?",
+  "answer": "lib.warnings:showwarning"
+ },
+ {
+  "query": "How can I convert a base-64 encoded bytestring back to bytes?",
+  "answer": "lib.base64:decodebytes"
+ },
+ {
+  "query": "Can you help me generate a random URL-safe string with 16 bytes?",
+  "answer": "lib.secrets:token_urlsafe"
+ },
+ {
+  "query": "How do I calculate the population variance of a list of numbers in Python?",
+  "answer": "lib.statistics:pvariance"
+ },
+ {
+  "query": "Help me create a zip archive from a specific directory.",
+  "answer": "lib.shutil:make_archive"
+ },
+ {
+  "query": "I need to generate a random byte string of 16 bytes.",
+  "answer": "lib.secrets:token_bytes"
+ },
+ {
+  "query": "How can I set a trace function for all running threads in my Python program?",
+  "answer": "lib.threading:settrace_all_threads"
+ },
+ {
+  "query": "How do I declare a class variable in a Python class?",
+  "answer": "lib.typing:ClassVar"
+ },
+ {
+  "query": "How can I check if my Python command is complete and valid?",
+  "answer": "lib.codeop:compile_command"
+ },
+ {
+  "query": "How can I check the current state of a coroutine?",
+  "answer": "lib.inspect:getcoroutinestate"
+ },
+ {
+  "query": "How can I find the user ID for the nobody user in my system?",
+  "answer": "lib.http.server:nobody_uid"
+ },
+ {
+  "query": "How can I convert a byte string to Base16 format in Python?",
+  "answer": "lib.base64:b16encode"
+ },
+ {
+  "query": "How do I read a specific number of bytes from a BytesIO object in Python?",
+  "answer": "lib.pickletools:read_bytes4"
+ },
+ {
+  "query": "Can you give me the names of the installation schemes available?",
+  "answer": "lib.sysconfig:get_scheme_names"
+ },
+ {
+  "query": "How can I get a list of files for a specific package?",
+  "answer": "lib.importlib.metadata:files"
+ },
+ {
+  "query": "How can I find the length of a string after base64 encoding it?",
+  "answer": "lib.email.base64mime:header_length"
+ },
+ {
+  "query": "How can I read an XML file and create an element tree from it?",
+  "answer": "lib.xml.etree.ElementTree:parse"
+ },
+ {
+  "query": "How can I escape a string for safe use in a shell command?",
+  "answer": "lib.shlex:quote"
+ },
+ {
+  "query": "What string identifies the current operating system and architecture on my machine?",
+  "answer": "lib.sysconfig:get_platform"
+ },
+ {
+  "query": "How can I call a metaclass's prepare method and get its results?",
+  "answer": "lib.types:prepare_class"
+ },
+ {
+  "query": "How can I add a new browser option in my Python program?",
+  "answer": "lib.webbrowser:register"
+ },
+ {
+  "query": "How can I check if an image is a GIF format?",
+  "answer": "lib.imghdr:test_gif"
+ },
+ {
+  "query": "How can I reset the locale to its default settings?",
+  "answer": "lib.locale:resetlocale"
+ },
+ {
+  "query": "Can you help me get a list of public methods from an object?",
+  "answer": "lib.multiprocessing.managers:public_methods"
+ },
+ {
+  "query": "How can I prompt for a password without displaying it on the screen?",
+  "answer": "lib.getpass:unix_getpass"
+ },
+ {
+  "query": "How can I create a decorator that updates metadata of the wrapped function?",
+  "answer": "lib.functools:wraps"
+ },
+ {
+  "query": "How can I apply a decorator without type checking in my function?",
+  "answer": "lib.typing:no_type_check_decorator"
+ },
+ {
+  "query": "Can you help me sort a list of attributes by fields and then alphabetically?",
+  "answer": "lib.pydoc:sort_attributes"
+ },
+ {
+  "query": "How can I create an iterable object for reading multiple files in Python?",
+  "answer": "lib.fileinput:input"
+ },
+ {
+  "query": "How can I create a new hashing object with a key and initial message?",
+  "answer": "lib.hmac:new"
+ },
+ {
+  "query": "How can I turn a list into a heap efficiently?",
+  "answer": "lib.heapq:heapify"
+ },
+ {
+  "query": "How can I copy a file to a different location without following symlinks?",
+  "answer": "lib.shutil:copy"
+ },
+ {
+  "query": "How can I encode binary data using quoted-printable format in Python?",
+  "answer": "lib.quopri:encode"
+ },
+ {
+  "query": "How can I combine URL components back into a full URL?",
+  "answer": "lib.urllib.parse:urlunparse"
+ },
+ {
+  "query": "How can I check if a proxy should be bypassed for a specific host?",
+  "answer": "lib.urllib.request:proxy_bypass_environment"
+ },
+ {
+  "query": "How can I check if an object is a traceback?",
+  "answer": "lib.inspect:istraceback"
+ },
+ {
+  "query": "How can I hash the contents of a binary file in Python?",
+  "answer": "lib.hashlib:file_digest"
+ },
+ {
+  "query": "How can I check if an object can be awaited in Python?",
+  "answer": "lib.inspect:isawaitable"
+ },
+ {
+  "query": "How do I create a typed version of a named tuple in Python?",
+  "answer": "lib.typing:NamedTuple"
+ },
+ {
+  "query": "Can you show me the mailcap database as a dictionary of MIME types?",
+  "answer": "lib.mailcap:getcaps"
+ },
+ {
+  "query": "How can I get the total number of calls received by my functions?",
+  "answer": "lib.pstats:count_calls"
+ },
+ {
+  "query": "How can I check if a function is an async generator?",
+  "answer": "lib.inspect:isasyncgenfunction"
+ },
+ {
+  "query": "How can I convert a GMT date and time to a Unix timestamp in Python?",
+  "answer": "lib.calendar:timegm"
+ },
+ {
+  "query": "How can I create a least-recently-used cache for my function in Python?",
+  "answer": "lib.functools:lru_cache"
+ },
+ {
+  "query": "How can I locate a library or framework in macOS?",
+  "answer": "lib.ctypes.macholib.dyld:dyld_find"
+ },
+ {
+  "query": "How can I check if a file is a block special device?",
+  "answer": "lib.stat:S_ISBLK"
+ },
+ {
+  "query": "How can I get the original lines from a text difference?",
+  "answer": "lib.difflib:restore"
+ },
+ {
+  "query": "How do I implement insertion unsort coding in Python?",
+  "answer": "lib.encodings.punycode:insertion_unsort"
+ },
+ {
+  "query": "How can I loop through email parts with a specific MIME type?",
+  "answer": "lib.email.iterators:typed_subpart_iterator"
+ },
+ {
+  "query": "How can I get an iterator for files matching a pattern, including subdirectories?",
+  "answer": "lib.glob:iglob"
+ },
+ {
+  "query": "How do I convert percent-encoded strings to regular text in Python?",
+  "answer": "lib.urllib.parse:unquote"
+ }
+]

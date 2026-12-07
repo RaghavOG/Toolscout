@@ -1,0 +1,199 @@
+{
+ "stdio keyword: server start to ready": {
+  "n": 5,
+  "p50": 1221.8,
+  "p95": 1256.4,
+  "p99": 1256.4,
+  "max": 1256.4
+ },
+ "stdio keyword: search_tools": {
+  "n": 40,
+  "p50": 26.7,
+  "p95": 48.0,
+  "p99": 82.4,
+  "max": 82.4
+ },
+ "stdio keyword: load_tool": {
+  "n": 40,
+  "p50": 16.3,
+  "p95": 36.4,
+  "p99": 45.5,
+  "max": 45.5
+ },
+ "stdio keyword: call_tool": {
+  "n": 40,
+  "p50": 225.9,
+  "p95": 308.7,
+  "p99": 336.6,
+  "max": 336.6
+ },
+ "http keyword: search_tools": {
+  "n": 40,
+  "p50": 50.1,
+  "p95": 86.6,
+  "p99": 98.0,
+  "max": 98.0
+ },
+ "http keyword: load_tool": {
+  "n": 40,
+  "p50": 31.1,
+  "p95": 51.6,
+  "p99": 72.2,
+  "max": 72.2
+ },
+ "http keyword: call_tool": {
+  "n": 40,
+  "p50": 262.4,
+  "p95": 316.2,
+  "p99": 340.0,
+  "max": 340.0
+ },
+ "http keyword: search, 1 callers": {
+  "n": 100,
+  "p50": 41.5,
+  "p95": 75.3,
+  "p99": 96.3,
+  "max": 110.9,
+  "errors": 0,
+  "per_second": 18.96
+ },
+ "http keyword: search, 5 callers": {
+  "n": 100,
+  "p50": 154.8,
+  "p95": 248.5,
+  "p99": 364.5,
+  "max": 379.9,
+  "errors": 0,
+  "per_second": 15.85
+ },
+ "http keyword: search, 20 callers": {
+  "n": 100,
+  "p50": 787.3,
+  "p95": 1576.2,
+  "p99": 1653.9,
+  "max": 1718.8,
+  "errors": 0,
+  "per_second": 6.42
+ },
+ "http keyword: search, 50 callers": {
+  "n": 100,
+  "p50": 2331.0,
+  "p95": 4754.9,
+  "p99": 4803.4,
+  "max": 4862.0,
+  "errors": 0,
+  "per_second": 2.96
+ },
+ "http: call_tool, 1 callers": {
+  "n": 60,
+  "p50": 250.3,
+  "p95": 326.3,
+  "p99": 357.1,
+  "max": 357.1,
+  "errors": 0,
+  "per_second": 3.66
+ },
+ "http: call_tool, 5 callers": {
+  "n": 60,
+  "p50": 294.4,
+  "p95": 521.6,
+  "p99": 588.6,
+  "max": 588.6,
+  "errors": 0,
+  "per_second": 8.98
+ },
+ "http: call_tool, 20 callers": {
+  "n": 60,
+  "p50": 832.4,
+  "p95": 2431.2,
+  "p99": 2655.6,
+  "max": 2655.6,
+  "errors": 0,
+  "per_second": 4.22
+ },
+ "stdio vector: server start to ready": {
+  "n": 5,
+  "p50": 1174.8,
+  "p95": 1524.6,
+  "p99": 1524.6,
+  "max": 1524.6
+ },
+ "stdio vector: search_tools": {
+  "n": 40,
+  "p50": 465.4,
+  "p95": 716.9,
+  "p99": 1161.5,
+  "max": 1161.5
+ },
+ "stdio vector: load_tool": {
+  "n": 40,
+  "p50": 16.0,
+  "p95": 24.2,
+  "p99": 30.3,
+  "max": 30.3
+ },
+ "stdio vector: call_tool": {
+  "n": 40,
+  "p50": 242.6,
+  "p95": 299.3,
+  "p99": 409.9,
+  "max": 409.9
+ },
+ "http vector: search_tools": {
+  "n": 40,
+  "p50": 465.7,
+  "p95": 619.1,
+  "p99": 728.7,
+  "max": 728.7
+ },
+ "http vector: load_tool": {
+  "n": 40,
+  "p50": 32.2,
+  "p95": 40.7,
+  "p99": 70.2,
+  "max": 70.2
+ },
+ "http vector: call_tool": {
+  "n": 40,
+  "p50": 254.1,
+  "p95": 301.4,
+  "p99": 369.6,
+  "max": 369.6
+ },
+ "http vector: search, 1 callers": {
+  "n": 100,
+  "p50": 483.1,
+  "p95": 701.7,
+  "p99": 941.8,
+  "max": 983.6,
+  "errors": 0,
+  "per_second": 1.94
+ },
+ "http vector: search, 5 callers": {
+  "n": 100,
+  "p50": 914.0,
+  "p95": 1197.2,
+  "p99": 1249.1,
+  "max": 1316.1,
+  "errors": 0,
+  "per_second": 4.55
+ },
+ "http vector: search, 20 callers": {
+  "n": 100,
+  "p50": 2763.6,
+  "p95": 3769.5,
+  "p99": 4004.0,
+  "max": 4088.9,
+  "errors": 0,
+  "per_second": 3.76
+ },
+ "http vector: search, 50 callers": {
+  "n": 100,
+  "p50": 6940.6,
+  "p95": 9055.6,
+  "p99": 10827.8,
+  "max": 11029.9,
+  "errors": 0,
+  "per_second": 2.25
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "split": {
+  "direct 100": {
+   "requests": 45,
+   "made_a_call": 36,
+   "right_when_it_called_%": 94.4
+  },
+  "scout vector 100": {
+   "requests": 45,
+   "made_a_call": 40,
+   "right_when_it_called_%": 100.0
+  },
+  "scout vector + rerank 100": {
+   "requests": 45,
+   "made_a_call": 38,
+   "right_when_it_called_%": 100.0
+  },
+  "scout vector 1000": {
+   "requests": 100,
+   "made_a_call": 74,
+   "right_when_it_called_%": 82.4
+  },
+  "scout vector + rerank 1000": {
+   "requests": 100,
+   "made_a_call": 72,
+   "right_when_it_called_%": 83.3
+  }
+ },
+ "replayed_no_call_requests": {
+  "n": 26,
+  "answered in words without calling": 17,
+  "right tool was in its search results": 22,
+  "call_tool failed": 2,
+  "called this time": 9,
+  "examples": [
+   {
+    "request": "How can I check if a variable is a coroutine object?",
+    "reply": "To check if a variable is a coroutine object, you can use the `iscoroutine` function from the `asyncio` library. Here's how you can do it:\n\n1. **Check if a variable is a coroutine object**:\n   - Use t"
+   },
+   {
+    "request": "How can I check if a character needs to be escaped in quopri encoding?",
+    "reply": "To check if a character needs to be escaped in quoted-printable (quopri) encoding, you can use the following tools:\n\n1. **`lib.quopri:needsquoting`**: This function decides whether a particular byte o"
+   },
+   {
+    "request": "Can you help me parse Netscape cookie headers correctly?",
+    "reply": "I have found a tool that can parse Netscape cookie headers. I will proceed to call this tool. Please provide the Netscape cookie headers you would like to parse."
+   },
+   {
+    "request": "How can I view the bytecode of my Python function?",
+    "reply": "To view the bytecode of your Python function, you can use the `dis` module, specifically the `dis` function to disassemble the function or the `code_info` function for formatted details. Here\u2019s how yo"
+   }
+  ]
+ }
+}

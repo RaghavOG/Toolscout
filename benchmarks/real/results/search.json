@@ -1,0 +1,92 @@
+{
+ "keyword | 500 tools": {
+  "n": 100,
+  "p50": 5.6,
+  "p95": 6.3,
+  "p99": 7.9,
+  "max": 8.3,
+  "top5": 90.0,
+  "fallback_warnings": 0
+ },
+ "openai vector, local SQLite | 500 tools": {
+  "n": 100,
+  "p50": 385.7,
+  "p95": 530.3,
+  "p99": 603.7,
+  "max": 616.1,
+  "top5": 98.0,
+  "fallback_warnings": 0
+ },
+ "openai vector + rerank | 500 tools": {
+  "n": 100,
+  "p50": 1518.2,
+  "p95": 1891.5,
+  "p99": 2108.0,
+  "max": 2245.5,
+  "top5": 99.0,
+  "fallback_warnings": 0
+ },
+ "plugin: qdrant | 500 tools": {
+  "n": 100,
+  "p50": 835.2,
+  "p95": 999.5,
+  "p99": 1128.0,
+  "max": 1181.3,
+  "top5": 98.0,
+  "fallback_warnings": 0
+ },
+ "plugin: pinecone | 500 tools": {
+  "n": 100,
+  "p50": 1564.7,
+  "p95": 1758.0,
+  "p99": 1800.4,
+  "max": 1942.8,
+  "top5": 98.0,
+  "fallback_warnings": 0
+ },
+ "keyword | 1000 tools": {
+  "n": 100,
+  "p50": 18.0,
+  "p95": 33.3,
+  "p99": 44.9,
+  "max": 46.3,
+  "top5": 88.0,
+  "fallback_warnings": 0
+ },
+ "openai vector, local SQLite | 1000 tools": {
+  "n": 100,
+  "p50": 453.7,
+  "p95": 596.2,
+  "p99": 764.2,
+  "max": 954.2,
+  "top5": 95.0,
+  "fallback_warnings": 0
+ },
+ "openai vector + rerank | 1000 tools": {
+  "n": 100,
+  "p50": 1603.6,
+  "p95": 2067.7,
+  "p99": 2446.0,
+  "max": 2804.3,
+  "top5": 98.0,
+  "fallback_warnings": 0
+ },
+ "plugin: qdrant | 1000 tools": {
+  "n": 100,
+  "p50": 843.6,
+  "p95": 948.5,
+  "p99": 1001.7,
+  "max": 1132.3,
+  "top5": 95.0,
+  "fallback_warnings": 0
+ },
+ "plugin: pinecone | 1000 tools": {
+  "n": 100,
+  "p50": 1611.3,
+  "p95": 1820.4,
+  "p99": 1928.5,
+  "max": 1947.2,
+  "top5": 95.0,
+  "fallback_warnings": 0
+ }
+}
