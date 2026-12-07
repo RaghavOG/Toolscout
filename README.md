@@ -20,6 +20,10 @@ embeddings = "openai"   # sends tool names, descriptions, parameter names and qu
 embeddings = "local"    # needs: pip install "toolscout[local]", downloads a model on first use
 ```
 
+Add `rerank = "openai"` to let `gpt-4o-mini` reorder the top 20. It is much more accurate and much slower
+(about 1.6 s per search in our test, against 0.4 s), costs a model call per search, and sends the query,
+tool ids and first description lines to OpenAI.
+
 For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search uses keywords only.
 
 ## What happens when code changes (run `sync`)
@@ -65,6 +69,7 @@ Read [SECURITY.md](SECURITY.md) before using it on anything real.
 | `scanner.py` | Reads source code (without running it) and builds each parameter schema |
 | `registry.py` | `toolscout.tools.json`: approval and change detection |
 | `index.py` | Vector search when switched on, BM25 keywords otherwise |
+| `rerank.py` | Optional model reordering of the top 20 |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
 | `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
 | `state.py` | Pending write calls and the audit log |
@@ -74,7 +79,7 @@ Read [SECURITY.md](SECURITY.md) before using it on anything real.
 
 ## Limits today
 
-- Search quality is modest: see `benchmarks/results_v2.md`. Adding example requests to docstrings helps.
+- Search quality depends on the settings: see `benchmarks/results_v3.md`. Adding example requests to docstrings helps.
 - Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
 - ToolScout does not detect writes itself: it trusts the `writes` label.
 - No code scanning of unmarked functions and no visual review page yet.

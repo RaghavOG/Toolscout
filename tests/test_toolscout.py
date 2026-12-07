@@ -278,3 +278,29 @@ def test_search_survives_missing_key(project, monkeypatch):
     (project / "toolscout.toml").write_text('embeddings = "openai"\n')
     allow(project, GET)
     assert index.search(project, "order")[0]["id"] == GET
+
+
+def test_rerank_can_reorder_but_not_add_tools(project, monkeypatch):
+    allow(project, GET, REFUND)
+    from toolscout import rerank
+
+    def fake(query, candidates):
+        return ["orders:does_not_exist", candidates[-1][0], candidates[-1][0]]
+
+    before = [m["id"] for m in index.search(project, "order")]
+    monkeypatch.setattr(rerank, "configured", lambda root: fake)
+    after = [m["id"] for m in index.search(project, "order")]
+    assert sorted(after) == sorted(before)
+    assert after[0] == before[-1]
+
+
+def test_rerank_failure_keeps_the_original_order(project, monkeypatch):
+    allow(project, GET, REFUND)
+    from toolscout import rerank
+
+    before = index.search(project, "order")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.chdir(project)
+    (project / "toolscout.toml").write_text('rerank = "openai"\n')
+    assert index.search(project, "order") == before
+    assert rerank.configured(project) is not None

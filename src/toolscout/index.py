@@ -15,7 +15,7 @@ from array import array
 from contextlib import closing
 from pathlib import Path
 
-from toolscout import embeddings, registry
+from toolscout import embeddings, registry, rerank
 
 log = logging.getLogger(__name__)
 
@@ -33,6 +33,10 @@ def search(root: Path, query: str, limit: int = 5) -> list[dict]:
             log.warning("vector search unavailable, using keywords only: %s", error)
             ranking = []
         ranking = ranking or _keyword_ranking(db, query)
+    try:
+        ranking = rerank.apply(root, query, ranking, tools)
+    except rerank.RerankError as error:
+        log.warning("keeping the original order: %s", error)
     return [{"id": i, "description": tools[i]["description"].split("\n")[0]}
             for i in ranking[:limit]]
 
