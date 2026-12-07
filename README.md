@@ -1,4 +1,4 @@
-# ToolScout (week 2)
+# ToolScout (0.1, early release)
 
 Turn approved Python functions into agent tools, found by search over one MCP server.
 
@@ -34,6 +34,29 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 
 `sync --check` writes nothing and fails if the list is out of date (for CI).
 
+## Serve it from your FastAPI app
+
+```python
+import toolscout
+from fastapi import FastAPI
+
+app = FastAPI()
+toolscout.mount(app, root=".", path="/mcp")   # needs TOOLSCOUT_TOKEN (24+ characters)
+```
+
+Clients connect to `http://host:port/mcp/` (with the trailing slash) and send `Authorization: Bearer <token>`.
+Tools still run in a separate process, so they do not share the app's in-memory objects.
+
+## Tools that change data
+
+```powershell
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> pending
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> approve <call_id>
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> log
+```
+
+Read [SECURITY.md](SECURITY.md) before using it on anything real.
+
 ## How a call flows
 
 | File | Job |
@@ -43,7 +66,9 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 | `registry.py` | `toolscout.tools.json`: approval and change detection |
 | `index.py` | Vector search when switched on, BM25 keywords otherwise |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
-| `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool` |
+| `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
+| `state.py` | Pending write calls and the audit log |
+| `web.py` | `mount()` for FastAPI and Starlette |
 | `runner.py` | Checks approval, code hash and arguments |
 | `worker.py` | Runs the function in a separate process |
 
@@ -51,7 +76,6 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 
 - Search quality is modest: see `benchmarks/results_v2.md`. Adding example requests to docstrings helps.
 - Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
-- `writes=True` tools cannot be called; per-call approval is week 5.
-- The tool does not detect writes itself: it trusts the `writes` label until week 4.
-- The worker process is not a security sandbox. An agent with shell or file access can edit the tool list.
+- ToolScout does not detect writes itself: it trusts the `writes` label.
+- No code scanning of unmarked functions and no visual review page yet.
 - Only top-level functions with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.

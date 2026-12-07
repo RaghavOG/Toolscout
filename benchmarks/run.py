@@ -121,7 +121,7 @@ def main() -> None:
         def embed(texts):
             missing = [t for t in dict.fromkeys(texts) if t not in cache]
             if missing:
-                cache.update(zip(missing, embeddings._embed_openai(root, missing)))
+                cache.update(zip(missing, embeddings._embed_openai(root, missing), strict=True))
             return [cache[t] for t in texts]
 
         embed([q for q, _ in queries])  # all queries in one batch

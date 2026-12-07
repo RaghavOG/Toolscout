@@ -28,7 +28,7 @@ cache: dict = {}
 def embed(texts):
     missing = [t for t in dict.fromkeys(texts) if t not in cache]
     if missing:
-        cache.update(zip(missing, embeddings._embed_openai(Path.cwd(), missing)))
+        cache.update(zip(missing, embeddings._embed_openai(Path.cwd(), missing), strict=True))
     return [cache[t] for t in texts]
 
 
@@ -101,7 +101,7 @@ def main() -> None:
             if not clean:
                 report(f"{name}: vector", vector)
             for weight in (0.1, 0.25, 0.5, 1.0):
-                report(f"{name}: combined w={weight}", [weighted(k, v, weight) for k, v in zip(keyword, vector)])
+                report(f"{name}: combined w={weight}", [weighted(k, v, weight) for k, v in zip(keyword, vector, strict=True)])
 
 
 if __name__ == "__main__":
