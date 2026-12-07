@@ -1,0 +1,38 @@
+"""The MCP server. Agents see three tools, however many functions you approve."""
+
+from pathlib import Path
+
+from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError as McpToolError
+
+from toolscout import registry, runner
+from toolscout.registry import ToolError
+
+
+def build(root: Path) -> FastMCP:
+    mcp = FastMCP("toolscout")
+
+    @mcp.tool
+    def search_tools(query: str, limit: int = 5) -> list[dict]:
+        """Find tools that match a task. Use this before load_tool or call_tool."""
+        return registry.search(root, query, limit)
+
+    @mcp.tool
+    def load_tool(tool_id: str) -> dict:
+        """Get the parameters of one tool returned by search_tools."""
+        try:
+            entry = registry.approved(root, tool_id)
+        except ToolError as error:
+            raise McpToolError(str(error)) from None
+        return {"id": tool_id, "description": entry["description"],
+                "parameters": entry["parameters"], "writes": entry["writes"]}
+
+    @mcp.tool
+    def call_tool(tool_id: str, arguments: dict) -> dict:
+        """Run a tool. Load it first so the arguments are correct."""
+        try:
+            return {"result": runner.call(root, tool_id, arguments)}
+        except ToolError as error:
+            raise McpToolError(str(error)) from None
+
+    return mcp
