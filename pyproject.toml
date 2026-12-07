@@ -8,17 +8,23 @@ version = "0.1.0"
 description = "Turn approved Python functions into agent tools, found by search over MCP."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["fastmcp>=3,<4"]
+dependencies = ["fastmcp>=3,<4", "starlette"]
 
 [project.optional-dependencies]
 local = ["fastembed"]
-dev = ["pytest"]
+dev = ["pytest", "fastapi", "ruff"]
 
 [project.scripts]
 toolscout = "toolscout.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/toolscout"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

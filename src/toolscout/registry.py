@@ -1,6 +1,7 @@
 """The tool list file (toolscout.tools.json): what exists and what you approved."""
 
 import json
+import os
 from pathlib import Path
 
 from toolscout.scanner import code_hash, scan
@@ -14,12 +15,20 @@ class ToolError(Exception):
 
 def load(root: Path) -> dict:
     path = root / MANIFEST
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        raise ToolError(f"{MANIFEST} is not valid JSON. Restore it from git.") from None
 
 
 def save(root: Path, tools: dict) -> None:
     text = json.dumps(tools, indent=2, sort_keys=True) + "\n"
-    (root / MANIFEST).write_text(text, encoding="utf-8")
+    # Replace in one step, so a reader never sees half a file.
+    temporary = root / f"{MANIFEST}.{os.getpid()}.tmp"
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, root / MANIFEST)
 
 
 def sync(root: Path, check: bool = False) -> dict:

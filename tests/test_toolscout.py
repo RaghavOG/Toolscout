@@ -7,7 +7,7 @@ import pytest
 from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 
-from toolscout import embeddings, index, registry, runner
+from toolscout import embeddings, index, registry, runner, state
 from toolscout.registry import ToolError
 
 SAMPLE = Path(__file__).parent.parent / "examples" / "shop" / "orders.py"
@@ -36,13 +36,102 @@ def test_new_tools_are_not_usable_until_approved(project):
 
 def test_approved_tool_runs(project):
     allow(project, GET)
-    assert runner.call(project, GET, {"order_id": "1001"})["total"] == 450.0
+    assert runner.call(project, GET, {"order_id": "1001"})["result"]["total"] == 450.0
 
 
-def test_write_tools_never_run_yet(project):
+def test_write_waits_for_approval_and_runs_once(project):
     allow(project, REFUND)
-    with pytest.raises(ToolError, match="changes data"):
-        runner.call(project, REFUND, {"order_id": "1001"})
+    waiting = runner.call(project, REFUND, {"order_id": "1001"})
+    call_id = waiting["call_id"]
+    assert waiting["status"] == "pending_approval"
+    assert runner.status(project, call_id) == {"status": "pending", "result": None}
+    assert [c["id"] for c in state.pending(project)] == [call_id]
+    assert runner.approve(project, call_id)["refunded"] == "1001"
+    assert runner.status(project, call_id)["status"] == "done"
+    with pytest.raises(ToolError, match="No pending call"):
+        runner.approve(project, call_id)
+    events = [row["event"] for row in state.history(project)]
+    assert events == ["succeeded", "started", "requested"]
+
+
+def test_denied_expired_or_changed_writes_never_run(project, monkeypatch):
+    allow(project, REFUND)
+    denied = runner.call(project, REFUND, {"order_id": "1001"})["call_id"]
+    runner.deny(project, denied)
+    with pytest.raises(ToolError):
+        runner.approve(project, denied)
+
+    expired = runner.call(project, REFUND, {"order_id": "1001"})["call_id"]
+    monkeypatch.setattr(state, "EXPIRY_SECONDS", -1)
+    with pytest.raises(ToolError):
+        runner.approve(project, expired)
+    monkeypatch.setattr(state, "EXPIRY_SECONDS", 3600)
+
+    stale = runner.call(project, REFUND, {"order_id": "1001"})["call_id"]
+    edit(project / "orders.py", '"amount": amount', '"amount": 999')
+    registry.sync(project)
+    allow(project, REFUND)
+    with pytest.raises(ToolError, match="changed after"):
+        runner.approve(project, stale)
+
+
+def test_web_mount_needs_token_and_checks_requests(project, monkeypatch):
+    from fastapi import FastAPI
+    from starlette.testclient import TestClient
+
+    import toolscout
+
+    monkeypatch.delenv("TOOLSCOUT_TOKEN", raising=False)
+    with pytest.raises(RuntimeError, match="TOOLSCOUT_TOKEN"):
+        toolscout.mount(FastAPI(), project)
+
+    token = "test-token-" + "x" * 24
+    monkeypatch.setenv("TOOLSCOUT_TOKEN", token)
+    app = FastAPI()
+    toolscout.mount(app, project)
+    body = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+    with TestClient(app) as client:
+        assert client.post("/mcp/", json=body).status_code == 401
+        assert client.post("/mcp/", json=body, headers={"Authorization": "Bearer wrong"}).status_code == 401
+        evil = {"Authorization": f"Bearer {token}", "Origin": "https://evil.example"}
+        assert client.post("/mcp/", json=body, headers=evil).status_code == 403
+
+
+def test_web_mount_serves_a_real_mcp_client(project, monkeypatch):
+    import socket
+    import threading
+    import time
+
+    import uvicorn
+    from fastapi import FastAPI
+
+    import toolscout
+
+    token = "test-token-" + "y" * 24
+    monkeypatch.setenv("TOOLSCOUT_TOKEN", token)
+    allow(project, GET)
+    app = FastAPI()
+    toolscout.mount(app, project)
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    try:
+        for _ in range(100):
+            if server.started:
+                break
+            time.sleep(0.05)
+
+        async def talk():
+            async with Client(f"http://127.0.0.1:{port}/mcp/", auth=token) as client:
+                return await client.call_tool("call_tool", {"tool_id": GET, "arguments": {"order_id": "1001"}})
+
+        assert asyncio.run(talk()).data["result"]["status"] == "paid"
+    finally:
+        server.should_exit = True
+        thread.join(timeout=10)
 
 
 @pytest.mark.parametrize("arguments", [{}, {"order_id": 5}, {"order_id": "1", "extra": 1}])
@@ -86,7 +175,7 @@ def test_printing_does_not_break_the_result(tmp_path):
     )
     registry.sync(tmp_path)
     allow(tmp_path, "noisy:shout")
-    assert runner.call(tmp_path, "noisy:shout", {"word": "hi"}) == "HI"
+    assert runner.call(tmp_path, "noisy:shout", {"word": "hi"})["result"] == "HI"
 
 
 def test_real_mcp_round_trip(project):
@@ -104,7 +193,7 @@ def test_real_mcp_round_trip(project):
         return names, found, loaded, called
 
     names, found, loaded, called = asyncio.run(talk())
-    assert names == ["call_tool", "load_tool", "search_tools"]
+    assert names == ["call_tool", "get_call", "load_tool", "search_tools"]
     assert GET in str(found.data)
     assert loaded.data["parameters"]["required"] == ["order_id"]
     assert called.data["result"]["status"] == "shipped"
@@ -120,7 +209,7 @@ def test_comments_and_descriptions_keep_approval(project):
     allow(project, GET)
     edit(project / "orders.py", "Look up one order by its id.", "Fetch a single order.")
     edit(project / "orders.py", "ORDERS = {", "# a comment\nORDERS = {")
-    assert runner.call(project, GET, {"order_id": "1001"})["total"] == 450.0
+    assert runner.call(project, GET, {"order_id": "1001"})["result"]["total"] == 450.0
     report = registry.sync(project)
     assert report["described"] == [GET]
     assert report["changed"] == []
@@ -137,7 +226,7 @@ def test_change_in_an_imported_file_needs_approval(tmp_path):
     )
     registry.sync(tmp_path)
     allow(tmp_path, "main:read")
-    assert runner.call(tmp_path, "main:read", {}) == 1
+    assert runner.call(tmp_path, "main:read", {})["result"] == 1
     (tmp_path / "pkg" / "helper.py").write_text("def value():\n    return 2\n")
     with pytest.raises(ToolError, match="changed"):
         runner.call(tmp_path, "main:read", {})

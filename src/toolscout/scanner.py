@@ -133,7 +133,7 @@ def _schema(node) -> dict:
         raise ScanError("positional-only, *args and **kwargs are not supported")
     required_count = len(args.args) - len(args.defaults)
     parameters = [(arg, index < required_count) for index, arg in enumerate(args.args)]
-    parameters += [(arg, default is None) for arg, default in zip(args.kwonlyargs, args.kw_defaults)]
+    parameters += [(arg, default is None) for arg, default in zip(args.kwonlyargs, args.kw_defaults, strict=True)]
 
     properties, required = {}, []
     for arg, is_required in parameters:

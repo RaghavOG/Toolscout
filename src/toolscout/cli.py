@@ -1,10 +1,11 @@
-"""Command line: sync, list, allow, block, search, mcp."""
+"""Command line: sync, list, allow, block, search, pending, approve, deny, log, mcp."""
 
 import argparse
 import sys
+from datetime import datetime
 from pathlib import Path
 
-from toolscout import index, registry
+from toolscout import index, registry, runner, state
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,6 +18,10 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("allow", "block"):
         commands.add_parser(name, help=f"{name} tools").add_argument("ids", nargs="+")
     commands.add_parser("search", help="search approved tools").add_argument("query")
+    commands.add_parser("pending", help="show write calls waiting for approval")
+    for name in ("approve", "deny"):
+        commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
+    commands.add_parser("log", help="show recent activity")
     commands.add_parser("mcp", help="start the MCP server")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
@@ -43,6 +48,18 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "search":
             for match in index.search(root, args.query):
                 print(f"{match['id']}  {match['description']}")
+        elif args.command == "pending":
+            for call in state.pending(root):
+                print(f"{call['id']}  {call['tool_id']}  {call['arguments']}")
+        elif args.command == "approve":
+            print(runner.approve(root, args.call_id))
+        elif args.command == "deny":
+            runner.deny(root, args.call_id)
+            print(f"denied: {args.call_id}")
+        elif args.command == "log":
+            for row in state.history(root):
+                when = datetime.fromtimestamp(row["at"]).isoformat(sep=" ", timespec="seconds")
+                print(f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}")
         else:
             from toolscout.server import build
 

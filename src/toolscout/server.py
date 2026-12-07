@@ -1,4 +1,4 @@
-"""The MCP server. Agents see three tools, however many functions you approve."""
+"""The MCP server. Agents see four tools, however many functions you approve."""
 
 from pathlib import Path
 
@@ -29,9 +29,17 @@ def build(root: Path) -> FastMCP:
 
     @mcp.tool
     def call_tool(tool_id: str, arguments: dict) -> dict:
-        """Run a tool. Load it first so the arguments are correct."""
+        """Run a tool. Load it first. Tools that change data return a call_id and wait for a person."""
         try:
-            return {"result": runner.call(root, tool_id, arguments)}
+            return runner.call(root, tool_id, arguments)
+        except ToolError as error:
+            raise McpToolError(str(error)) from None
+
+    @mcp.tool
+    def get_call(call_id: str) -> dict:
+        """Check a call that was waiting for approval."""
+        try:
+            return runner.status(root, call_id)
         except ToolError as error:
             raise McpToolError(str(error)) from None
 
