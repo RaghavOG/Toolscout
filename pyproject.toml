@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toolscout"
+version = "0.1.0"
+description = "Turn approved Python functions into agent tools, found by search over MCP."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["fastmcp>=3,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+toolscout = "toolscout.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolscout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
