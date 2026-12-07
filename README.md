@@ -2,6 +2,10 @@
 
 Turn approved Python functions into agent tools, found by search over one MCP server.
 
+- [Set up in your project](docs/SETUP.md)
+- [Every command](docs/COMMANDS.md)
+- [Settings: your own models, search, database, approval rules, server](docs/CONFIGURATION.md)
+
 ## Try it (PowerShell, from this folder)
 
 ```powershell
@@ -72,8 +76,8 @@ Read [SECURITY.md](SECURITY.md) before using it on anything real.
 process, network write, shared state, `eval`) waits for approval even without `writes=True`.
 
 The analysis errs towards false alarms: methods are matched by name across the project, and SQL that is
-not a plain string counts as a write. It can still miss effects inside installed libraries. There is no
-way to override a false alarm yet.
+not a plain string counts as a write. It can still miss effects inside installed libraries. List a false
+alarm under `[approval] trusted`.
 
 ## Review page
 
@@ -89,6 +93,7 @@ secret that changes on every start. Pending tool *calls* are still approved with
 
 | File | Job |
 |---|---|
+| `config.py` | Reads and checks `toolscout.toml` |
 | `sdk.py` | `@tool` labels a function |
 | `scanner.py` | Reads source code (without running it) and builds each parameter schema |
 | `registry.py` | `toolscout.tools.json`: approval and change detection |

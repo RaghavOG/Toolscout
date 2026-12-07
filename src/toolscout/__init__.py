@@ -2,7 +2,7 @@
 
 from toolscout.sdk import tool
 
-__all__ = ["mount", "tool"]
+__all__ = ["mount", "register", "tool"]
 
 
 def __getattr__(name):
@@ -11,4 +11,8 @@ def __getattr__(name):
         from toolscout.web import mount
 
         return mount
+    if name == "register":
+        from toolscout.server import register
+
+        return register
     raise AttributeError(name)

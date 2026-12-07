@@ -1,4 +1,4 @@
-"""Serve the MCP server from inside a FastAPI or Starlette app."""
+"""Serve the MCP server over HTTP: inside a FastAPI or Starlette app, or on its own."""
 
 import hmac
 import os
@@ -7,25 +7,28 @@ from pathlib import Path
 
 from starlette.responses import PlainTextResponse
 
+from toolscout import config
 from toolscout.server import build
 
 MIN_TOKEN_LENGTH = 24
 
 
-def mount(app, root: str | Path = ".", path: str = "/mcp", token_env: str = "TOOLSCOUT_TOKEN",
-          allowed_origins: tuple[str, ...] = ()) -> None:
-    """Add an MCP route at `path`. Refuses to start without a strong token.
+def mount(app, root: str | Path = ".", path: str | None = None, token_env: str | None = None,
+          allowed_origins: tuple[str, ...] | None = None) -> None:
+    """Add an MCP route. Refuses to start without a strong token.
 
+    Arguments left out come from [server] in toolscout.toml.
     One shared token: it does not identify individual users.
     """
-    token = os.environ.get(token_env, "")
-    if len(token) < MIN_TOKEN_LENGTH:
-        raise RuntimeError(f"Set {token_env} to a random value of at least {MIN_TOKEN_LENGTH} characters.")
-    path = "/" + path.strip("/")
+    root = Path(root).resolve()
+    settings = config.load(root)["server"]
+    token = _token(token_env or settings["token_env"])
+    path = "/" + (settings["path"] if path is None else path).strip("/")
     if path == "/":
         raise ValueError("path cannot be the site root")
-    inner = build(Path(root).resolve()).http_app(path="/")
-    app.mount(path, _Guard(inner, token, set(allowed_origins)))
+    inner = build(root).http_app(path="/")
+    origins = settings["allowed_origins"] if allowed_origins is None else allowed_origins
+    app.mount(path, _Guard(inner, token, set(origins)))
 
     # The MCP app needs its own startup and shutdown, alongside the host app's.
     original = app.router.lifespan_context
@@ -37,6 +40,34 @@ def mount(app, root: str | Path = ".", path: str = "/mcp", token_env: str = "TOO
                 yield value
 
     app.router.lifespan_context = lifespan
+
+
+def standalone(root: Path):
+    """The guarded app that `toolscout mcp --transport http` serves."""
+    settings = config.load(root)["server"]
+    token = _token(settings["token_env"])
+    inner = build(root).http_app(path="/" + settings["path"].strip("/"))
+    return _Guard(inner, token, set(settings["allowed_origins"]))
+
+
+def serve(root: Path) -> None:
+    import uvicorn
+
+    settings = config.load(root)["server"]
+    try:
+        app = standalone(root)
+    except RuntimeError as error:
+        raise config.ToolError(str(error)) from None
+    if settings["host"] not in ("127.0.0.1", "localhost", "::1"):
+        print("Warning: no TLS here. Put an HTTPS proxy in front before other machines connect.")
+    uvicorn.run(app, host=settings["host"], port=settings["port"])
+
+
+def _token(variable: str) -> str:
+    token = os.environ.get(variable, "")
+    if len(token) < MIN_TOKEN_LENGTH:
+        raise RuntimeError(f"Set {variable} to a random value of at least {MIN_TOKEN_LENGTH} characters.")
+    return token
 
 
 class _Guard:

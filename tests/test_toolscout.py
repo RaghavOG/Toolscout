@@ -1,6 +1,7 @@
 import asyncio
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -62,10 +63,11 @@ def test_denied_expired_or_changed_writes_never_run(project, monkeypatch):
         runner.approve(project, denied)
 
     expired = runner.call(project, REFUND, {"order_id": "1001"})["call_id"]
-    monkeypatch.setattr(state, "EXPIRY_SECONDS", -1)
-    with pytest.raises(ToolError):
-        runner.approve(project, expired)
-    monkeypatch.setattr(state, "EXPIRY_SECONDS", 3600)
+    later = time.time() + 3601
+    with monkeypatch.context() as patched:
+        patched.setattr(state.time, "time", lambda: later)
+        with pytest.raises(ToolError):
+            runner.approve(project, expired)
 
     stale = runner.call(project, REFUND, {"order_id": "1001"})["call_id"]
     edit(project / "orders.py", '"amount": amount', '"amount": 999')

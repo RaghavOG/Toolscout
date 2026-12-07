@@ -4,14 +4,12 @@ import json
 import os
 from pathlib import Path
 
-from toolscout.effects import CHANGES, Project
+from toolscout import config
+from toolscout.config import ToolError
+from toolscout.effects import Project
 from toolscout.scanner import code_hash, scan
 
 MANIFEST = "toolscout.tools.json"
-
-
-class ToolError(Exception):
-    """A message that is safe to show to the agent."""
 
 
 def load(root: Path) -> dict:
@@ -35,12 +33,17 @@ def save(root: Path, tools: dict) -> None:
 def sync(root: Path, check: bool = False) -> dict:
     """Compare the code with the tool list. With check=True nothing is written."""
     old = load(root)
-    found, problems = scan(root)
+    settings = config.load(root)
+    found, problems = scan(root, settings["scan"]["exclude"])
+    needs_approval = set(settings["approval"]["effects"])
+    trusted = set(settings["approval"]["trusted"])
     project = Project(root)
-    for entry in found.values():
+    for tool_id, entry in found.items():
         entry["effects"] = project.kinds(entry["file"], entry["function"])
-        # Detected changes need approval even without writes=True.
-        entry["writes"] = entry["writes"] or bool(CHANGES & set(entry["effects"]))
+        # Detected changes need approval even without writes=True, unless you list the tool as
+        # trusted. A writes=True label always counts.
+        detected = tool_id not in trusted and bool(needs_approval & set(entry["effects"]))
+        entry["writes"] = entry["writes"] or detected
     report = {"new": [], "changed": [], "described": [], "removed": [], "disabled": [],
               "problems": [f"{where}: {why}" for where, why in problems.items()]}
     tools = {}

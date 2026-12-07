@@ -23,13 +23,20 @@ def code_hash(data: bytes) -> str:
     return hashlib.sha256(ast.dump(tree).encode()).hexdigest()
 
 
-def scan(root: Path) -> tuple[dict, dict]:
+def excluded(relative: Path, exclude) -> bool:
+    """A folder name, or a path from the project root such as "app/legacy"."""
+    path = relative.as_posix()
+    return bool(SKIP & set(relative.parts)) or any(
+        item in relative.parts or path == item or path.startswith(item.rstrip("/") + "/") for item in exclude)
+
+
+def scan(root: Path, exclude=()) -> tuple[dict, dict]:
     """Return tools by id, plus problems keyed by file path or tool id."""
     tools: dict = {}
     problems: dict = {}
     for path in sorted(root.rglob("*.py")):
         relative = path.relative_to(root)
-        if SKIP & set(relative.parts):
+        if excluded(relative, exclude):
             continue
         name = relative.as_posix()
         try:

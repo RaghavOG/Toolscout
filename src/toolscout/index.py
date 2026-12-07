@@ -4,6 +4,9 @@ Merging the two with Reciprocal Rank Fusion scored worse than vectors alone on t
 benchmark (benchmarks/results_v2.md), so keywords are only the fallback.
 
 The index in .toolscout/index.db is a cache. Deleting it loses nothing.
+
+To use your own search engine or vector database set [search] provider = "module:function".
+It receives (query, {tool id: text}, limit) and returns ids, best first.
 """
 
 import hashlib
@@ -15,30 +18,45 @@ from array import array
 from contextlib import closing
 from pathlib import Path
 
-from toolscout import embeddings, registry, rerank
+from toolscout import config, embeddings, registry, rerank
 
 log = logging.getLogger(__name__)
 
 
-def search(root: Path, query: str, limit: int = 5) -> list[dict]:
-    limit = max(1, min(limit, 20))
+def search(root: Path, query: str, limit: int = 0) -> list[dict]:
+    settings = config.load(root)["search"]
+    limit = max(1, min(limit or settings["limit"], settings["max_limit"]))
     tools = {i: t for i, t in registry.load(root).items() if t["status"] == "approved"}
-    folder = root / ".toolscout"
-    folder.mkdir(exist_ok=True)
-    with closing(sqlite3.connect(folder / "index.db")) as db, db:
-        _refresh_keywords(db, tools)
-        try:
-            ranking = _vector_ranking(db, root, tools, query)
-        except embeddings.EmbeddingError as error:
-            log.warning("vector search unavailable, using keywords only: %s", error)
-            ranking = []
-        ranking = ranking or _keyword_ranking(db, query)
+    ranking = _custom_ranking(root, settings["provider"], tools, query)
+    if ranking is None:
+        with closing(sqlite3.connect(config.directory(root) / "index.db")) as db, db:
+            _refresh_keywords(db, tools)
+            try:
+                ranking = _vector_ranking(db, root, tools, query)
+            except embeddings.EmbeddingError as error:
+                log.warning("vector search unavailable, using keywords only: %s", error)
+                ranking = []
+            ranking = ranking or _keyword_ranking(db, query)
     try:
         ranking = rerank.apply(root, query, ranking, tools)
     except rerank.RerankError as error:
         log.warning("keeping the original order: %s", error)
     return [{"id": i, "description": tools[i]["description"].split("\n")[0]}
             for i in ranking[:limit]]
+
+
+def _custom_ranking(root: Path, provider: str, tools: dict, query: str) -> list[str] | None:
+    """Your own search backend, or None to use the built-in one."""
+    if provider == "builtin":
+        return None
+    backend = config.plugin(root, provider)
+    try:
+        found = backend(query, {i: _text(i, t) for i, t in tools.items()}, 50)
+        # Whatever the backend says, only approved tools are ever returned.
+        return [i for i in dict.fromkeys(found) if i in tools]
+    except Exception as error:
+        log.warning("%s failed, using the built-in search: %s", provider, error)
+        return None
 
 
 def _text(tool_id: str, entry: dict) -> str:

@@ -9,7 +9,7 @@ result as "safe".
 import ast
 from pathlib import Path
 
-from toolscout.scanner import SKIP, _marker, _tool_names
+from toolscout.scanner import SKIP, _marker, _tool_names, excluded
 
 # Kinds that make a call wait for a person.
 CHANGES = {"database-write", "file-write", "delete", "process", "network-write", "state-write", "dynamic"}
@@ -199,12 +199,12 @@ class _Module:
         return "file-write"
 
 
-def candidates(root: Path) -> list[dict]:
+def candidates(root: Path, exclude=()) -> list[dict]:
     """Public top-level functions that are not marked with @tool yet."""
     project, found = Project(root), []
     for path in sorted(root.rglob("*.py")):
         relative = path.relative_to(root)
-        module = None if SKIP & set(relative.parts) else project.module(relative.as_posix())
+        module = None if excluded(relative, exclude) else project.module(relative.as_posix())
         if module is None:
             continue
         marked = _tool_names(module.tree)

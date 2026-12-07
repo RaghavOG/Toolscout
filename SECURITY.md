@@ -7,10 +7,16 @@
 - The review page listens on 127.0.0.1 only, needs a secret that changes on every start, checks the Host header,
   runs no JavaScript, and approves a tool only if it is unchanged since the page was shown.
 - Arguments are checked against the function's type hints.
-- Tools run in a separate process with a 30 second limit. `TOOLSCOUT_TOKEN` is not passed to them.
+- Tools run in a separate process with a time limit (30 seconds by default). The server token variable is not
+  passed to them.
 - The web route needs a token of 24+ characters and rejects requests from unlisted browser origins.
 
 ## What it does not do
+- **`toolscout.toml` is as powerful as code.** It can import functions, choose where text is sent and which
+  variable's key goes with it, and switch approval off for tools. Read it before using someone else's project.
+  It is not covered by tool approval.
+- Custom search, model and database functions run inside the ToolScout process. They must not print, or the
+  stdio MCP connection breaks.
 - **It is not a sandbox.** Tool code has your user's full access, including other environment variables.
 - **Write detection is incomplete.** Effects inside installed libraries or decided at run time are missed,
   so a function that changes data can still run without approval. Label such functions `writes=True`.

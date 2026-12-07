@@ -1,0 +1,128 @@
+# Configuration
+
+All settings live in `toolscout.toml` in the project folder. All are optional. `init` writes the file,
+`config` shows what is in use. A misspelled name is an error, not silently ignored.
+
+## Your own models
+
+Any server that speaks the OpenAI API (for example Ollama, vLLM, LM Studio or a gateway):
+
+```toml
+[embeddings]
+provider = "openai"
+base_url = "http://localhost:11434/v1"
+model = "nomic-embed-text"
+
+[rerank]
+provider = "openai"
+base_url = "http://localhost:11434/v1"
+model = "llama3.1"
+json_mode = false          # if your server rejects response_format
+api_key_env = "MY_API_KEY" # only if the server needs a key
+```
+
+`OPENAI_API_KEY` is sent only to OpenAI's own address. For any other address, name the variable yourself.
+
+Or your own functions, from a module in the project:
+
+```toml
+embeddings = "my_plugins:embed"
+rerank = "my_plugins:rerank"
+```
+
+```python
+def embed(texts: list[str]) -> list[list[float]]: ...
+def rerank(query: str, candidates: list[tuple[str, str]]) -> list[str]: ...  # (id, description) -> ids
+```
+
+The agent's own model is chosen in your MCP client, not here.
+
+## Your own search engine or vector database
+
+```toml
+[search]
+provider = "my_plugins:search"
+```
+
+```python
+def search(query: str, tools: dict[str, str], limit: int) -> list[str]:
+    """tools maps id -> searchable text. Return ids, best first."""
+```
+
+You keep your index in step with `tools`. Unknown ids are dropped, so unapproved tools never appear.
+If the function raises, the built-in search is used.
+
+## Your own database for calls and the audit log
+
+```toml
+[storage]
+directory = ".toolscout"          # where the SQLite files go
+state = "my_plugins:PostgresStore"
+```
+
+The value is called with the project path and must return an object with these methods, as on
+`toolscout.state.SqliteStore`: `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`.
+`claim` must be atomic, for example `UPDATE ... WHERE id = ? AND status = 'pending'` and check one row
+changed. Otherwise a write could run twice. Only SQLite is included; no Postgres store is shipped.
+
+## Databases and URLs your tools use
+
+Your functions connect however they already do. To give them variables from a file:
+
+```toml
+[run]
+env_file = "tools.env"     # DATABASE_URL=..., API_BASE_URL=...
+hide_env = ["ADMIN_KEY"]   # never passed to tool code
+```
+
+## Approval rules
+
+```toml
+[approval]
+# A call waits for a person if the tool has any of these detected effects.
+effects = ["database-write", "file-write", "delete", "process", "network-write", "state-write", "dynamic"]
+trusted = ["reports:build_summary"]  # false alarms: run without asking
+```
+
+Also available: `database-read`, `network-read`. `trusted` never overrides `@tool(writes=True)`.
+Run `sync` after changing these; affected tools go back to review.
+
+## Running tools
+
+```toml
+[run]
+python = ".venv/Scripts/python.exe"  # interpreter for tool code
+timeout = 30
+max_result_chars = 100000
+approval_expiry = 3600              # seconds a queued write stays approvable
+```
+
+## MCP server
+
+```toml
+[server]
+name = "acme-tools"
+instructions = "Tools for the Acme order system."
+transport = "http"                  # or "stdio"
+host = "127.0.0.1"
+port = 8000
+path = "/mcp"
+token_env = "ACME_MCP_TOKEN"        # 24+ characters
+allowed_origins = ["https://app.example.com"]
+```
+
+## Other
+
+```toml
+[search]
+limit = 5
+max_limit = 20
+
+[scan]
+exclude = ["migrations", "app/legacy"]
+```
+
+## Not configurable
+
+The parameter types allowed, the four MCP tools' behaviour, the tool list's file name, and the rule that
+nothing runs until approved. Tools from other MCP servers cannot be added to the search.

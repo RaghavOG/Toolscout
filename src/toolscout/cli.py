@@ -1,17 +1,20 @@
-"""Command line: sync, list, allow, block, search, scan, show, review, pending, approve, deny, log, mcp."""
+"""Command line: init, config, sync, list, allow, block, search, scan, show, review, pending, approve, deny, log, mcp."""
 
 import argparse
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
-from toolscout import effects, index, registry, runner, state
+from toolscout import config, effects, index, registry, runner, state
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="toolscout")
     parser.add_argument("--root", default=".", help="project folder (default: current)")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("init", help="write a commented toolscout.toml")
+    commands.add_parser("config", help="show the settings in use")
     sync = commands.add_parser("sync", help="find @tool functions")
     sync.add_argument("--check", action="store_true", help="write nothing, fail if the list is out of date")
     commands.add_parser("list", help="show tools and their status")
@@ -27,12 +30,21 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("approve", "deny"):
         commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
     commands.add_parser("log", help="show recent activity")
-    commands.add_parser("mcp", help="start the MCP server")
+    mcp = commands.add_parser("mcp", help="start the MCP server")
+    mcp.add_argument("--transport", choices=["stdio", "http"], help="overrides server.transport")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
 
     try:
-        if args.command == "sync":
+        if args.command == "init":
+            path = root / config.FILE
+            if path.exists():
+                raise registry.ToolError(f"{path} already exists, nothing changed.")
+            path.write_text(config.template(), encoding="utf-8")
+            print(f"Wrote {path}")
+        elif args.command == "config":
+            _show_config(root)
+        elif args.command == "sync":
             report = registry.sync(root, check=args.check)
             stale = report.pop("stale")
             for label, items in report.items():
@@ -55,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
             for match in index.search(root, args.query):
                 print(f"{match['id']}  {match['description']}")
         elif args.command == "scan":
-            found = effects.candidates(root)
+            found = effects.candidates(root, config.load(root)["scan"]["exclude"])
             for item in found:
                 notes = [] if item["typed"] else ["needs type hints"]
                 notes += [] if item["documented"] else ["needs a docstring"]
@@ -87,13 +99,36 @@ def main(argv: list[str] | None = None) -> int:
                 when = datetime.fromtimestamp(row["at"]).isoformat(sep=" ", timespec="seconds")
                 print(f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}")
         else:
-            from toolscout.server import build
+            server_settings = config.load(root)["server"]
+            if (args.transport or server_settings["transport"]) == "http":
+                from toolscout.web import serve
 
-            build(root).run(show_banner=False)
+                serve(root)
+            else:
+                from toolscout.server import build
+
+                build(root).run(show_banner=False)
     except registry.ToolError as error:
         print(error, file=sys.stderr)
         return 1
     return 0
+
+
+def _show_config(root: Path) -> None:
+    """Settings in use. Says whether a key variable is set, never its value."""
+    settings = config.load(root)
+    print(f"file: {root / config.FILE}{'' if (root / config.FILE).exists() else ' (not present, all defaults)'}")
+    for section, values in settings.items():
+        print(f"\n[{section}]")
+        for key, value in values.items():
+            print(f"{key} = {value!r}")
+    env_file = root / ".env"
+    local = config.read_env_file(env_file) if env_file.is_file() else {}
+    print()
+    for section in ("embeddings", "rerank"):
+        name = config.key_variable(settings[section])
+        if settings[section]["provider"] == "openai" and name:
+            print(f"{section}: {name} is {'set' if os.environ.get(name) or local.get(name) else 'NOT set'}")
 
 
 if __name__ == "__main__":

@@ -7,12 +7,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-from toolscout import registry, state
+from toolscout import config, registry, state
 from toolscout.registry import ToolError
 
-TIMEOUT_SECONDS = 30
-MAX_RESULT_CHARS = 100_000
-# Never handed to tool code.
+# Never handed to tool code, whatever the settings say.
 PRIVATE_VARIABLES = {"TOOLSCOUT_TOKEN"}
 
 
@@ -67,23 +65,28 @@ def _fingerprint(entry: dict) -> str:
 def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: str = ""):
     request = {"root": str(root), "file": entry["file"], "function": entry["function"],
                "hash": entry["hash"], "arguments": arguments}
-    environment = {k: v for k, v in os.environ.items() if k not in PRIVATE_VARIABLES}
+    settings = config.load(root)
+    limits = settings["run"]
+    interpreter = str(root / limits["python"]) if limits["python"] else sys.executable
+    environment = _environment(root, settings)
     state.audit(root, "started", tool_id, call_id)
     try:
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "result.json"
             try:
                 subprocess.run(
-                    [sys.executable, "-m", "toolscout.worker", str(output)],
-                    input=json.dumps(request), text=True, cwd=root, timeout=TIMEOUT_SECONDS,
+                    [interpreter, "-m", "toolscout.worker", str(output)],
+                    input=json.dumps(request), text=True, cwd=root, timeout=limits["timeout"],
                     env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 )
             except subprocess.TimeoutExpired:
-                raise ToolError(f"Tool took longer than {TIMEOUT_SECONDS} seconds.") from None
+                raise ToolError(f"Tool took longer than {limits['timeout']} seconds.") from None
+            except OSError as error:
+                raise ToolError(f"Cannot start the Python set in run.python: {error}") from None
             if not output.exists():
                 raise ToolError("Tool process ended without a result.")
             text = output.read_text(encoding="utf-8")
-        if len(text) > MAX_RESULT_CHARS:
+        if len(text) > limits["max_result_chars"]:
             raise ToolError("Tool result is too large.")
         answer = json.loads(text)
         if not answer["ok"]:
@@ -93,3 +96,16 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
         raise
     state.audit(root, "succeeded", tool_id, call_id)
     return answer["result"]
+
+
+def _environment(root: Path, settings: dict) -> dict:
+    """What tool code sees: your environment, plus run.env_file, minus the hidden names."""
+    extra = {}
+    if name := settings["run"]["env_file"]:
+        try:
+            extra = config.read_env_file(root / name)
+        except OSError:
+            raise ToolError(f"Cannot read run.env_file: {name}") from None
+    hidden = PRIVATE_VARIABLES | {settings["server"]["token_env"]} | set(settings["run"]["hide_env"])
+    # Variables already set in your environment win over the file.
+    return {k: v for k, v in {**extra, **os.environ}.items() if k not in hidden}
