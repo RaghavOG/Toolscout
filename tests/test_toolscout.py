@@ -304,3 +304,90 @@ def test_rerank_failure_keeps_the_original_order(project, monkeypatch):
     (project / "toolscout.toml").write_text('rerank = "openai"\n')
     assert index.search(project, "order") == before
     assert rerank.configured(project) is not None
+
+
+EFFECTS = {
+    "db_read": ('db.execute("SELECT * FROM t")', "database-read"),
+    "db_write": ('db.execute("DELETE FROM t")', "database-write"),
+    "db_unknown_sql": ("db.execute(query)", "database-write"),
+    "file_write": ('open("x", "w")', "file-write"),
+    "path_write": ('pathlib.Path("x").write_text("y")', "file-write"),
+    "delete": ('shutil.rmtree("x")', "delete"),
+    "process": ('sp.run(["ls"])', "process"),
+    "net_read": ('requests.get("u")', "network-read"),
+    "net_write": ('requests.post("u")', "network-write"),
+    "state": ('CACHE["a"] = 1', "state-write"),
+    "state_method": ("CACHE.pop('a')", "state-write"),
+    "dynamic": ("eval(query)", "dynamic"),
+}
+
+
+@pytest.mark.parametrize("name", EFFECTS)
+def test_known_effects_are_detected(tmp_path, name):
+    from toolscout.effects import Project
+
+    line, expected = EFFECTS[name]
+    (tmp_path / "m.py").write_text(
+        "import pathlib, shutil, requests\nimport subprocess as sp\nCACHE = {}\n"
+        f"def f(db, query):\n    {line}\n"
+    )
+    assert Project(tmp_path).kinds("m.py", "f") == [expected]
+
+
+def test_reading_has_no_false_alarm(tmp_path):
+    from toolscout.effects import Project
+
+    (tmp_path / "m.py").write_text(
+        "CACHE = {}\ndef f(items: list):\n    open('x')\n    open('x', 'rb')\n"
+        "    local = {}\n    local['a'] = CACHE.get('a')\n    items.append(1)\n    return sorted(items)\n"
+    )
+    assert Project(tmp_path).kinds("m.py", "f") == []
+
+
+def test_unlabelled_write_found_through_another_file_waits_for_approval(tmp_path):
+    from toolscout import effects
+
+    (tmp_path / "store.py").write_text("import os\ndef wipe(path):\n    os.remove(path)\n")
+    (tmp_path / "api.py").write_text(
+        "from toolscout import tool\nfrom store import wipe\n\n"
+        "@tool\ndef tidy(path: str):\n    \"\"\"Tidy up.\"\"\"\n    wipe(path)\n\n"
+        "def helper(x):\n    return tidy(x)\n"
+    )
+    registry.sync(tmp_path)
+    entry = registry.load(tmp_path)["api:tidy"]
+    assert entry["writes"] is True
+    assert entry["effects"] == ["delete"]
+    allow(tmp_path, "api:tidy")
+    assert runner.call(tmp_path, "api:tidy", {"path": "nothing"})["status"] == "pending_approval"
+
+    found = {c["id"]: c for c in effects.candidates(tmp_path)}
+    assert found["api:helper"] == {"id": "api:helper", "typed": False, "documented": False, "effects": ["delete"]}
+    assert "api:tidy" not in found
+    tree = "\n".join(effects.render(effects.Project(tmp_path).tree("api.py", "helper")))
+    assert "store.py:wipe" in tree and "delete: os.remove" in tree
+
+
+def test_recursion_does_not_loop(tmp_path):
+    from toolscout.effects import Project
+
+    (tmp_path / "m.py").write_text("def a():\n    b()\ndef b():\n    a()\n    open('x', 'a')\n")
+    assert Project(tmp_path).kinds("m.py", "a") == ["file-write"]
+
+
+def test_writes_inside_class_methods_are_found(tmp_path):
+    from toolscout.effects import Project
+
+    (tmp_path / "service.py").write_text(
+        "class Store:\n    def purge(self, path):\n        path.unlink()\n"
+        "class Service:\n    def __init__(self, store):\n        self.store = store\n"
+        "    def remove_document(self, path):\n        self.store.purge(path)\n"
+    )
+    (tmp_path / "api.py").write_text(
+        "def run(services, path):\n    services.ingestion.remove_document(path)\n"
+        "def vectors(client):\n    client.delete(ids=[1])\n"
+        "def look(data: dict):\n    return data.get('a')\n"
+    )
+    project = Project(tmp_path)
+    assert project.kinds("api.py", "run") == ["delete"]
+    assert project.kinds("api.py", "vectors") == ["database-write"]
+    assert project.kinds("api.py", "look") == []

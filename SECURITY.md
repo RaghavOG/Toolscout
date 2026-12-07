@@ -10,7 +10,8 @@
 
 ## What it does not do
 - **It is not a sandbox.** Tool code has your user's full access, including other environment variables.
-- **It does not detect writes.** It trusts the `writes=True` label. A mislabelled function runs without approval.
+- **Write detection is incomplete.** Effects inside installed libraries or decided at run time are missed,
+  so a function that changes data can still run without approval. Label such functions `writes=True`.
 - An agent with shell or file access to the project can run `approve` or edit the tool list.
 - One shared token: no per-user identity or permissions.
 - No rate limiting, TLS or OAuth. Put it behind HTTPS and your own gateway before exposing it.

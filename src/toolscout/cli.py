@@ -1,11 +1,11 @@
-"""Command line: sync, list, allow, block, search, pending, approve, deny, log, mcp."""
+"""Command line: sync, list, allow, block, search, scan, show, pending, approve, deny, log, mcp."""
 
 import argparse
 import sys
 from datetime import datetime
 from pathlib import Path
 
-from toolscout import index, registry, runner, state
+from toolscout import effects, index, registry, runner, state
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -18,6 +18,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("allow", "block"):
         commands.add_parser(name, help=f"{name} tools").add_argument("ids", nargs="+")
     commands.add_parser("search", help="search approved tools").add_argument("query")
+    commands.add_parser("scan", help="list unmarked functions that could become tools")
+    commands.add_parser("show", help="call tree and detected effects").add_argument("id", help="module:function")
     commands.add_parser("pending", help="show write calls waiting for approval")
     for name in ("approve", "deny"):
         commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
@@ -39,7 +41,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{len(registry.load(root))} tool(s) listed in {registry.MANIFEST}")
         elif args.command == "list":
             for tool_id, entry in registry.load(root).items():
-                print(f"{entry['status']:<9} {'writes' if entry['writes'] else 'reads ':<6} {tool_id}")
+                kinds = ", ".join(entry.get("effects", []))
+                print(f"{entry['status']:<9} {'writes' if entry['writes'] else 'reads ':<6} {tool_id}  {kinds}")
         elif args.command in ("allow", "block"):
             for tool_id in args.ids:
                 status = "approved" if args.command == "allow" else "blocked"
@@ -48,6 +51,22 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "search":
             for match in index.search(root, args.query):
                 print(f"{match['id']}  {match['description']}")
+        elif args.command == "scan":
+            found = effects.candidates(root)
+            for item in found:
+                notes = [] if item["typed"] else ["needs type hints"]
+                notes += [] if item["documented"] else ["needs a docstring"]
+                print(f"{item['id']}  [{', '.join(item['effects']) or 'none detected'}]  {'; '.join(notes)}")
+            print(f"{len(found)} candidate(s). Nothing is exposed until you add @tool, sync and allow.")
+        elif args.command == "show":
+            module, _, function = args.id.partition(":")
+            base = Path(*module.split("."))
+            file = f"{base.as_posix()}.py"
+            loaded = effects.Project(root).module(file)
+            if loaded is None or function not in loaded.functions:
+                raise registry.ToolError(f"No function {args.id}")
+            print("\n".join(effects.render(effects.Project(root).tree(file, function))))
+            print("Detected effects only; absence is not proof of safety.")
         elif args.command == "pending":
             for call in state.pending(root):
                 print(f"{call['id']}  {call['tool_id']}  {call['arguments']}")

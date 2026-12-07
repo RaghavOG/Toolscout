@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 
+from toolscout.effects import CHANGES, Project
 from toolscout.scanner import code_hash, scan
 
 MANIFEST = "toolscout.tools.json"
@@ -35,6 +36,11 @@ def sync(root: Path, check: bool = False) -> dict:
     """Compare the code with the tool list. With check=True nothing is written."""
     old = load(root)
     found, problems = scan(root)
+    project = Project(root)
+    for entry in found.values():
+        entry["effects"] = project.kinds(entry["file"], entry["function"])
+        # Detected changes need approval even without writes=True.
+        entry["writes"] = entry["writes"] or bool(CHANGES & set(entry["effects"]))
     report = {"new": [], "changed": [], "described": [], "removed": [], "disabled": [],
               "problems": [f"{where}: {why}" for where, why in problems.items()]}
     tools = {}

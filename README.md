@@ -61,6 +61,20 @@ Tools still run in a separate process, so they do not share the app's in-memory 
 
 Read [SECURITY.md](SECURITY.md) before using it on anything real.
 
+## Find candidates and see what they touch
+
+```powershell
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> scan
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> show module:function
+```
+
+`scan` and `show` read source code only. A tool with a detected change (database or file write, delete,
+process, network write, shared state, `eval`) waits for approval even without `writes=True`.
+
+The analysis errs towards false alarms: methods are matched by name across the project, and SQL that is
+not a plain string counts as a write. It can still miss effects inside installed libraries. There is no
+way to override a false alarm yet.
+
 ## How a call flows
 
 | File | Job |
@@ -69,6 +83,7 @@ Read [SECURITY.md](SECURITY.md) before using it on anything real.
 | `scanner.py` | Reads source code (without running it) and builds each parameter schema |
 | `registry.py` | `toolscout.tools.json`: approval and change detection |
 | `index.py` | Vector search when switched on, BM25 keywords otherwise |
+| `effects.py` | Call tree and detected effects |
 | `rerank.py` | Optional model reordering of the top 20 |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
 | `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
@@ -81,6 +96,6 @@ Read [SECURITY.md](SECURITY.md) before using it on anything real.
 
 - Search quality depends on the settings: see `benchmarks/results_v3.md`. Adding example requests to docstrings helps.
 - Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
-- ToolScout does not detect writes itself: it trusts the `writes` label.
-- No code scanning of unmarked functions and no visual review page yet.
+- Write detection is a heuristic, not proof. No visual review page yet.
+- Class methods cannot be tools; wrap them in a top-level function.
 - Only top-level functions with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.
