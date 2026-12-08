@@ -168,6 +168,22 @@ secret_env = "TOOLSCOUT_SECRET"     # signing secret, 32+ characters
 
 See [users, roles and private results](ACCESS.md).
 
+## Limits and your own checks
+
+```toml
+[limits]
+calls_per_minute = 60               # 0 switches a limit off
+calls_per_day = 2000
+concurrent_calls = 4
+max_request_kb = 64
+backend = "memory"                  # or "module:factory"
+
+[middleware]
+use = []                            # e.g. ["my_checks:office_hours"]
+```
+
+See [limits and your own checks](LIMITS.md).
+
 ## Other
 
 ```toml

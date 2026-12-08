@@ -28,6 +28,9 @@ DEFAULTS = {
     "scan": {"exclude": []},
     "storage": {"directory": ".toolscout", "state": "sqlite"},
     "auth": {"mode": "shared", "secret_env": "TOOLSCOUT_SECRET"},
+    "limits": {"calls_per_minute": 60, "calls_per_day": 2000, "concurrent_calls": 4, "max_request_kb": 64,
+               "backend": "memory"},
+    "middleware": {"use": []},
     "server": {"name": "toolscout", "instructions": "", "transport": "stdio", "host": "127.0.0.1",
                "port": 8000, "path": "/mcp", "token_env": "TOOLSCOUT_TOKEN", "allowed_origins": []},
 }
@@ -84,7 +87,8 @@ def _check(name: str, value, default) -> None:
         raise ToolError(f"{FILE}: '{name}' must be of type {type(default).__name__}")
     if isinstance(value, list) and not all(isinstance(item, str) for item in value):
         raise ToolError(f"{FILE}: '{name}' must be a list of text values")
-    lowest = 0 if name == "search.query_cache" else 1  # 0 switches that cache off
+    # 0 switches that cache or that limit off.
+    lowest = 0 if name == "search.query_cache" or name.startswith("limits.") else 1
     if type(value) is int and value < lowest:
         raise ToolError(f"{FILE}: '{name}' must be {lowest} or more")
 

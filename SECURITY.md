@@ -10,6 +10,8 @@
 - Tools run in a separate process with a time limit (30 seconds by default). The server token and signing
   secret variables are not passed to them.
 - The web route needs a token of 24+ characters and rejects requests from unlisted browser origins.
+- The HTTP route [limits](docs/LIMITS.md) how often and how much each user can send, and how many of their
+  tools run at once.
 - With [signed tokens](docs/ACCESS.md): each user has their own expiring, revocable token; tools can be limited
   to roles; a `Caller` parameter is filled in by the server, never by the agent; and a call's result can be read
   only by whoever asked for it.
@@ -35,7 +37,10 @@
 - Whoever approves a call may be the person who asked for it.
 - The vectors of recent search wordings are shared between users, so a very fast search can hint that somebody
   searched the same words before.
-- No rate limiting, TLS or OAuth. Put it behind HTTPS and your own gateway before exposing it.
+- No TLS or OAuth. Put it behind HTTPS and your own gateway before exposing it.
+- [Limits](docs/LIMITS.md) count requests that have a valid token. They do not slow down someone guessing tokens
+  or sending bodies very slowly, and they reset when the server restarts. Your gateway should cover those.
+- Middleware is your own code inside the server process and is trusted completely.
 - Child processes started by a tool may outlive the time limit.
 - Change detection follows static imports of project files only.
 - Pending call arguments and results are stored unencrypted in `.toolscout/state.db`.

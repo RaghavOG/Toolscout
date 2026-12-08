@@ -13,7 +13,7 @@ import sys
 import time
 
 import services  # noqa: F401  (loads the keys)
-from agent import SCOUT, load_test
+from agent import NO_LIMITS, SCOUT, load_test
 from build import PROJECTS
 from measure import RESULTS
 
@@ -36,7 +36,7 @@ async def measure(case: str, hidden: str) -> dict:
     with socket.socket() as free:
         free.bind(("127.0.0.1", 0))
         port = free.getsockname()[1]
-    (root / "toolscout.toml").write_text(f'embeddings = "openai"\n[server]\nport = {port}\n')
+    (root / "toolscout.toml").write_text(f'embeddings = "openai"\n[server]\nport = {port}\n' + NO_LIMITS)
     token = secrets.token_urlsafe(32)
     environment = {**os.environ, "TOOLSCOUT_TOKEN": token}
     if case == "without numpy":

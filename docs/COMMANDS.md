@@ -55,4 +55,4 @@ Two different approvals:
 | `call_tool(tool_id, arguments)` | Runs a read, or queues a write and returns a `call_id` |
 | `get_call(call_id)` | Status and result of a queued call |
 
-There is no approve tool over MCP.
+There is no approve tool over MCP. Over HTTP these requests are [limited](LIMITS.md).

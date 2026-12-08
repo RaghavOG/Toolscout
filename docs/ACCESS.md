@@ -104,5 +104,5 @@ The command line is for the project's owner and is not restricted.
 | Fills in the caller | Checking who owns each record |
 | Keeps results with their caller | HTTPS in front of the server |
 
-Not there yet: rate limits, request size limits, plugging in your own login, and requiring a second person to
-approve dangerous calls. See [SECURITY.md](../SECURITY.md).
+[Limits and your own checks](LIMITS.md) are separate. Not there yet: plugging in your own login, and requiring a
+second person to approve dangerous calls. See [SECURITY.md](../SECURITY.md).

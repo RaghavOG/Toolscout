@@ -1,6 +1,6 @@
-"""The decorator and the caller type. The decorator only labels a function."""
+"""What your own code imports: the decorator, the caller and what middleware receives."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -16,6 +16,22 @@ class Caller:
 
     def has_role(self, role: str) -> bool:
         return role in self.roles
+
+
+@dataclass(frozen=True)
+class ToolRequest:
+    """One request from an agent, as middleware sees it. Changing it changes nothing that runs."""
+
+    action: str  # "search", "load", "call" or "status"
+    caller: Caller | None = None
+    tool_id: str = ""
+    arguments: dict = field(default_factory=dict)
+    query: str = ""
+    call_id: str = ""
+
+
+class Refused(Exception):
+    """Raise this in middleware to say no. The message is shown to the agent."""
 
 
 def tool(function=None, *, writes: bool = False, roles: list[str] | None = None):

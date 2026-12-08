@@ -29,7 +29,7 @@ def mount(app, root: str | Path = ".", path: str | None = None, token_env: str |
         raise ValueError("path cannot be the site root")
     inner = _http_app(root, "/")
     origins = settings["allowed_origins"] if allowed_origins is None else allowed_origins
-    app.mount(path, _Guard(inner, check, set(origins)))
+    app.mount(path, _Guard(inner, check, set(origins), _largest_request(root)))
 
     # The MCP app needs its own startup and shutdown, alongside the host app's.
     original = app.router.lifespan_context
@@ -48,7 +48,7 @@ def standalone(root: Path):
     settings = config.load(root)["server"]
     check = _access(root, settings["token_env"])
     inner = _http_app(root, "/" + settings["path"].strip("/"))
-    return _Guard(inner, check, set(settings["allowed_origins"]))
+    return _Guard(inner, check, set(settings["allowed_origins"]), _largest_request(root))
 
 
 def serve(root: Path) -> None:
@@ -68,6 +68,11 @@ def _http_app(root: Path, path: str):
     # With signed tokens no session is kept, so each request stands on its own token.
     signed = config.load(root)["auth"]["mode"] == "signed"
     return build(root).http_app(path=path, stateless_http=True if signed else None)
+
+
+def _largest_request(root: Path) -> int:
+    """In bytes. 0 means no limit."""
+    return config.load(root)["limits"]["max_request_kb"] * 1024
 
 
 def _access(root: Path, token_env: str):
@@ -98,8 +103,8 @@ def _token(variable: str) -> str:
 
 
 class _Guard:
-    def __init__(self, app, check, origins: set[str]):
-        self.app, self.check, self.origins = app, check, origins
+    def __init__(self, app, check, origins: set[str], largest: int):
+        self.app, self.check, self.origins, self.largest = app, check, origins, largest
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http":
@@ -114,6 +119,35 @@ class _Guard:
                 response = PlainTextResponse("unauthorized", 401, {"WWW-Authenticate": "Bearer"})
                 return await response(scope, receive, send)
             scope = {**scope, auth.SCOPE_KEY: who}
+            if self.largest:
+                receive = await _within(receive, headers, self.largest)
+                if receive is None:
+                    return await PlainTextResponse("request too large", 413)(scope, _nothing, send)
         elif scope["type"] != "lifespan":
             return None
         await self.app(scope, receive, send)
+
+
+async def _within(receive, headers: dict, largest: int):
+    """Read the body before the app does. None if it is too big, whatever its headers claim."""
+    declared = headers.get(b"content-length", b"0")
+    if declared.isdigit() and int(declared) > largest:
+        return None
+    messages, size = [], 0
+    while True:
+        message = await receive()
+        messages.append(message)
+        size += len(message.get("body", b""))
+        if size > largest:
+            return None
+        if message["type"] != "http.request" or not message.get("more_body"):
+            break
+
+    async def replay():
+        return messages.pop(0) if messages else await receive()
+
+    return replay
+
+
+async def _nothing():
+    return {"type": "http.disconnect"}

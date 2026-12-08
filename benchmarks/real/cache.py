@@ -16,7 +16,7 @@ import sys
 import time
 
 import services
-from agent import SCOUT, load_test
+from agent import NO_LIMITS, SCOUT, load_test
 from build import PROJECTS, SIZES
 from measure import QUERIES, RESULTS, summary, timed
 
@@ -117,7 +117,7 @@ async def mcp() -> dict:
         with socket.socket() as free:
             free.bind(("127.0.0.1", 0))
             port = free.getsockname()[1]
-        configure(root, text + f"[server]\nport = {port}\n")
+        configure(root, text + f"[server]\nport = {port}\n" + NO_LIMITS)
         token = secrets.token_urlsafe(32)
         server = subprocess.Popen([*SCOUT, str(root), "mcp", "--transport", "http"],
                                   env={**os.environ, "TOOLSCOUT_TOKEN": token},

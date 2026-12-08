@@ -22,6 +22,8 @@ from toolscout import registry
 
 MODEL = "gpt-4o-mini"
 SCOUT = [sys.executable, "-m", "toolscout.cli", "--root"]
+# The load tests send hundreds of requests as one caller, so their servers run without limits.
+NO_LIMITS = "[limits]\ncalls_per_minute = 0\ncalls_per_day = 0\nconcurrent_calls = 0\n"
 SYSTEM = ("Fulfil the request by calling the one function that does it. Pass empty strings for values you "
           "do not know. Do not ask questions.")
 
@@ -96,7 +98,7 @@ async def mcp() -> None:
         with socket.socket() as free:
             free.bind(("127.0.0.1", 0))
             port = free.getsockname()[1]
-        (root / "toolscout.toml").write_text(text + f"[server]\nport = {port}\n")
+        (root / "toolscout.toml").write_text(text + f"[server]\nport = {port}\n" + NO_LIMITS)
         token = secrets.token_urlsafe(32)
         server = subprocess.Popen(SCOUT + [str(root), "mcp", "--transport", "http"],
                                   env={**os.environ, "TOOLSCOUT_TOKEN": token},
