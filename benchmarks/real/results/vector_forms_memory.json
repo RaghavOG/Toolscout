@@ -1,0 +1,87 @@
+{
+ "processors": 16,
+ "lists | 100": {
+  "import_ms": 0.0,
+  "build_ms": 2.0,
+  "memory_mb": 6.1,
+  "in_ram_mb": 5.6,
+  "of_which_import_mb": 0.0
+ },
+ "packed | 100": {
+  "import_ms": 0.0,
+  "build_ms": 0.2,
+  "memory_mb": 0.4,
+  "in_ram_mb": 0.4,
+  "of_which_import_mb": 0.0
+ },
+ "numpy | 100": {
+  "import_ms": 155.4,
+  "build_ms": 0.2,
+  "memory_mb": 547.1,
+  "in_ram_mb": 10.3,
+  "of_which_import_mb": 512.9
+ },
+ "numpy, 1 thread | 100": {
+  "import_ms": 59.8,
+  "build_ms": 0.2,
+  "memory_mb": 41.3,
+  "in_ram_mb": 9.1,
+  "of_which_import_mb": 7.0
+ },
+ "lists | 1000": {
+  "import_ms": 0.0,
+  "build_ms": 36.1,
+  "memory_mb": 61.7,
+  "in_ram_mb": 60.5,
+  "of_which_import_mb": 0.0
+ },
+ "packed | 1000": {
+  "import_ms": 0.0,
+  "build_ms": 2.9,
+  "memory_mb": 7.4,
+  "in_ram_mb": 6.8,
+  "of_which_import_mb": 0.0
+ },
+ "numpy | 1000": {
+  "import_ms": 60.0,
+  "build_ms": 2.5,
+  "memory_mb": 551.1,
+  "in_ram_mb": 14.7,
+  "of_which_import_mb": 511.2
+ },
+ "numpy, 1 thread | 1000": {
+  "import_ms": 69.3,
+  "build_ms": 2.3,
+  "memory_mb": 45.6,
+  "in_ram_mb": 13.7,
+  "of_which_import_mb": 5.5
+ },
+ "lists | 5000": {
+  "import_ms": 0.0,
+  "build_ms": 163.3,
+  "memory_mb": 312.3,
+  "in_ram_mb": 309.4,
+  "of_which_import_mb": 0.0
+ },
+ "packed | 5000": {
+  "import_ms": 0.0,
+  "build_ms": 15.9,
+  "memory_mb": 35.3,
+  "in_ram_mb": 34.0,
+  "of_which_import_mb": 0.0
+ },
+ "numpy | 5000": {
+  "import_ms": 115.9,
+  "build_ms": 6.9,
+  "memory_mb": 575.8,
+  "in_ram_mb": 40.0,
+  "of_which_import_mb": 510.6
+ },
+ "numpy, 1 thread | 5000": {
+  "import_ms": 63.7,
+  "build_ms": 7.0,
+  "memory_mb": 70.9,
+  "in_ram_mb": 39.5,
+  "of_which_import_mb": 5.6
+ }
+}
