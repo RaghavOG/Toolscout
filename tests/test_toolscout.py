@@ -270,8 +270,8 @@ def test_vectors_find_meaning_and_embed_only_changes(project, monkeypatch):
     allow(project, GET, REFUND)
     assert index.search(project, "give money back")[0]["id"] == REFUND
     seen.clear()
-    index.search(project, "give money back")
-    assert seen == ["give money back"]
+    index.search(project, "return a payment")
+    assert seen == ["return a payment"]  # only the request, no tool is embedded again
 
 
 def test_search_survives_missing_key(project, monkeypatch):

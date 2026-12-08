@@ -1,0 +1,53 @@
+{
+ "vector, 100 tools": {
+  "n": 135,
+  "p50": 6.1,
+  "p95": 6.9,
+  "p99": 7.7,
+  "max": 8.1,
+  "top20_fingerprint": "d4df232a414f0973"
+ },
+ "keyword, 100 tools": {
+  "n": 135,
+  "p50": 2.4,
+  "p95": 3.3,
+  "p99": 4.6,
+  "max": 5.5,
+  "top20_fingerprint": "fde6d30ddb93a826"
+ },
+ "memory kept after one search, 100 tools, MB": 0.0,
+ "vector, 500 tools": {
+  "n": 600,
+  "p50": 27.7,
+  "p95": 34.9,
+  "p99": 44.8,
+  "max": 58.2,
+  "top20_fingerprint": "202e71827748ff6a"
+ },
+ "keyword, 500 tools": {
+  "n": 600,
+  "p50": 6.0,
+  "p95": 8.1,
+  "p99": 10.6,
+  "max": 31.2,
+  "top20_fingerprint": "e0d6321043c94fa4"
+ },
+ "memory kept after one search, 500 tools, MB": 0.0,
+ "vector, 1000 tools": {
+  "n": 600,
+  "p50": 53.7,
+  "p95": 68.6,
+  "p99": 94.9,
+  "max": 197.6,
+  "top20_fingerprint": "f7c7fcdb6b9662f3"
+ },
+ "keyword, 1000 tools": {
+  "n": 600,
+  "p50": 10.4,
+  "p95": 13.1,
+  "p99": 15.4,
+  "max": 37.7,
+  "top20_fingerprint": "b9e6e456ae9ed753"
+ },
+ "memory kept after one search, 1000 tools, MB": 0.1
+}

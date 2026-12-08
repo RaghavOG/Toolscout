@@ -30,6 +30,9 @@ tool ids and first description lines to OpenAI.
 
 For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search uses keywords only.
 
+With vectors on, approved tools are embedded when you run `allow` or `sync`, then kept in memory
+([caching](docs/CONFIGURATION.md#caching), [measurements](benchmarks/results_v5_caching.md)).
+
 ## What happens when code changes (run `sync`)
 
 | Change | Result |

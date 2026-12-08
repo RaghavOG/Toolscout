@@ -20,10 +20,10 @@ Two different approvals:
 
 | Command | What it does | Changes |
 |---|---|---|
-| `sync` | Finds `@tool` functions, works out parameters and effects, compares with the saved list. New and changed tools become `pending`; deleted ones are removed. | `toolscout.tools.json` |
+| `sync` | Finds `@tool` functions, works out parameters and effects, compares with the saved list. New and changed tools become `pending`; deleted ones are removed. With embeddings on, also embeds reworded approved tools. | `toolscout.tools.json`, search cache |
 | `sync --check` | Same comparison, writes nothing, exits with 1 if out of date or a file is broken. For CI. | Nothing |
 | `list` | Each tool: status (pending, approved, blocked), reads or writes, id, effects. | Nothing |
-| `allow ID...` | Approves tools. | Tool list |
+| `allow ID...` | Approves tools. With embeddings on, embeds them now. | Tool list, search cache |
 | `block ID...` | Blocks tools. A blocked tool stays blocked when its code changes. | Tool list |
 | `review [--port N] [--no-browser]` | Runs `sync`, then a local page with call trees and Approve/Block buttons. Stop with Ctrl+C. | Tool list |
 | `search "text"` | What an agent would get from `search_tools`: approved tools only. | Search cache |

@@ -3,7 +3,10 @@
 Merging the two with Reciprocal Rank Fusion scored worse than vectors alone on the
 benchmark (benchmarks/results_v2.md), so keywords are only the fallback.
 
-The index in .toolscout/index.db is a cache. Deleting it loses nothing.
+Approved tools and their vectors are kept in memory. Each search only checks whether
+toolscout.tools.json changed, so `toolscout block` or `sync` in another terminal still
+takes effect on the next search. .toolscout/index.db keeps the vectors between runs;
+deleting it loses nothing.
 
 To use your own search engine or vector database set [search] provider = "module:function".
 It receives (query, {tool id: text}, limit) and returns ids, best first.
@@ -14,7 +17,11 @@ import logging
 import math
 import re
 import sqlite3
+import threading
+import time
+import weakref
 from array import array
+from collections import OrderedDict
 from contextlib import closing
 from pathlib import Path
 
@@ -22,41 +29,154 @@ from toolscout import config, embeddings, registry, rerank
 
 log = logging.getLogger(__name__)
 
+# After the tools could not be embedded, use keywords for this long before trying again.
+RETRY_SECONDS = 10
+
+
+class _Catalog:
+    """The approved tools as of one version of the tool list file."""
+
+    def __init__(self, stamp: tuple, tools: dict):
+        self.stamp, self.tools = stamp, tools
+        self.texts = {i: _text(i, t) for i, t in tools.items()}
+        self.model, self.vectors = None, None
+        self.failed, self.retry_at = None, 0.0  # the model that last failed, and when to try it again
+        self.words = None
+        self.vector_lock, self.word_lock = threading.Lock(), threading.Lock()
+
+    def keyword_ranking(self, query: str) -> list[str]:
+        with self.word_lock:
+            if self.words is None:
+                self.words = sqlite3.connect(":memory:", check_same_thread=False)
+                weakref.finalize(self, self.words.close)
+                _refresh_keywords(self.words, self.tools)
+            return _keyword_ranking(self.words, query)
+
+    def load_vectors(self, root: Path, model: str, embed) -> tuple[list, int]:
+        """Return (vectors, how many tools had to be embedded just now)."""
+        with self.vector_lock:
+            if self.model == model:
+                return self.vectors, 0
+            if self.failed == model and time.monotonic() < self.retry_at:
+                raise embeddings.EmbeddingError("the tools could not be embedded a moment ago")
+            try:
+                with closing(sqlite3.connect(config.directory(root) / "index.db")) as db:
+                    embedded = _store_vectors(db, self.tools, model, embed)
+                    self.vectors = _load_vectors(db, model, self.tools)
+            except embeddings.EmbeddingError:
+                self.failed, self.retry_at = model, time.monotonic() + RETRY_SECONDS
+                raise
+            self.model = model
+            return self.vectors, embedded
+
+
+_catalogs: dict[Path, _Catalog] = {}
+_catalog_lock = threading.Lock()
+_queries: OrderedDict = OrderedDict()
+_query_lock = threading.Lock()
+
 
 def search(root: Path, query: str, limit: int = 0) -> list[dict]:
     settings = config.load(root)["search"]
     limit = max(1, min(limit or settings["limit"], settings["max_limit"]))
-    tools = {i: t for i, t in registry.load(root).items() if t["status"] == "approved"}
-    ranking = _custom_ranking(root, settings["provider"], tools, query)
+    catalog = _catalog(root)
+    ranking = _custom_ranking(root, settings["provider"], catalog, query)
     if ranking is None:
-        with closing(sqlite3.connect(config.directory(root) / "index.db")) as db, db:
-            _refresh_keywords(db, tools)
-            try:
-                ranking = _vector_ranking(db, root, tools, query)
-            except embeddings.EmbeddingError as error:
-                log.warning("vector search unavailable, using keywords only: %s", error)
-                ranking = []
-            ranking = ranking or _keyword_ranking(db, query)
+        try:
+            ranking = _cached_vector_ranking(root, catalog, query, settings["query_cache"])
+        except embeddings.EmbeddingError as error:
+            log.warning("vector search unavailable, using keywords only: %s", error)
+            ranking = []
+        ranking = ranking or catalog.keyword_ranking(query)
     try:
-        ranking = rerank.apply(root, query, ranking, tools)
+        ranking = rerank.apply(root, query, ranking, catalog.tools)
     except rerank.RerankError as error:
         log.warning("keeping the original order: %s", error)
-    return [{"id": i, "description": tools[i]["description"].split("\n")[0]}
+    return [{"id": i, "description": catalog.tools[i]["description"].split("\n")[0]}
             for i in ranking[:limit]]
 
 
-def _custom_ranking(root: Path, provider: str, tools: dict, query: str) -> list[str] | None:
+def prepare(root: Path) -> int:
+    """Do the slow work now, so no search has to wait for it. Returns how many tools were embedded."""
+    catalog = _catalog(root)
+    if config.load(root)["search"]["provider"] != "builtin" or not catalog.tools:
+        return 0
+    provider = embeddings.configured(root)
+    if provider is None:
+        catalog.keyword_ranking("")
+        return 0
+    return catalog.load_vectors(root, *provider)[1]
+
+
+def warm(root: Path) -> None:
+    """prepare() in the background, for a server that is starting."""
+
+    def run():
+        try:
+            prepare(root)
+        except Exception as error:  # a search will try again and report it
+            log.warning("search is not ready yet: %s", error)
+
+    threading.Thread(target=run, name="toolscout-warm", daemon=True).start()
+
+
+def _catalog(root: Path) -> _Catalog:
+    """The cached tools, read again only when the tool list file has changed."""
+    key = root.absolute()
+    with _catalog_lock:
+        stamp = _stamp(root)
+        catalog = _catalogs.get(key)
+        if catalog is None or catalog.stamp != stamp:
+            tools = {i: t for i, t in registry.load(root).items() if t["status"] == "approved"}
+            catalog = _catalogs[key] = _Catalog(stamp, tools)
+        return catalog
+
+
+def _stamp(root: Path) -> tuple:
+    try:
+        found = (root / registry.MANIFEST).stat()
+    except FileNotFoundError:
+        return ()
+    # ToolScout replaces the file when it writes, so the file number changes too.
+    return found.st_mtime_ns, found.st_size, found.st_ino
+
+
+def _custom_ranking(root: Path, provider: str, catalog: _Catalog, query: str) -> list[str] | None:
     """Your own search backend, or None to use the built-in one."""
     if provider == "builtin":
         return None
     backend = config.plugin(root, provider)
     try:
-        found = backend(query, {i: _text(i, t) for i, t in tools.items()}, 50)
+        found = backend(query, dict(catalog.texts), 50)
         # Whatever the backend says, only approved tools are ever returned.
-        return [i for i in dict.fromkeys(found) if i in tools]
+        return [i for i in dict.fromkeys(found) if i in catalog.tools]
     except Exception as error:
         log.warning("%s failed, using the built-in search: %s", provider, error)
         return None
+
+
+def _cached_vector_ranking(root: Path, catalog: _Catalog, query: str, query_cache: int) -> list[str]:
+    provider = embeddings.configured(root)
+    if provider is None or not catalog.tools:
+        return []
+    model, embed = provider
+    vectors = catalog.load_vectors(root, model, embed)[0]
+    return _nearest(vectors, _query_vector((root.absolute(), model, query), embed, query_cache))
+
+
+def _query_vector(key: tuple, embed, size: int) -> list[float]:
+    """The vector of a request, remembered for requests worded exactly the same."""
+    with _query_lock:
+        if size and key in _queries:
+            _queries.move_to_end(key)
+            return _queries[key]
+    vector = _normalised(embed([key[-1]])[0])
+    with _query_lock:
+        if size:
+            _queries[key] = vector
+        while len(_queries) > size:
+            _queries.popitem(last=False)
+    return vector
 
 
 def _text(tool_id: str, entry: dict) -> str:
@@ -84,27 +204,46 @@ def _keyword_ranking(db, query: str) -> list[str]:
     return [row[0] for row in rows]
 
 
-def _vector_ranking(db, root: Path, tools: dict, query: str) -> list[str]:
-    provider = embeddings.configured(root)
-    if provider is None or not tools:
-        return []
-    model, embed = provider
+def _store_vectors(db, tools: dict, model: str, embed) -> int:
+    """Embed the tools that are new or reworded since the last time. Returns how many."""
     db.execute("CREATE TABLE IF NOT EXISTS vectors (id TEXT, model TEXT, hash TEXT, vector BLOB, PRIMARY KEY (id, model))")
     stored = dict(db.execute("SELECT id, hash FROM vectors WHERE model = ?", (model,)))
     texts = {i: _text(i, t) for i, t in tools.items()}
     hashes = {i: hashlib.sha256(text.encode()).hexdigest() for i, text in texts.items()}
-    db.executemany("DELETE FROM vectors WHERE id = ?", [(i,) for i in stored if i not in tools])
-    # Only new or reworded tools are embedded again.
     todo = [i for i in tools if stored.get(i) != hashes[i]]
-    if todo:
-        for tool_id, vector in zip(todo, embed([texts[i] for i in todo]), strict=True):
-            db.execute("INSERT OR REPLACE INTO vectors VALUES (?, ?, ?, ?)",
-                       (tool_id, model, hashes[tool_id], _pack(vector)))
-        db.commit()
-    wanted = _unpack(_pack(embed([query])[0]))
-    scores = {tool_id: math.sumprod(wanted, _unpack(blob))
-              for tool_id, blob in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,))}
+    # Ask the model before writing, so the file is not locked while we wait.
+    fresh = list(zip(todo, embed([texts[i] for i in todo]), strict=True)) if todo else []
+    db.executemany("DELETE FROM vectors WHERE id = ?", [(i,) for i in stored if i not in tools])
+    db.executemany("INSERT OR REPLACE INTO vectors VALUES (?, ?, ?, ?)",
+                   [(tool_id, model, hashes[tool_id], _pack(vector)) for tool_id, vector in fresh])
+    db.commit()
+    return len(todo)
+
+
+def _load_vectors(db, model: str, tools: dict) -> list[tuple[str, list[float]]]:
+    # Plain lists use more memory than packed ones but compare about a third faster.
+    return [(tool_id, _unpack(blob).tolist())
+            for tool_id, blob in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,))
+            if tool_id in tools]
+
+
+def _nearest(vectors: list, wanted: list[float]) -> list[str]:
+    scores = {tool_id: math.sumprod(wanted, vector) for tool_id, vector in vectors}
     return sorted(scores, key=lambda i: (-scores[i], i))[:50]
+
+
+def _vector_ranking(db, root: Path, tools: dict, query: str) -> list[str]:
+    """Vector search with nothing cached in memory. The benchmarks use it."""
+    provider = embeddings.configured(root)
+    if provider is None or not tools:
+        return []
+    model, embed = provider
+    _store_vectors(db, tools, model, embed)
+    return _nearest(_load_vectors(db, model, tools), _normalised(embed([query])[0]))
+
+
+def _normalised(vector: list[float]) -> list[float]:
+    return _unpack(_pack(vector)).tolist()
 
 
 def _pack(vector: list[float]) -> bytes:

@@ -19,6 +19,7 @@ def build(root: Path) -> FastMCP:
 def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "") -> None:
     """Add the four ToolScout tools to a FastMCP server you already have."""
     root = Path(root).resolve()
+    index.warm(root)
 
     def add(function):
         mcp.tool(name=prefix + function.__name__)(function)

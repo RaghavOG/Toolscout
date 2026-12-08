@@ -52,6 +52,26 @@ def search(query: str, tools: dict[str, str], limit: int) -> list[str]:
 You keep your index in step with `tools`. Unknown ids are dropped, so unapproved tools never appear.
 If the function raises, the built-in search is used.
 
+## Caching
+
+Search keeps approved tools and their vectors in memory (about 50 MB per 1,000 tools with a 1,536-number
+model). It reads them again only when `toolscout.tools.json` changes, so approving or blocking a tool takes
+effect on the next search without a restart.
+
+With embeddings on, `sync`, `allow` and approval on the review page embed new or reworded **approved** tools
+straight away, so nobody's first search has to wait. If that fails, the command still succeeds and a later
+search tries again. `sync --check` sends nothing.
+
+The vectors of the last 256 requests are remembered, so a request worded exactly the same is not sent to the
+model again:
+
+```toml
+[search]
+query_cache = 256   # 0 switches it off
+```
+
+If you change the code of your own `embed` function but not its name, delete `.toolscout/index.db` and restart.
+
 ## Your own database for calls and the audit log
 
 ```toml
@@ -117,6 +137,7 @@ allowed_origins = ["https://app.example.com"]
 [search]
 limit = 5
 max_limit = 20
+query_cache = 256
 
 [scan]
 exclude = ["migrations", "app/legacy"]

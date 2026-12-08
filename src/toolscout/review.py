@@ -7,6 +7,7 @@ import hashlib
 import hmac
 import html
 import json
+import logging
 import secrets
 import threading
 import webbrowser
@@ -14,8 +15,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from toolscout import registry
+from toolscout import index, registry
 from toolscout.effects import CHANGES, Project
+
+log = logging.getLogger(__name__)
 
 STYLE = """
 :root{--bg:#fff;--fg:#1c1c1c;--muted:#666;--line:#ddd;--bad:#a61b1b;--ok:#1d6b35;--warn:#8a5300}
@@ -48,6 +51,11 @@ def decide(root: Path, tool_id: str, action: str, seen: str) -> str:
     if action == "approved" and fingerprint(entry) != seen:
         return f"{tool_id} changed since the page was loaded. Review it again."
     registry.set_status(root, tool_id, action)
+    if action == "approved":
+        try:
+            index.prepare(root)
+        except Exception as error:  # the approval stands either way
+            log.warning("search not prepared, the first search will try again: %s", error)
     return f"{tool_id} {action}."
 
 

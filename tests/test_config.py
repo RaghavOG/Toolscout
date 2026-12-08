@@ -12,7 +12,7 @@ import pytest
 from fastmcp import Client, FastMCP
 from starlette.testclient import TestClient
 
-from toolscout import cli, config, index, registry, runner, state, web
+from toolscout import cli, config, embeddings, index, registry, runner, state, web
 from toolscout.registry import ToolError
 from toolscout.server import build, register
 
@@ -158,8 +158,9 @@ def test_your_own_search_models_and_database(shop):
         index.search(shop, "x")
 
 
-def test_storage_folder_and_search_limit(shop):
+def test_storage_folder_and_search_limit(shop, monkeypatch):
     write(shop, "[storage]\ndirectory = 'var/scout'\n[search]\nlimit = 1\nmax_limit = 2\n")
+    monkeypatch.setattr(embeddings, "configured", lambda root: ("fake", lambda texts: [[1.0, 0.0] for _ in texts]))
     assert len(index.search(shop, "order")) == 1
     assert len(index.search(shop, "order", 10)) == 2
     assert (shop / "var" / "scout" / "index.db").exists()

@@ -20,7 +20,7 @@ DEFAULTS = {
                    "timeout": 30, "batch_size": 100},
     "rerank": {"provider": "none", "model": "gpt-4o-mini", "base_url": OPENAI_URL, "api_key_env": "",
                "timeout": 15, "candidates": 20, "json_mode": True},
-    "search": {"provider": "builtin", "limit": 5, "max_limit": 20},
+    "search": {"provider": "builtin", "limit": 5, "max_limit": 20, "query_cache": 256},
     "approval": {"effects": ["database-write", "file-write", "delete", "process", "network-write",
                              "state-write", "dynamic"], "trusted": []},
     "run": {"python": "", "timeout": 30, "max_result_chars": 100_000, "approval_expiry": 3600,
@@ -81,8 +81,9 @@ def _check(name: str, value, default) -> None:
         raise ToolError(f"{FILE}: '{name}' must be of type {type(default).__name__}")
     if isinstance(value, list) and not all(isinstance(item, str) for item in value):
         raise ToolError(f"{FILE}: '{name}' must be a list of text values")
-    if type(value) is int and value < 1:
-        raise ToolError(f"{FILE}: '{name}' must be 1 or more")
+    lowest = 0 if name == "search.query_cache" else 1  # 0 switches that cache off
+    if type(value) is int and value < lowest:
+        raise ToolError(f"{FILE}: '{name}' must be {lowest} or more")
 
 
 def key_variable(section: dict) -> str:

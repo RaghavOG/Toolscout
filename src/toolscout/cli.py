@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("out of date, run sync" if stale else "up to date")
                 return 1 if stale or report["problems"] else 0
             print(f"{len(registry.load(root))} tool(s) listed in {registry.MANIFEST}")
+            _prepare(root)
         elif args.command == "list":
             for tool_id, entry in registry.load(root).items():
                 kinds = ", ".join(entry.get("effects", []))
@@ -63,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
                 status = "approved" if args.command == "allow" else "blocked"
                 registry.set_status(root, tool_id, status)
                 print(f"{status}: {tool_id}")
+            if args.command == "allow":
+                _prepare(root)
         elif args.command == "search":
             for match in index.search(root, args.query):
                 print(f"{match['id']}  {match['description']}")
@@ -112,6 +115,17 @@ def main(argv: list[str] | None = None) -> int:
         print(error, file=sys.stderr)
         return 1
     return 0
+
+
+def _prepare(root: Path) -> None:
+    """Embed new tools now. A failure is reported but does not undo the command."""
+    try:
+        embedded = index.prepare(root)
+    except Exception as error:
+        print(f"search not prepared, the first search will try again: {error}", file=sys.stderr)
+        return
+    if embedded:
+        print(f"embedded {embedded} tool(s) for search")
 
 
 def _show_config(root: Path) -> None:
