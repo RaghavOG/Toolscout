@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}")
         else:
             server_settings = config.load(root)["server"]
+            index.use_one_thread(root)  # this process is ToolScout's own
             if (args.transport or server_settings["transport"]) == "http":
                 from toolscout.web import serve
 

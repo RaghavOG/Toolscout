@@ -8,6 +8,9 @@ toolscout.tools.json changed, so `toolscout block` or `sync` in another terminal
 takes effect on the next search. .toolscout/index.db keeps the vectors between runs;
 deleting it loses nothing.
 
+With numpy installed (pip install "toolscout[fast]") the vectors are held and compared with
+it; without it, plain Python lists do the same job, slower and with more memory.
+
 To use your own search engine or vector database set [search] provider = "module:function".
 It receives (query, {tool id: text}, limit) and returns ids, best first.
 """
@@ -15,6 +18,7 @@ It receives (query, {tool id: text}, limit) and returns ids, best first.
 import hashlib
 import logging
 import math
+import os
 import re
 import sqlite3
 import threading
@@ -31,6 +35,8 @@ log = logging.getLogger(__name__)
 
 # After the tools could not be embedded, use keywords for this long before trying again.
 RETRY_SECONDS = 10
+# Settings that numpy's maths library reads, once, when numpy is first imported.
+THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
 
 
 class _Catalog:
@@ -52,7 +58,7 @@ class _Catalog:
                 _refresh_keywords(self.words, self.tools)
             return _keyword_ranking(self.words, query)
 
-    def load_vectors(self, root: Path, model: str, embed) -> tuple[list, int]:
+    def load_vectors(self, root: Path, model: str, embed) -> tuple:
         """Return (vectors, how many tools had to be embedded just now)."""
         with self.vector_lock:
             if self.model == model:
@@ -74,6 +80,51 @@ _catalogs: dict[Path, _Catalog] = {}
 _catalog_lock = threading.Lock()
 _queries: OrderedDict = OrderedDict()
 _query_lock = threading.Lock()
+
+
+class _Matrix:
+    """All the vectors as one numpy block."""
+
+    def __init__(self, numpy, rows: list[tuple[str, bytes]]):
+        rows = sorted(rows)  # equal scores then come out in id order, as with lists
+        self.numpy = numpy
+        self.ids = [tool_id for tool_id, _ in rows]
+        self.block = numpy.frombuffer(b"".join(blob for _, blob in rows), dtype=numpy.float32).reshape(len(rows), -1)
+
+    def nearest(self, wanted: list[float]) -> list[str]:
+        # einsum, not @: with @ two identical vectors can score differently in the last digit.
+        scores = self.numpy.einsum("ij,j->i", self.block, self.numpy.asarray(wanted, dtype=self.numpy.float32))
+        return [self.ids[i] for i in self.numpy.argsort(-scores, kind="stable")[:50]]
+
+
+def _numpy():
+    """numpy if it is installed and loads, otherwise None."""
+    try:
+        import numpy
+    except ModuleNotFoundError:
+        return None
+    except ImportError as error:  # installed but broken, or blocked by the system
+        log.warning("numpy could not be loaded, comparing vectors without it: %s", error)
+        return None
+    return numpy
+
+
+def use_one_thread(root: Path) -> None:
+    """Load numpy with one thread. For ToolScout's own server process, never inside your app.
+
+    By default numpy's maths library sets memory aside for every processor (about 500 MB on a
+    16 processor laptop) for threads that search never uses. Does nothing if you have set a
+    thread count yourself, or if the built-in vector search is off.
+    """
+    if any(name in os.environ for name in THREAD_VARIABLES):
+        return
+    if config.load(root)["search"]["provider"] != "builtin" or config.load(root)["embeddings"]["provider"] == "none":
+        return
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    try:
+        _numpy()
+    finally:
+        del os.environ["OPENBLAS_NUM_THREADS"]  # tools run by the server keep their usual threads
 
 
 def search(root: Path, query: str, limit: int = 0) -> list[dict]:
@@ -220,14 +271,20 @@ def _store_vectors(db, tools: dict, model: str, embed) -> int:
     return len(todo)
 
 
-def _load_vectors(db, model: str, tools: dict) -> list[tuple[str, list[float]]]:
-    # Plain lists use more memory than packed ones but compare about a third faster.
-    return [(tool_id, _unpack(blob).tolist())
-            for tool_id, blob in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,))
-            if tool_id in tools]
+def _load_vectors(db, model: str, tools: dict) -> "_Matrix | list[tuple[str, list[float]]]":
+    rows = [row for row in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,))
+            if row[0] in tools]
+    numpy = _numpy()
+    # One block needs every vector to be the same length.
+    if numpy is not None and len({len(blob) for _, blob in rows}) == 1:
+        return _Matrix(numpy, rows)
+    # Plain lists use more memory than packed arrays but compare about a third faster.
+    return [(tool_id, _unpack(blob).tolist()) for tool_id, blob in rows]
 
 
-def _nearest(vectors: list, wanted: list[float]) -> list[str]:
+def _nearest(vectors: "_Matrix | list", wanted: list[float]) -> list[str]:
+    if isinstance(vectors, _Matrix):
+        return vectors.nearest(wanted)
     scores = {tool_id: math.sumprod(wanted, vector) for tool_id, vector in vectors}
     return sorted(scores, key=lambda i: (-scores[i], i))[:50]
 

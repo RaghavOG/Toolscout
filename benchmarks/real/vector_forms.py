@@ -125,6 +125,7 @@ def child(form: str, size: int, memory_only_run: bool = False) -> dict:
 def whole_search(form: str, size: int, asked: dict) -> float:
     """The real search() with this form patched in and the query vector already known."""
     embeddings.configured = lambda _: (MODEL, lambda texts: [asked[t] for t in texts])
+    index._numpy = lambda: None  # ToolScout now uses numpy itself when it can; "lists" must stay lists
     if form != "lists":
         index._load_vectors = lambda db, model, tools: build(form, [
             r for r in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,)) if r[0] in tools])[1]

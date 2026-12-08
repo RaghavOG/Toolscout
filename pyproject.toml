@@ -21,8 +21,9 @@ classifiers = [
 dependencies = ["fastmcp>=3,<4", "starlette"]
 
 [project.optional-dependencies]
+fast = ["numpy>=1.26"]
 local = ["fastembed"]
-dev = ["pytest", "fastapi", "ruff"]
+dev = ["pytest", "fastapi", "ruff", "numpy>=1.26"]
 
 [project.urls]
 Source = "https://github.com/RaghavOG/Toolscout"

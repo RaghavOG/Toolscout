@@ -1,0 +1,14 @@
+{
+ "without numpy": {
+  "reserved_mb": 137.2,
+  "in_ram_mb": 158.9
+ },
+ "with numpy": {
+  "reserved_mb": 86.9,
+  "in_ram_mb": 110.8
+ },
+ "with numpy, all threads": {
+  "reserved_mb": 593.3,
+  "in_ram_mb": 112.9
+ }
+}

@@ -54,9 +54,8 @@ If the function raises, the built-in search is used.
 
 ## Caching
 
-Search keeps approved tools and their vectors in memory (about 50 MB per 1,000 tools with a 1,536-number
-model). It reads them again only when `toolscout.tools.json` changes, so approving or blocking a tool takes
-effect on the next search without a restart.
+Search keeps approved tools and their vectors in memory. It reads them again only when `toolscout.tools.json`
+changes, so approving or blocking a tool takes effect on the next search without a restart.
 
 With embeddings on, `sync`, `allow` and approval on the review page embed new or reworded **approved** tools
 straight away, so nobody's first search has to wait. If that fails, the command still succeeds and a later
@@ -71,6 +70,30 @@ query_cache = 256   # 0 switches it off
 ```
 
 If you change the code of your own `embed` function but not its name, delete `.toolscout/index.db` and restart.
+
+## Faster vector search (numpy, optional)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e "C:\path\to\toolscout[fast]"
+```
+
+With vectors on, ToolScout then holds and compares them with [numpy](https://numpy.org). There is nothing to
+set: it is used whenever it can be imported, and without it plain Python lists give the same ranking.
+
+Measured on a Windows laptop with 1,536-number vectors ([comparison](../benchmarks/results_v6_numpy.md), [in the finished server](../benchmarks/results_v7_numpy_added.md)):
+
+| Tools | Compare without / with | Extra memory without / with |
+|---|---|---|
+| 100 | 2 ms / under 0.1 ms | 6 MB / 10 MB |
+| 1,000 | 17 ms / under 1 ms | 61 MB / 15 MB |
+| 5,000 | 184 ms / about 2 ms | 309 MB / 40 MB |
+
+It is worth installing from a few hundred tools. It does not shorten the wait for the embedding model.
+
+By default numpy also sets memory aside for every processor, about 500 MB on a 16 processor machine, most of it
+never used. `toolscout mcp` loads numpy with one thread to avoid this; tools it runs are not affected. If you use
+`mount()` or `register()` inside your own app, ToolScout leaves your numpy settings alone. To choose yourself,
+set `OPENBLAS_NUM_THREADS` before starting.
 
 ## Your own database for calls and the audit log
 

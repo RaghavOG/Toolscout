@@ -32,6 +32,7 @@ For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search
 
 With vectors on, approved tools are embedded when you run `allow` or `sync`, then kept in memory
 ([caching](docs/CONFIGURATION.md#caching), [measurements](benchmarks/results_v5_caching.md)).
+With many tools, also install `"toolscout[fast]"` ([faster vector search](docs/CONFIGURATION.md#faster-vector-search-numpy-optional)).
 
 ## What happens when code changes (run `sync`)
 

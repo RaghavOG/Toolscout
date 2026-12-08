@@ -1,0 +1,130 @@
+{
+ "keyword: first search 3 s after start": 126.6,
+ "keyword: new wording, 1 callers": {
+  "n": 100,
+  "p50": 26.6,
+  "p95": 40.2,
+  "p99": 59.9,
+  "max": 63.8,
+  "errors": 0,
+  "per_second": 29.14
+ },
+ "keyword: new wording, 5 callers": {
+  "n": 100,
+  "p50": 112.3,
+  "p95": 160.3,
+  "p99": 306.0,
+  "max": 309.4,
+  "errors": 0,
+  "per_second": 18.61
+ },
+ "keyword: new wording, 20 callers": {
+  "n": 100,
+  "p50": 422.0,
+  "p95": 1155.9,
+  "p99": 1187.8,
+  "max": 1193.5,
+  "errors": 0,
+  "per_second": 6.84
+ },
+ "keyword: new wording, 50 callers": {
+  "n": 100,
+  "p50": 2074.6,
+  "p95": 3245.3,
+  "p99": 3301.0,
+  "max": 3318.8,
+  "errors": 0,
+  "per_second": 2.9
+ },
+ "keyword: repeated wording, 1 callers": {
+  "n": 100,
+  "p50": 27.8,
+  "p95": 48.5,
+  "p99": 59.7,
+  "max": 76.3,
+  "errors": 0,
+  "per_second": 27.22
+ },
+ "keyword: repeated wording, 20 callers": {
+  "n": 100,
+  "p50": 457.1,
+  "p95": 1289.4,
+  "p99": 1323.7,
+  "max": 1329.6,
+  "errors": 0,
+  "per_second": 6.6
+ },
+ "keyword: repeated wording, 50 callers": {
+  "n": 100,
+  "p50": 2061.6,
+  "p95": 3372.7,
+  "p99": 3389.2,
+  "max": 3426.7,
+  "errors": 0,
+  "per_second": 2.85
+ },
+ "vector: first search 3 s after start": 1062.8,
+ "vector: new wording, 1 callers": {
+  "n": 100,
+  "p50": 397.2,
+  "p95": 573.1,
+  "p99": 709.2,
+  "max": 844.7,
+  "errors": 0,
+  "per_second": 2.33
+ },
+ "vector: new wording, 5 callers": {
+  "n": 100,
+  "p50": 522.3,
+  "p95": 712.2,
+  "p99": 796.0,
+  "max": 852.9,
+  "errors": 0,
+  "per_second": 7.13
+ },
+ "vector: new wording, 20 callers": {
+  "n": 100,
+  "p50": 1428.4,
+  "p95": 2120.0,
+  "p99": 2257.1,
+  "max": 2262.4,
+  "errors": 0,
+  "per_second": 4.89
+ },
+ "vector: new wording, 50 callers": {
+  "n": 100,
+  "p50": 3606.5,
+  "p95": 5160.0,
+  "p99": 5225.1,
+  "max": 5258.8,
+  "errors": 0,
+  "per_second": 2.65
+ },
+ "vector: repeated wording, 1 callers": {
+  "n": 100,
+  "p50": 61.7,
+  "p95": 77.2,
+  "p99": 104.7,
+  "max": 115.3,
+  "errors": 0,
+  "per_second": 14.24
+ },
+ "vector: repeated wording, 20 callers": {
+  "n": 100,
+  "p50": 974.6,
+  "p95": 1900.8,
+  "p99": 1935.1,
+  "max": 1945.9,
+  "errors": 0,
+  "per_second": 5.88
+ },
+ "vector: repeated wording, 50 callers": {
+  "n": 100,
+  "p50": 3244.3,
+  "p95": 4377.4,
+  "p99": 4411.7,
+  "max": 4421.3,
+  "errors": 0,
+  "per_second": 2.8
+ }
+}

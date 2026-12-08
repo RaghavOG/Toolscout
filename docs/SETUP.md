@@ -12,6 +12,9 @@ cd C:\path\to\your\project
 .\.venv\Scripts\python.exe -m pip install -e "C:\path\to\toolscout"
 ```
 
+With vector search and a few hundred tools or more, add `[fast]` after the folder path
+(`"C:\path\to\toolscout[fast]"`) to get [numpy](CONFIGURATION.md#faster-vector-search-numpy-optional).
+
 Use the project's environment so your functions can import their own libraries. If ToolScout runs from a
 different environment, set `[run] python` to the project's interpreter and install ToolScout there too.
 
