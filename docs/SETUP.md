@@ -68,6 +68,8 @@ For an MCP client that starts servers itself (use full paths):
 Or inside a FastAPI app: `toolscout.mount(app, root=".")`.
 Or on a FastMCP server you already have: `toolscout.register(mcp, root=".", prefix="shop_")`.
 
+For separate users and roles over HTTP, see [access](ACCESS.md).
+
 ## 5. Git
 
 Commit `toolscout.toml` and `toolscout.tools.json`. Ignore `.toolscout/` and `.env`.

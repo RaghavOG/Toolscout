@@ -46,6 +46,7 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
             problems[name] = f"cannot read or parse ({error})"
             continue
         names = _tool_names(tree)
+        caller_names = _imported_as(tree, "Caller")
         if not names:
             continue
         functions = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
@@ -60,7 +61,9 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
         for node, marker in marked:
             tool_id = f"{'.'.join(relative.with_suffix('').parts)}:{node.name}"
             try:
-                schema = _schema(node)
+                if "error" in marker:
+                    raise ScanError(marker["error"])
+                schema, caller = _schema(node, caller_names)
             except ScanError as error:
                 problems[tool_id] = str(error)
                 continue
@@ -73,6 +76,11 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
                 "hash": code_hash(data),
                 "dependencies": dependencies,
             }
+            # Added only when used, so lists written by earlier versions do not all read as changed.
+            if marker["roles"]:
+                tools[tool_id]["roles"] = marker["roles"]
+            if caller:
+                tools[tool_id]["caller"] = caller
     return tools, problems
 
 
@@ -111,30 +119,52 @@ def _imported_files(root: Path, path: Path):
 
 def _tool_names(tree: ast.Module) -> set[str]:
     """Local names that refer to toolscout.tool."""
+    return _imported_as(tree, "tool")
+
+
+def _imported_as(tree: ast.Module, name: str) -> set[str]:
+    """Local names given to `from toolscout import <name>`."""
     return {
         alias.asname or alias.name
         for node in tree.body
         if isinstance(node, ast.ImportFrom) and node.module == "toolscout"
         for alias in node.names
-        if alias.name == "tool"
+        if alias.name == name
     }
 
 
 def _marker(node, names: set[str]) -> dict | None:
+    """What @tool says about a function, or {"error": ...} if it cannot be trusted."""
+    found = []
     for decorator in node.decorator_list:
         call = decorator if isinstance(decorator, ast.Call) else None
         target = call.func if call else decorator
         if isinstance(target, ast.Name) and target.id in names:
-            writes = False
-            for keyword in call.keywords if call else []:
-                if keyword.arg == "writes":
-                    # Anything other than a literal False counts as a write.
-                    writes = not (isinstance(keyword.value, ast.Constant) and keyword.value.value is False)
-            return {"writes": writes}
-    return None
+            found.append(call)
+    if not found:
+        return None
+    if len(found) > 1:
+        return {"error": "use @tool only once on a function"}
+    writes, roles = False, []
+    if call := found[0]:
+        # A misspelt or hidden setting must not leave a tool open to everyone.
+        if call.args or any(keyword.arg not in ("writes", "roles") for keyword in call.keywords):
+            return {"error": "@tool takes only writes=... and roles=[...], written out by name"}
+        for keyword in call.keywords:
+            if keyword.arg == "writes":
+                # Anything other than a literal False counts as a write.
+                writes = not (isinstance(keyword.value, ast.Constant) and keyword.value.value is False)
+            else:
+                items = keyword.value.elts if isinstance(keyword.value, (ast.List, ast.Tuple)) else []
+                if not items or not all(isinstance(i, ast.Constant) and isinstance(i.value, str) and i.value
+                                        for i in items):
+                    return {"error": 'roles must be written as a list of names, for example roles=["admin"]'}
+                roles = sorted({item.value for item in items})
+    return {"writes": writes, "roles": roles}
 
 
-def _schema(node) -> dict:
+def _schema(node, caller_names: set[str]) -> tuple[dict, str]:
+    """Return (what the agent may send, name of the parameter ToolScout fills in or "")."""
     args = node.args
     if args.posonlyargs or args.vararg or args.kwarg:
         raise ScanError("positional-only, *args and **kwargs are not supported")
@@ -142,12 +172,18 @@ def _schema(node) -> dict:
     parameters = [(arg, index < required_count) for index, arg in enumerate(args.args)]
     parameters += [(arg, default is None) for arg, default in zip(args.kwonlyargs, args.kw_defaults, strict=True)]
 
-    properties, required = {}, []
+    properties, required, callers = {}, [], []
     for arg, is_required in parameters:
+        if isinstance(arg.annotation, ast.Name) and arg.annotation.id in caller_names:
+            callers.append(arg.arg)
+            continue
         properties[arg.arg] = _json_type(arg.annotation, arg.arg)
         if is_required:
             required.append(arg.arg)
-    return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
+    if len(callers) > 1:
+        raise ScanError("only one parameter can be a Caller")
+    schema = {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
+    return schema, callers[0] if callers else ""
 
 
 def _json_type(annotation, name: str) -> dict:

@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
-dependencies = ["fastmcp>=3,<4", "starlette"]
+dependencies = ["fastmcp>=3,<4", "pyjwt>=2.8", "starlette"]
 
 [project.optional-dependencies]
 fast = ["numpy>=1.26"]

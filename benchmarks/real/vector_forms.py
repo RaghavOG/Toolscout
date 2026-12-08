@@ -129,7 +129,7 @@ def whole_search(form: str, size: int, asked: dict) -> float:
     if form != "lists":
         index._load_vectors = lambda db, model, tools: build(form, [
             r for r in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,)) if r[0] in tools])[1]
-        index._nearest = (lambda original: lambda stored, wanted: stored(wanted) if callable(stored)
+        index._nearest = (lambda original: lambda stored, wanted, allowed=None: stored(wanted) if callable(stored)
                           else original(stored, wanted))(index._nearest)
     folder = PROJECTS / str(size)
     index.search(folder, next(iter(asked)))

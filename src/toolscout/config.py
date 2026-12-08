@@ -27,6 +27,7 @@ DEFAULTS = {
             "env_file": "", "hide_env": []},
     "scan": {"exclude": []},
     "storage": {"directory": ".toolscout", "state": "sqlite"},
+    "auth": {"mode": "shared", "secret_env": "TOOLSCOUT_SECRET"},
     "server": {"name": "toolscout", "instructions": "", "transport": "stdio", "host": "127.0.0.1",
                "port": 8000, "path": "/mcp", "token_env": "TOOLSCOUT_TOKEN", "allowed_origins": []},
 }
@@ -70,6 +71,8 @@ def load(root: Path) -> dict:
         raise ToolError(f"{FILE}: unknown effects {sorted(unknown)}. Choose from {EFFECTS}")
     if settings["server"]["transport"] not in ("stdio", "http"):
         raise ToolError(f'{FILE}: server.transport must be "stdio" or "http"')
+    if settings["auth"]["mode"] not in ("shared", "signed"):
+        raise ToolError(f'{FILE}: auth.mode must be "shared" or "signed"')
     for section in ("embeddings", "rerank"):
         if not settings[section]["base_url"].startswith(("http://", "https://")):
             raise ToolError(f"{FILE}: {section}.base_url must start with http:// or https://")

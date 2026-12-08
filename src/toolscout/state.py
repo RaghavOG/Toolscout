@@ -1,4 +1,4 @@
-"""Pending write calls and the audit log. Not a cache: keep it.
+"""Pending write calls, the audit log and revoked tokens. Not a cache: keep it.
 
 SQLite by default. To use your own database set [storage] state = "module:factory";
 factory(root) must return an object with the same methods as SqliteStore.
@@ -27,13 +27,23 @@ class SqliteStore:
                 db.execute("CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, tool_id TEXT, arguments TEXT, "
                            "code TEXT, status TEXT, answer TEXT, created REAL)")
                 db.execute("CREATE TABLE IF NOT EXISTS audit (at REAL, event TEXT, tool_id TEXT, call_id TEXT)")
+                db.execute("CREATE TABLE IF NOT EXISTS revoked (key TEXT PRIMARY KEY, at REAL)")
+                # Databases made before tokens existed gain the new columns.
+                for table, column in (("calls", "caller"), ("audit", "user")):
+                    if column not in {row[1] for row in db.execute(f"PRAGMA table_info({table})")}:
+                        try:
+                            db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
+                        except sqlite3.OperationalError as error:  # another process added it first
+                            if "duplicate column" not in str(error):
+                                raise
                 yield db
         finally:
             db.close()
 
-    def audit(self, at: float, event: str, tool_id: str, call_id: str) -> None:
+    def audit(self, at: float, event: str, tool_id: str, call_id: str, user: str = "") -> None:
         with self._database() as db:
-            db.execute("INSERT INTO audit VALUES (?, ?, ?, ?)", (at, event, tool_id, call_id))
+            db.execute("INSERT INTO audit (at, event, tool_id, call_id, user) VALUES (?, ?, ?, ?, ?)",
+                       (at, event, tool_id, call_id, user))
 
     def history(self, limit: int) -> list[dict]:
         """Newest first."""
@@ -41,9 +51,10 @@ class SqliteStore:
             return [dict(row) for row in db.execute("SELECT * FROM audit ORDER BY rowid DESC LIMIT ?", (limit,))]
 
     def add(self, call: dict) -> None:
-        """call has id, tool_id, arguments, code, status, answer, created."""
+        """call has id, tool_id, arguments, code, status, answer, created, caller. Keep them all."""
         with self._database() as db:
-            db.execute("INSERT INTO calls VALUES (:id, :tool_id, :arguments, :code, :status, :answer, :created)", call)
+            db.execute("INSERT INTO calls (id, tool_id, arguments, code, status, answer, created, caller) VALUES "
+                       "(:id, :tool_id, :arguments, :code, :status, :answer, :created, :caller)", call)
 
     def get(self, call_id: str) -> dict | None:
         with self._database() as db:
@@ -66,6 +77,15 @@ class SqliteStore:
         with self._database() as db:
             db.execute("UPDATE calls SET status = ?, answer = ? WHERE id = ?", (status, answer, call_id))
 
+    def revoke(self, key: str, at: float) -> None:
+        with self._database() as db:
+            db.execute("INSERT OR REPLACE INTO revoked VALUES (?, ?)", (key, at))
+
+    def revoked_at(self, key: str) -> float | None:
+        with self._database() as db:
+            row = db.execute("SELECT at FROM revoked WHERE key = ?", (key,)).fetchone()
+        return row[0] if row else None
+
 
 def _store(root: Path):
     choice = config.load(root)["storage"]["state"]
@@ -76,21 +96,42 @@ def _oldest_allowed(root: Path) -> float:
     return time.time() - config.load(root)["run"]["approval_expiry"]
 
 
-def audit(root: Path, event: str, tool_id: str, call_id: str = "") -> None:
-    """Records what happened, never arguments or results."""
-    _store(root).audit(time.time(), event, tool_id, call_id)
+def audit(root: Path, event: str, tool_id: str, call_id: str = "", user: str = "") -> None:
+    """Records what happened and for whom, never arguments or results."""
+    # The user is only passed when known, so a store written without it keeps working.
+    _store(root).audit(time.time(), event, tool_id, call_id, *([user] if user else []))
 
 
 def history(root: Path, limit: int = 50) -> list[dict]:
     return _store(root).history(limit)
 
 
-def create(root: Path, tool_id: str, arguments: dict, code: str) -> str:
+def create(root: Path, tool_id: str, arguments: dict, code: str, caller: dict | None = None) -> str:
     call_id = secrets.token_hex(8)
     _store(root).add({"id": call_id, "tool_id": tool_id, "arguments": json.dumps(arguments), "code": code,
-                      "status": "pending", "answer": None, "created": time.time()})
-    audit(root, "requested", tool_id, call_id)
+                      "status": "pending", "answer": None, "created": time.time(),
+                      "caller": json.dumps(caller) if caller else None})
+    audit(root, "requested", tool_id, call_id, caller["user_id"] if caller else "")
     return call_id
+
+
+def owner(call: dict) -> dict | None:
+    """Who asked for a stored call: user_id, roles, token_id, issued. None if nobody was identified."""
+    return json.loads(call["caller"]) if call.get("caller") else None
+
+
+def revoke(root: Path, key: str) -> None:
+    _store(root).revoke(key, time.time())
+
+
+def revoked_at(root: Path, key: str) -> float | None:
+    return _store(root).revoked_at(key)
+
+
+def can_revoke(root: Path) -> bool:
+    """Whether the configured store can remember revoked tokens."""
+    store = _store(root)
+    return hasattr(store, "revoke") and hasattr(store, "revoked_at")
 
 
 def get(root: Path, call_id: str) -> dict | None:

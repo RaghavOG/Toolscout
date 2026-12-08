@@ -27,6 +27,7 @@ import weakref
 from array import array
 from collections import OrderedDict
 from contextlib import closing
+from itertools import islice
 from pathlib import Path
 
 from toolscout import config, embeddings, registry, rerank
@@ -50,13 +51,13 @@ class _Catalog:
         self.words = None
         self.vector_lock, self.word_lock = threading.Lock(), threading.Lock()
 
-    def keyword_ranking(self, query: str) -> list[str]:
+    def keyword_ranking(self, query: str, allowed: set | None = None) -> list[str]:
         with self.word_lock:
             if self.words is None:
                 self.words = sqlite3.connect(":memory:", check_same_thread=False)
                 weakref.finalize(self, self.words.close)
                 _refresh_keywords(self.words, self.tools)
-            return _keyword_ranking(self.words, query)
+            return _keyword_ranking(self.words, query, allowed)
 
     def load_vectors(self, root: Path, model: str, embed) -> tuple:
         """Return (vectors, how many tools had to be embedded just now)."""
@@ -91,10 +92,13 @@ class _Matrix:
         self.ids = [tool_id for tool_id, _ in rows]
         self.block = numpy.frombuffer(b"".join(blob for _, blob in rows), dtype=numpy.float32).reshape(len(rows), -1)
 
-    def nearest(self, wanted: list[float]) -> list[str]:
+    def nearest(self, wanted: list[float], allowed: set | None = None) -> list[str]:
         # einsum, not @: with @ two identical vectors can score differently in the last digit.
         scores = self.numpy.einsum("ij,j->i", self.block, self.numpy.asarray(wanted, dtype=self.numpy.float32))
-        return [self.ids[i] for i in self.numpy.argsort(-scores, kind="stable")[:50]]
+        order = self.numpy.argsort(-scores, kind="stable")
+        if allowed is None:
+            return [self.ids[i] for i in order[:50]]
+        return list(islice((self.ids[i] for i in order if self.ids[i] in allowed), 50))
 
 
 def _numpy():
@@ -127,18 +131,23 @@ def use_one_thread(root: Path) -> None:
         del os.environ["OPENBLAS_NUM_THREADS"]  # tools run by the server keep their usual threads
 
 
-def search(root: Path, query: str, limit: int = 0) -> list[dict]:
+def search(root: Path, query: str, limit: int = 0, allow=None) -> list[dict]:
+    """allow(tool entry) says which tools this caller may see. Left out, all approved tools."""
     settings = config.load(root)["search"]
     limit = max(1, min(limit or settings["limit"], settings["max_limit"]))
     catalog = _catalog(root)
-    ranking = _custom_ranking(root, settings["provider"], catalog, query)
+    # Filtered before the ranking is cut short, so hidden tools do not crowd out permitted ones.
+    allowed = None if allow is None else {i for i, entry in catalog.tools.items() if allow(entry)}
+    if allowed is not None and not allowed:
+        return []
+    ranking = _custom_ranking(root, settings["provider"], catalog, query, allowed)
     if ranking is None:
         try:
-            ranking = _cached_vector_ranking(root, catalog, query, settings["query_cache"])
+            ranking = _cached_vector_ranking(root, catalog, query, settings["query_cache"], allowed)
         except embeddings.EmbeddingError as error:
             log.warning("vector search unavailable, using keywords only: %s", error)
             ranking = []
-        ranking = ranking or catalog.keyword_ranking(query)
+        ranking = ranking or catalog.keyword_ranking(query, allowed)
     try:
         ranking = rerank.apply(root, query, ranking, catalog.tools)
     except rerank.RerankError as error:
@@ -192,27 +201,32 @@ def _stamp(root: Path) -> tuple:
     return found.st_mtime_ns, found.st_size, found.st_ino
 
 
-def _custom_ranking(root: Path, provider: str, catalog: _Catalog, query: str) -> list[str] | None:
+def _custom_ranking(root: Path, provider: str, catalog: _Catalog, query: str,
+                    allowed: set | None = None) -> list[str] | None:
     """Your own search backend, or None to use the built-in one."""
     if provider == "builtin":
         return None
     backend = config.plugin(root, provider)
     try:
-        found = backend(query, dict(catalog.texts), 50)
-        # Whatever the backend says, only approved tools are ever returned.
-        return [i for i in dict.fromkeys(found) if i in catalog.tools]
+        # The backend always gets every approved tool, so it can keep its own index in step.
+        # For a caller who may not use them all, it is asked for more before the others are removed.
+        usable = catalog.tools if allowed is None else allowed
+        found = backend(query, dict(catalog.texts), 50 if len(usable) == len(catalog.tools) else len(catalog.tools))
+        # Whatever the backend says, only approved tools this caller may use are ever returned.
+        return [i for i in dict.fromkeys(found) if i in usable][:50]
     except Exception as error:
         log.warning("%s failed, using the built-in search: %s", provider, error)
         return None
 
 
-def _cached_vector_ranking(root: Path, catalog: _Catalog, query: str, query_cache: int) -> list[str]:
+def _cached_vector_ranking(root: Path, catalog: _Catalog, query: str, query_cache: int,
+                           allowed: set | None = None) -> list[str]:
     provider = embeddings.configured(root)
     if provider is None or not catalog.tools:
         return []
     model, embed = provider
     vectors = catalog.load_vectors(root, model, embed)[0]
-    return _nearest(vectors, _query_vector((root.absolute(), model, query), embed, query_cache))
+    return _nearest(vectors, _query_vector((root.absolute(), model, query), embed, query_cache), allowed)
 
 
 def _query_vector(key: tuple, embed, size: int) -> list[float]:
@@ -246,13 +260,13 @@ def _refresh_keywords(db, tools: dict) -> None:
                    [(i, text) for i, text in wanted.items() if stored.get(i) != text])
 
 
-def _keyword_ranking(db, query: str) -> list[str]:
+def _keyword_ranking(db, query: str, allowed: set | None = None) -> list[str]:
     terms = re.findall(r"[A-Za-z0-9]+", query)
     if not terms:
         return []
     match = " OR ".join(f'"{term}"' for term in terms)
-    rows = db.execute("SELECT id FROM words WHERE words MATCH ? ORDER BY bm25(words), id LIMIT 50", (match,))
-    return [row[0] for row in rows]
+    rows = db.execute("SELECT id FROM words WHERE words MATCH ? ORDER BY bm25(words), id", (match,))
+    return list(islice((row[0] for row in rows if allowed is None or row[0] in allowed), 50))
 
 
 def _store_vectors(db, tools: dict, model: str, embed) -> int:
@@ -282,10 +296,11 @@ def _load_vectors(db, model: str, tools: dict) -> "_Matrix | list[tuple[str, lis
     return [(tool_id, _unpack(blob).tolist()) for tool_id, blob in rows]
 
 
-def _nearest(vectors: "_Matrix | list", wanted: list[float]) -> list[str]:
+def _nearest(vectors: "_Matrix | list", wanted: list[float], allowed: set | None = None) -> list[str]:
     if isinstance(vectors, _Matrix):
-        return vectors.nearest(wanted)
-    scores = {tool_id: math.sumprod(wanted, vector) for tool_id, vector in vectors}
+        return vectors.nearest(wanted, allowed)
+    scores = {tool_id: math.sumprod(wanted, vector) for tool_id, vector in vectors
+              if allowed is None or tool_id in allowed}
     return sorted(scores, key=lambda i: (-scores[i], i))[:50]
 
 

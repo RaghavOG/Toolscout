@@ -4,6 +4,7 @@ Turn approved Python functions into agent tools, found by search over one MCP se
 
 - [Set up in your project](docs/SETUP.md)
 - [Every command](docs/COMMANDS.md)
+- [Users, roles and private results](docs/ACCESS.md)
 - [Settings: your own models, search, database, approval rules, server](docs/CONFIGURATION.md)
 
 ## Try it (PowerShell, from this folder)
@@ -57,6 +58,7 @@ toolscout.mount(app, root=".", path="/mcp")   # needs TOOLSCOUT_TOKEN (24+ chara
 ```
 
 Clients connect to `http://host:port/mcp/` (with the trailing slash) and send `Authorization: Bearer <token>`.
+That one token is shared by everyone. To give each user their own, with roles, see [access](docs/ACCESS.md).
 Tools still run in a separate process, so they do not share the app's in-memory objects.
 
 ## Tools that change data
@@ -107,7 +109,8 @@ secret that changes on every start. Pending tool *calls* are still approved with
 | `review.py` | Local page to approve or block tools |
 | `embeddings.py` | Local or OpenAI embeddings, off by default |
 | `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
-| `state.py` | Pending write calls and the audit log |
+| `state.py` | Pending write calls, the audit log and revoked tokens |
+| `auth.py` | Signed tokens: who is calling |
 | `web.py` | `mount()` for FastAPI and Starlette |
 | `runner.py` | Checks approval, code hash and arguments |
 | `worker.py` | Runs the function in a separate process |

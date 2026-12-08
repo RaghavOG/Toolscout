@@ -50,6 +50,8 @@ def search(query: str, tools: dict[str, str], limit: int) -> list[str]:
 ```
 
 You keep your index in step with `tools`. Unknown ids are dropped, so unapproved tools never appear.
+`tools` is always every approved tool. When the caller may not use them all, `limit` is raised and ToolScout
+removes the others from what you return.
 If the function raises, the built-in search is used.
 
 ## Caching
@@ -104,7 +106,9 @@ state = "my_plugins:PostgresStore"
 ```
 
 The value is called with the project path and must return an object with these methods, as on
-`toolscout.state.SqliteStore`: `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`.
+`toolscout.state.SqliteStore`: `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`, and for
+[signed tokens](ACCESS.md) `revoke` and `revoked_at`. `add` must keep every field it is given, including `caller`,
+and `audit` is passed a fifth argument, the user, when one is known.
 `claim` must be atomic, for example `UPDATE ... WHERE id = ? AND status = 'pending'` and check one row
 changed. Otherwise a write could run twice. Only SQLite is included; no Postgres store is shipped.
 
@@ -153,6 +157,16 @@ path = "/mcp"
 token_env = "ACME_MCP_TOKEN"        # 24+ characters
 allowed_origins = ["https://app.example.com"]
 ```
+
+## Users
+
+```toml
+[auth]
+mode = "shared"                     # or "signed": a token for each user
+secret_env = "TOOLSCOUT_SECRET"     # signing secret, 32+ characters
+```
+
+See [users, roles and private results](ACCESS.md).
 
 ## Other
 

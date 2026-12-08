@@ -7,22 +7,33 @@ import sys
 import tempfile
 from pathlib import Path
 
-from toolscout import config, registry, state
+from toolscout import auth, config, registry, state
 from toolscout.registry import ToolError
+from toolscout.sdk import Caller
 
 # Never handed to tool code, whatever the settings say.
-PRIVATE_VARIABLES = {"TOOLSCOUT_TOKEN"}
+PRIVATE_VARIABLES = {"TOOLSCOUT_TOKEN", "TOOLSCOUT_SECRET"}
 
 
-def call(root: Path, tool_id: str, arguments: dict) -> dict:
+def call(root: Path, tool_id: str, arguments: dict, who: auth.Identity | None = None) -> dict:
     """Run a read now, or queue a write for approval."""
-    entry = registry.approved(root, tool_id)
+    caller = who.caller if who else None
+    user = caller.user_id if caller else ""
+    try:
+        entry = registry.usable(root, tool_id, caller)
+    except ToolError:
+        listed = registry.load(root).get(tool_id)
+        if listed is not None and not registry.may_use(listed, caller):
+            state.audit(root, "refused", tool_id, user=user)
+        raise
     registry.check_arguments(entry["parameters"], arguments)
     if entry["writes"]:
-        call_id = state.create(root, tool_id, arguments, _fingerprint(entry))
+        asked_by = {"user_id": user, "roles": list(caller.roles), "token_id": who.token_id,
+                    "issued": who.issued} if who else None
+        call_id = state.create(root, tool_id, arguments, _fingerprint(entry), asked_by)
         return {"status": "pending_approval", "call_id": call_id,
                 "message": f"A person must run: toolscout approve {call_id}"}
-    return {"status": "done", "result": _execute(root, tool_id, entry, arguments)}
+    return {"status": "done", "result": _execute(root, tool_id, entry, arguments, caller=caller)}
 
 
 def approve(root: Path, call_id: str):
@@ -31,11 +42,15 @@ def approve(root: Path, call_id: str):
     if waiting is None or not state.claim(root, call_id, "running"):
         raise ToolError(f"No pending call: {call_id} (unknown, expired or already handled)")
     tool_id = waiting["tool_id"]
+    asked_by = state.owner(waiting)
+    caller = Caller(asked_by["user_id"], tuple(asked_by["roles"])) if asked_by else None
     try:
-        entry = registry.approved(root, tool_id)
+        if asked_by and auth.is_revoked(root, asked_by["token_id"], asked_by["user_id"], asked_by["issued"]):
+            raise ToolError("The access of whoever asked for this was revoked.")
+        entry = registry.usable(root, tool_id, caller)
         if _fingerprint(entry) != waiting["code"]:
             raise ToolError("The code changed after this call was requested.")
-        result = _execute(root, tool_id, entry, json.loads(waiting["arguments"]), call_id)
+        result = _execute(root, tool_id, entry, json.loads(waiting["arguments"]), call_id, caller)
     except ToolError as error:
         state.finish(root, call_id, "failed", str(error))
         raise
@@ -47,12 +62,14 @@ def deny(root: Path, call_id: str) -> None:
     waiting = state.get(root, call_id)
     if waiting is None or not state.claim(root, call_id, "denied"):
         raise ToolError(f"No pending call: {call_id}")
-    state.audit(root, "denied", waiting["tool_id"], call_id)
+    state.audit(root, "denied", waiting["tool_id"], call_id, (state.owner(waiting) or {}).get("user_id", ""))
 
 
-def status(root: Path, call_id: str) -> dict:
+def status(root: Path, call_id: str, who: auth.Identity | None = None) -> dict:
+    """Only whoever asked for a call can read it. To anyone else it does not exist."""
     found = state.get(root, call_id)
-    if found is None:
+    asked_by = state.owner(found) if found else None
+    if found is None or (asked_by["user_id"] if asked_by else None) != (who.caller.user_id if who else None):
         raise ToolError(f"Unknown call: {call_id}")
     answer = json.loads(found["answer"]) if found["answer"] else None
     return {"status": found["status"], "result": answer}
@@ -62,14 +79,19 @@ def _fingerprint(entry: dict) -> str:
     return json.dumps([entry["hash"], entry.get("dependencies", {})], sort_keys=True)
 
 
-def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: str = ""):
+def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: str = "", caller: Caller | None = None):
     request = {"root": str(root), "file": entry["file"], "function": entry["function"],
                "hash": entry["hash"], "arguments": arguments}
+    user = caller.user_id if caller else ""
+    if parameter := entry.get("caller"):
+        if caller is None:
+            raise ToolError(f"Tool not available: {tool_id}")
+        request["caller"] = {"parameter": parameter, "user_id": caller.user_id, "roles": list(caller.roles)}
     settings = config.load(root)
     limits = settings["run"]
     interpreter = str(root / limits["python"]) if limits["python"] else sys.executable
     environment = _environment(root, settings)
-    state.audit(root, "started", tool_id, call_id)
+    state.audit(root, "started", tool_id, call_id, user)
     try:
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "result.json"
@@ -92,9 +114,9 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
         if not answer["ok"]:
             raise ToolError(f"Tool failed: {answer['error']}")
     except ToolError:
-        state.audit(root, "failed", tool_id, call_id)
+        state.audit(root, "failed", tool_id, call_id, user)
         raise
-    state.audit(root, "succeeded", tool_id, call_id)
+    state.audit(root, "succeeded", tool_id, call_id, user)
     return answer["result"]
 
 
@@ -106,6 +128,9 @@ def _environment(root: Path, settings: dict) -> dict:
             extra = config.read_env_file(root / name)
         except OSError:
             raise ToolError(f"Cannot read run.env_file: {name}") from None
-    hidden = PRIVATE_VARIABLES | {settings["server"]["token_env"]} | set(settings["run"]["hide_env"])
+    # Windows ignores case in these names, so "my_secret" and "MY_SECRET" are one variable there.
+    fold = str.upper if os.name == "nt" else str
+    hidden = PRIVATE_VARIABLES | {settings["server"]["token_env"], settings["auth"]["secret_env"]}
+    hidden = {fold(name) for name in hidden | set(settings["run"]["hide_env"])}
     # Variables already set in your environment win over the file.
-    return {k: v for k, v in {**extra, **os.environ}.items() if k not in hidden}
+    return {k: v for k, v in {**extra, **os.environ}.items() if fold(k) not in hidden}

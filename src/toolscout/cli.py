@@ -1,4 +1,5 @@
-"""Command line: init, config, sync, list, allow, block, search, scan, show, review, pending, approve, deny, log, mcp."""
+"""Command line: init, config, sync, list, allow, block, search, scan, show, review, pending, approve, deny, log,
+token, mcp."""
 
 import argparse
 import os
@@ -6,7 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from toolscout import config, effects, index, registry, runner, state
+from toolscout import auth, config, effects, index, registry, runner, state
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,6 +31,16 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("approve", "deny"):
         commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
     commands.add_parser("log", help="show recent activity")
+    token = commands.add_parser("token", help="signed tokens for individual users").add_subparsers(
+        dest="action", required=True)
+    token.add_parser("secret", help="print a new random signing secret")
+    create = token.add_parser("create", help="print a token for one user")
+    create.add_argument("--user", required=True)
+    create.add_argument("--role", action="append", default=[], help="repeat for more than one")
+    create.add_argument("--expires", default="30d", help="such as 15m, 12h or 30d (default)")
+    withdraw = token.add_parser("revoke", help="stop a token working").add_mutually_exclusive_group(required=True)
+    withdraw.add_argument("--id", help="one token")
+    withdraw.add_argument("--user", help="every token this user holds now")
     mcp = commands.add_parser("mcp", help="start the MCP server")
     mcp.add_argument("--transport", choices=["stdio", "http"], help="overrides server.transport")
     args = parser.parse_args(argv)
@@ -58,7 +69,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "list":
             for tool_id, entry in registry.load(root).items():
                 kinds = ", ".join(entry.get("effects", []))
-                print(f"{entry['status']:<9} {'writes' if entry['writes'] else 'reads ':<6} {tool_id}  {kinds}")
+                access = f"  roles: {', '.join(entry['roles'])}" if entry.get("roles") else ""
+                access += "  receives caller" if entry.get("caller") else ""
+                print(f"{entry['status']:<9} {'writes' if entry['writes'] else 'reads ':<6} {tool_id}  {kinds}{access}")
         elif args.command in ("allow", "block"):
             for tool_id in args.ids:
                 status = "approved" if args.command == "allow" else "blocked"
@@ -91,7 +104,9 @@ def main(argv: list[str] | None = None) -> int:
             review.run(root, args.port, not args.no_browser)
         elif args.command == "pending":
             for call in state.pending(root):
-                print(f"{call['id']}  {call['tool_id']}  {call['arguments']}")
+                asked_by = state.owner(call)
+                by = f"  asked by {asked_by['user_id']}" if asked_by else ""
+                print(f"{call['id']}  {call['tool_id']}  {call['arguments']}{by}")
         elif args.command == "approve":
             print(runner.approve(root, args.call_id))
         elif args.command == "deny":
@@ -100,7 +115,10 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "log":
             for row in state.history(root):
                 when = datetime.fromtimestamp(row["at"]).isoformat(sep=" ", timespec="seconds")
-                print(f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}")
+                line = f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}  {row.get('user') or ''}"
+                print(line.rstrip())
+        elif args.command == "token":
+            _token(root, args)
         else:
             server_settings = config.load(root)["server"]
             index.use_one_thread(root)  # this process is ToolScout's own
@@ -116,6 +134,22 @@ def main(argv: list[str] | None = None) -> int:
         print(error, file=sys.stderr)
         return 1
     return 0
+
+
+def _token(root: Path, args) -> None:
+    if args.action == "secret":
+        print(auth.new_secret())
+    elif args.action == "create":
+        token, token_id = auth.issue(root, args.user, args.role, auth.seconds(args.expires))
+        # Only the token goes to standard output, so it can be captured on its own.
+        print(token)
+        print(f"user {args.user}, roles {', '.join(args.role) or 'none'}, lasts {args.expires}, id {token_id}. "
+              "It is not stored: copy it now.", file=sys.stderr)
+        if config.load(root)["auth"]["mode"] != "signed":
+            print('note: the server ignores it until [auth] mode = "signed" is set', file=sys.stderr)
+    else:
+        auth.revoke(root, token_id=args.id or "", user=args.user or "")
+        print(f"revoked: {'token ' + args.id if args.id else 'all current tokens of ' + args.user}")
 
 
 def _prepare(root: Path) -> None:
@@ -137,6 +171,9 @@ def _show_config(root: Path) -> None:
         print(f"\n[{section}]")
         for key, value in values.items():
             print(f"{key} = {value!r}")
+    if settings["auth"]["mode"] == "signed":
+        name = settings["auth"]["secret_env"]
+        print(f"\nauth: {name} is {'set' if os.environ.get(name) else 'NOT set'} in this terminal")
     env_file = root / ".env"
     local = config.read_env_file(env_file) if env_file.is_file() else {}
     print()

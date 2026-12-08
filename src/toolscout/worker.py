@@ -12,6 +12,7 @@ import types
 from pathlib import Path
 
 from toolscout.scanner import code_hash
+from toolscout.sdk import Caller
 
 
 def run(request: dict):
@@ -28,7 +29,10 @@ def run(request: dict):
     sys.path.insert(0, str(root))
     sys.modules[name] = module
     exec(compile(data, str(path), "exec"), module.__dict__)
-    result = getattr(module, request["function"])(**request["arguments"])
+    arguments = dict(request["arguments"])
+    if given := request.get("caller"):  # set by the server, never taken from the agent
+        arguments[given["parameter"]] = Caller(given["user_id"], tuple(given["roles"]))
+    result = getattr(module, request["function"])(**arguments)
     return asyncio.run(result) if inspect.iscoroutine(result) else result
 
 

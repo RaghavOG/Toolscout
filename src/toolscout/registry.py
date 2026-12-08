@@ -102,6 +102,24 @@ def approved(root: Path, tool_id: str) -> dict:
     return entry
 
 
+def may_use(entry: dict, caller) -> bool:
+    """Whether this caller (None if nobody is identified) may see and call a tool."""
+    roles = entry.get("roles", [])
+    if not roles and not entry.get("caller"):
+        return True
+    if caller is None:  # a tool that asks who is calling is closed when nobody can say
+        return False
+    return not roles or bool(set(roles) & set(caller.roles))
+
+
+def usable(root: Path, tool_id: str, caller) -> dict:
+    """approved(), for one caller. A tool they may not use looks the same as one that does not exist."""
+    entry = load(root).get(tool_id)
+    if entry is not None and not may_use(entry, caller):
+        raise ToolError(f"Tool not available: {tool_id}")
+    return approved(root, tool_id)
+
+
 def check_arguments(schema: dict, arguments: dict) -> None:
     checks = {
         "string": lambda v: isinstance(v, str),

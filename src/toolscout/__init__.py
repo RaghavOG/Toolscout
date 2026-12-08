@@ -1,8 +1,8 @@
 """ToolScout: mark Python functions as agent tools."""
 
-from toolscout.sdk import tool
+from toolscout.sdk import Caller, tool
 
-__all__ = ["mount", "register", "tool"]
+__all__ = ["Caller", "mount", "register", "tool"]
 
 
 def __getattr__(name):

@@ -20,6 +20,9 @@ from toolscout.effects import CHANGES, Project
 
 log = logging.getLogger(__name__)
 
+# Parameter names that usually point at one person's records.
+PERSON_IDS = {"user_id", "member_id", "customer_id", "account_id", "owner_id", "patient_id", "employee_id"}
+
 STYLE = """
 :root{--bg:#fff;--fg:#1c1c1c;--muted:#666;--line:#ddd;--bad:#a61b1b;--ok:#1d6b35;--warn:#8a5300}
 @media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#383838;--bad:#ff8a80;
@@ -67,10 +70,12 @@ def page(root: Path, token: str, message: str = "") -> str:
         kinds = "".join(_badge(kind) for kind in entry.get("effects", [])) or '<span class="muted">no effects detected</span>'
         gate = "each call waits for approval" if entry["writes"] else "calls run without asking"
         parameters = ", ".join(entry["parameters"]["properties"]) or "none"
+        warning = "".join(f'<div class="pending">{escape(text)}</div>' for text in _warnings(entry))
         cards.append(f"""<article>
 <h2><code>{escape(tool_id)}</code> <span class="badge {escape(entry['status'])}">{escape(entry['status'])}</span></h2>
 <pre>{escape(entry['description'] or 'No description.')}</pre>
 <div>{kinds}</div><div class="muted">Parameters: {escape(parameters)}. If approved, {gate}.</div>
+<div class="muted">{escape(_who_may_call(entry))}</div>{warning}
 <details><summary>Call tree</summary>{_tree(project.tree(entry['file'], entry['function']))}</details>
 <form method="post" action="/?token={escape(token)}">
 <input type="hidden" name="token" value="{escape(token)}"><input type="hidden" name="id" value="{escape(tool_id)}">
@@ -83,6 +88,23 @@ def page(root: Path, token: str, message: str = "") -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>ToolScout review</title><style>{STYLE}</style></head>
 <body><h1>Tool review</h1><p class="muted">Effects are what the scanner detected. An empty list is not proof of safety.</p>
 {note}{problems}{''.join(cards) or '<p>No functions are marked with @tool yet.</p>'}</body></html>"""
+
+
+def _who_may_call(entry: dict) -> str:
+    if entry.get("roles"):
+        text = f"Only signed callers with one of these roles: {', '.join(entry['roles'])}."
+    elif entry.get("caller"):
+        text = "Only signed callers."
+    else:
+        text = "Anyone who can connect may call it."
+    return text + (f" The server fills in '{entry['caller']}'." if entry.get("caller") else "")
+
+
+def _warnings(entry: dict) -> list[str]:
+    named = sorted(PERSON_IDS & set(entry["parameters"]["properties"]))
+    if named and not entry.get("caller"):
+        return [f"Takes {', '.join(named)} but does not ask who is calling, so a caller can pass anyone's."]
+    return []
 
 
 def _badge(kind: str) -> str:

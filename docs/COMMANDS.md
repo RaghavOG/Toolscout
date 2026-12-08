@@ -22,7 +22,7 @@ Two different approvals:
 |---|---|---|
 | `sync` | Finds `@tool` functions, works out parameters and effects, compares with the saved list. New and changed tools become `pending`; deleted ones are removed. With embeddings on, also embeds reworded approved tools. | `toolscout.tools.json`, search cache |
 | `sync --check` | Same comparison, writes nothing, exits with 1 if out of date or a file is broken. For CI. | Nothing |
-| `list` | Each tool: status (pending, approved, blocked), reads or writes, id, effects. | Nothing |
+| `list` | Each tool: status (pending, approved, blocked), reads or writes, id, effects, roles. | Nothing |
 | `allow ID...` | Approves tools. With embeddings on, embeds them now. | Tool list, search cache |
 | `block ID...` | Blocks tools. A blocked tool stays blocked when its code changes. | Tool list |
 | `review [--port N] [--no-browser]` | Runs `sync`, then a local page with call trees and Approve/Block buttons. Stop with Ctrl+C. | Tool list |
@@ -32,11 +32,19 @@ Two different approvals:
 
 | Command | What it does | Changes |
 |---|---|---|
-| `mcp [--transport stdio\|http]` | Starts the MCP server. With `stdio` your MCP client starts it for you. `http` needs a token of 24+ characters. | Calls and log |
-| `pending` | Write calls waiting for a person, with their arguments. Expired ones are hidden. | Nothing |
+| `mcp [--transport stdio\|http]` | Starts the MCP server. With `stdio` your MCP client starts it for you. `http` needs a token of 24+ characters, or a signing secret in signed mode. | Calls and log |
+| `pending` | Write calls waiting for a person, with their arguments and who asked. Expired ones are hidden. | Nothing |
 | `approve CALL_ID` | Runs that call once, if the code is unchanged, and prints the result. | Runs your function |
 | `deny CALL_ID` | Refuses that call. It can never run. | Call database |
-| `log` | Last 50 events: requested, started, succeeded, failed, denied. No arguments or results. | Nothing |
+| `log` | Last 50 events: requested, started, succeeded, failed, denied, refused (not allowed), with the user when known. No arguments or results. | Nothing |
+
+## Users ([details](ACCESS.md))
+
+| Command | What it does | Changes |
+|---|---|---|
+| `token secret` | Prints a new random signing secret. | Nothing |
+| `token create --user NAME [--role R]... [--expires 30d]` | Prints a token for one user. Needs the secret in this terminal. It is not stored. | Nothing |
+| `token revoke --user NAME` or `--id ID` | Stops that user's current tokens, or one token, at once. | Call database |
 
 ## What agents see over MCP
 
