@@ -39,7 +39,8 @@ def _access(root: Path, settings: dict) -> list[tuple[str, str]]:
     elif mode == "shared":
         if len(os.environ.get(settings["server"]["token_env"], "")) < MIN_TOKEN_LENGTH:
             found.append(("problem", f"{settings['server']['token_env']} is not set to at least {MIN_TOKEN_LENGTH} "
-                                     "characters in this terminal; the HTTP server will not start."))
+                                     "characters in this terminal; the HTTP server will not start. (If you pass "
+                                     "authenticate= to mount(), name it in [auth] mode instead, so this check sees it.)"))
         found.append(("warning", "One shared token: callers cannot be told apart, so roles, per-user limits and "
                                  "who-asked records are not available. Use signed tokens or your own login."))
     elif mode == "signed":

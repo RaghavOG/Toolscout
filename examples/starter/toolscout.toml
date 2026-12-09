@@ -1,0 +1,20 @@
+# ToolScout settings for the starter. Every line is optional.
+
+# Vector search and example requests need OPENAI_API_KEY in .env. Delete these two lines to use keywords only.
+embeddings = "openai"
+examples = "openai"
+
+[auth]
+mode = "login:authenticate"     # your own login, in login.py
+
+[approval]
+approver_must_differ = true     # approve needs --by NAME, and not the person who asked
+
+[limits]
+calls_per_minute = 60
+calls_per_day = 2000
+concurrent_calls = 4
+per_caller = "login:limits_for"
+
+[server]
+name = "starter-shop"

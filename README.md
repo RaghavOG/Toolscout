@@ -44,6 +44,7 @@ worded requests and 66% of vaguely worded ones ([search](docs/SEARCH.md)).
 | Guide | For |
 |---|---|
 | [Set up in your project](docs/SETUP.md) | Install, mark functions, approve, connect an agent |
+| [Starter project](examples/starter/README.md) | A working FastAPI app with its own login to copy from |
 | [Who may connect, and what they may do](docs/ACCESS.md) | Your own login, API keys, signed tokens, roles, dangerous tools, who approves |
 | [Limits and your own checks](docs/LIMITS.md) | Rate, size and concurrency limits, per-caller limits, middleware |
 | [Search](docs/SEARCH.md) | How tools are found, example requests, reranking, measured accuracy |
