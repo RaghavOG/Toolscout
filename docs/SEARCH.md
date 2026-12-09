@@ -90,6 +90,19 @@ Tried and not used:
 Vague requests stay hard: about a third still miss the top 5. Writing your own examples for the tools that matter
 most, in your users' words, is the most direct fix.
 
+### With a real agent
+
+`gpt-4o-mini` using the server at 1,000 tools, 100 requests of each kind ([details](../benchmarks/results_v8_vague.md)):
+
+| | Right tool called | Answered in words instead | Time per task |
+|---|---|---|---|
+| Plain, before 0.2 | 61% | 26 of 100 | 5.4 s |
+| Plain, 0.2 | **79%** | **11** of 100 | **3.9 s** |
+| Vague, 0.2 without / with examples | 24% / 26% | 24 / 22 | 3.5 s |
+
+Better search did not carry through to the agent for vague requests: the agent rephrases the request before
+searching, then often picks a near-duplicate of the right tool. Clear, distinct descriptions matter most there.
+
 ## Agents that explain instead of calling
 
 Some models answer "you could do this by..." instead of using a tool. ToolScout's server sends instructions telling

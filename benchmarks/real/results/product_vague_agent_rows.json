@@ -1,0 +1,2408 @@
+{
+ "examples, plain": [
+  {
+   "picked": "lib.dataclasses:make_dataclass",
+   "tokens": 1141,
+   "rounds": 2,
+   "ms": 4752.236799977254,
+   "answer": "lib.dataclasses:dataclass",
+   "query": "Create a class with automatic methods for its defined fields."
+  },
+  {
+   "picked": "lib.urllib.request:parse_keqv_list",
+   "tokens": 987,
+   "rounds": 2,
+   "ms": 2950.8203000295907,
+   "answer": "lib.urllib.request:parse_keqv_list",
+   "query": "How can I split a string of key-value pairs into a dictionary without duplicate keys?"
+  },
+  {
+   "picked": "lib.inspect:getsourcefile",
+   "tokens": 909,
+   "rounds": 2,
+   "ms": 2854.5161999645643,
+   "answer": "lib.inspect:getsourcefile",
+   "query": "How can I find the file where this object's code is located?"
+  },
+  {
+   "picked": "lib.pydoc:getdoc",
+   "tokens": 917,
+   "rounds": 2,
+   "ms": 3361.9954000459984,
+   "answer": "lib.pydoc:getdoc",
+   "query": "Can you help me get the documentation string for this object?"
+  },
+  {
+   "picked": null,
+   "tokens": 2189,
+   "rounds": 3,
+   "ms": 7329.2002999805845,
+   "answer": "lib.shutil:register_unpack_format",
+   "query": "How can I register a new archive format with a custom unpacking function?"
+  },
+  {
+   "picked": "lib.statistics:quantiles",
+   "tokens": 902,
+   "rounds": 2,
+   "ms": 2928.3631999860518,
+   "answer": "lib.statistics:quantiles",
+   "query": "How can I divide my data into quartiles and get the cut points?"
+  },
+  {
+   "picked": null,
+   "tokens": 1895,
+   "rounds": 3,
+   "ms": 5764.1526000224985,
+   "answer": "lib.email.utils:decode_params",
+   "query": "How can I decode a list of parameter tuples according to RFC 2231?"
+  },
+  {
+   "picked": "lib.asyncio.events:set_event_loop",
+   "tokens": 898,
+   "rounds": 2,
+   "ms": 3257.4070999980904,
+   "answer": "lib.asyncio.events:set_event_loop",
+   "query": "How can I set a specific event loop for my asynchronous tasks?"
+  },
+  {
+   "picked": "lib.inspect:currentframe",
+   "tokens": 869,
+   "rounds": 2,
+   "ms": 3002.2114000166766,
+   "answer": "lib.inspect:currentframe",
+   "query": "How can I get the current execution context in my code?"
+  },
+  {
+   "picked": "lib.asyncio.futures:wrap_future",
+   "tokens": 916,
+   "rounds": 2,
+   "ms": 4716.912500036415,
+   "answer": "lib.asyncio.futures:wrap_future",
+   "query": "How can I convert a standard future object to an asyncio-compatible one?"
+  },
+  {
+   "picked": "lib.asyncio.coroutines:iscoroutine",
+   "tokens": 874,
+   "rounds": 2,
+   "ms": 5229.216100007761,
+   "answer": "lib.asyncio.coroutines:iscoroutine",
+   "query": "How can I check if a variable is a coroutine object?"
+  },
+  {
+   "picked": null,
+   "tokens": 2051,
+   "rounds": 3,
+   "ms": 6775.812499981839,
+   "answer": "lib.email.quoprimime:body_check",
+   "query": "How can I check if a character needs to be escaped in quopri encoding?"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 883,
+   "rounds": 2,
+   "ms": 3071.289199986495,
+   "answer": "lib.http.cookiejar:parse_ns_headers",
+   "query": "Can you help me parse Netscape cookie headers correctly?"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_command_line",
+   "tokens": 884,
+   "rounds": 2,
+   "ms": 3521.2056000018492,
+   "answer": "lib.multiprocessing.spawn:get_command_line",
+   "query": "How can I get the command line used to start a child process?"
+  },
+  {
+   "picked": "lib.cgi:print_environ_usage",
+   "tokens": 864,
+   "rounds": 2,
+   "ms": 3872.217299998738,
+   "answer": "lib.cgi:test",
+   "query": "How can I create a simple script to display all CGI request data in HTML format?"
+  },
+  {
+   "picked": "lib.pydoc:resolve",
+   "tokens": 908,
+   "rounds": 2,
+   "ms": 7152.653499972075,
+   "answer": "lib.pydoc:resolve",
+   "query": "How can I get the name and object from a given path or object?"
+  },
+  {
+   "picked": "lib.pydoc:visiblename",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 4857.003599987365,
+   "answer": "lib.pydoc:visiblename",
+   "query": "How can I determine if a variable's documentation should be displayed?"
+  },
+  {
+   "picked": "lib.dis:dis",
+   "tokens": 2760,
+   "rounds": 4,
+   "ms": 10729.04910001671,
+   "answer": "lib.dis:disassemble",
+   "query": "How can I view the bytecode of my Python function?"
+  },
+  {
+   "picked": "lib.tokenize:detect_encoding",
+   "tokens": 894,
+   "rounds": 2,
+   "ms": 34139.43999999901,
+   "answer": "lib.tokenize:detect_encoding",
+   "query": "How can I detect the encoding of a Python source file?"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 945,
+   "rounds": 2,
+   "ms": 3042.84110001754,
+   "answer": "lib.email.quoprimime:header_check",
+   "query": "How can I check if a character needs to be escaped in an email header?"
+  },
+  {
+   "picked": "lib.logging:getLogger",
+   "tokens": 874,
+   "rounds": 2,
+   "ms": 3318.6529999948107,
+   "answer": "lib.logging:getLogger",
+   "query": "How can I get a logger by name or the root if none is given?"
+  },
+  {
+   "picked": null,
+   "tokens": 2519,
+   "rounds": 4,
+   "ms": 6182.55989998579,
+   "answer": "lib.os:execlpe",
+   "query": "How can I run a program with arguments and a custom environment in Python?"
+  },
+  {
+   "picked": "lib.pty:fork",
+   "tokens": 903,
+   "rounds": 2,
+   "ms": 3626.6319999704137,
+   "answer": "lib.pty:fork",
+   "query": "How can I create a child process that becomes a session leader with a controlling terminal?"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 880,
+   "rounds": 2,
+   "ms": 2916.846700012684,
+   "answer": "lib.posixpath:join",
+   "query": "How can I combine multiple file paths with the correct separators?"
+  },
+  {
+   "picked": "lib.shutil:move",
+   "tokens": 980,
+   "rounds": 2,
+   "ms": 3640.5633999966085,
+   "answer": "lib.shutil:move",
+   "query": "How can I move a file or directory to a new location?"
+  },
+  {
+   "picked": "lib.http.cookiejar:eff_request_host",
+   "tokens": 925,
+   "rounds": 2,
+   "ms": 4214.281699969433,
+   "answer": "lib.http.cookiejar:eff_request_host",
+   "query": "How can I get the effective host name and request host from a URL?"
+  },
+  {
+   "picked": "lib.statistics:median_high",
+   "tokens": 894,
+   "rounds": 2,
+   "ms": 3781.857799971476,
+   "answer": "lib.statistics:median_high",
+   "query": "How can I find the higher median value from a list of numbers?"
+  },
+  {
+   "picked": "lib.nturl2path:pathname2url",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3779.494700022042,
+   "answer": "lib.nturl2path:pathname2url",
+   "query": "How can I convert a file path to a relative URL for the file scheme?"
+  },
+  {
+   "picked": "lib.posixpath:isjunction",
+   "tokens": 878,
+   "rounds": 2,
+   "ms": 3735.451999993529,
+   "answer": "lib.posixpath:isjunction",
+   "query": "How can I check if a path is a junction in Python?"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 871,
+   "rounds": 2,
+   "ms": 3607.6355000259355,
+   "answer": "lib.tty:setcbreak",
+   "query": "How can I set my terminal to cbreak mode?"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 941,
+   "rounds": 2,
+   "ms": 4202.323600009549,
+   "answer": "lib.doctest:set_unittest_reportflags",
+   "query": "How can I change the unittest option flags and retrieve the old value?"
+  },
+  {
+   "picked": "lib.multiprocessing.managers:all_methods",
+   "tokens": 896,
+   "rounds": 2,
+   "ms": 3354.573899996467,
+   "answer": "lib.multiprocessing.managers:all_methods",
+   "query": "How can I get a list of all method names from an object?"
+  },
+  {
+   "picked": "lib.html:unescape",
+   "tokens": 925,
+   "rounds": 2,
+   "ms": 3943.3287999709137,
+   "answer": "lib.xml.sax.saxutils:unescape",
+   "query": "How can I replace custom HTML entities in a string with their corresponding values?"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3959.9648999865167,
+   "answer": "lib.locale:getlocale",
+   "query": "How can I get the current locale settings for language and encoding?"
+  },
+  {
+   "picked": "lib.pickletools:read_bytes4",
+   "tokens": 882,
+   "rounds": 2,
+   "ms": 3332.9974000225775,
+   "answer": "lib.pickletools:read_bytes1",
+   "query": "How can I read a specific number of bytes from a bytes-like object in Python?"
+  },
+  {
+   "picked": "lib.urllib.parse:unquote_to_bytes",
+   "tokens": 933,
+   "rounds": 2,
+   "ms": 5150.112200004514,
+   "answer": "lib.urllib.parse:unquote_to_bytes",
+   "query": "How can I decode a URL-encoded string to bytes in Python?"
+  },
+  {
+   "picked": "lib.xml.etree.ElementTree:SubElement",
+   "tokens": 2497,
+   "rounds": 4,
+   "ms": 8543.018700031098,
+   "answer": "lib.xml.etree.ElementTree:SubElement",
+   "query": "How do I create and add a child element to an existing XML element?"
+  },
+  {
+   "picked": "lib.platform:machine",
+   "tokens": 870,
+   "rounds": 2,
+   "ms": 2867.6421999698505,
+   "answer": "lib.platform:machine",
+   "query": "What type of machine am I running on?"
+  },
+  {
+   "picked": null,
+   "tokens": 2237,
+   "rounds": 3,
+   "ms": 10235.010500007775,
+   "answer": "lib.shutil:ignore_patterns",
+   "query": "How can I exclude specific files when copying a directory in Python?"
+  },
+  {
+   "picked": "lib.typing:get_overloads",
+   "tokens": 882,
+   "rounds": 2,
+   "ms": 3866.468899999745,
+   "answer": "lib.typing:get_overloads",
+   "query": "How can I get all the defined overloads for a specific function?"
+  },
+  {
+   "picked": null,
+   "tokens": 3850,
+   "rounds": 5,
+   "ms": 12893.016499991063,
+   "answer": "lib.cgitb:lookup",
+   "query": "How can I get the value of a specific name from a dictionary?"
+  },
+  {
+   "picked": "lib.inspect:isframe",
+   "tokens": 863,
+   "rounds": 2,
+   "ms": 3421.6034000273794,
+   "answer": "lib.inspect:isframe",
+   "query": "How can I check if an object is a frame?"
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 913,
+   "rounds": 2,
+   "ms": 3726.457000011578,
+   "answer": "lib.getpass:win_getpass",
+   "query": "How can I prompt for a password without showing it in the console on Windows?"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 1017,
+   "rounds": 2,
+   "ms": 2903.7853999761865,
+   "answer": "lib.shutil:copy2",
+   "query": "How can I copy a file along with its metadata without following symlinks?"
+  },
+  {
+   "picked": "lib.genericpath:islink",
+   "tokens": 887,
+   "rounds": 2,
+   "ms": 6995.874000014737,
+   "answer": "lib.genericpath:islink",
+   "query": "How can I check if a file is a symbolic link in Python?"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 909,
+   "rounds": 2,
+   "ms": 4235.878200037405,
+   "answer": "lib.locale:getdefaultlocale",
+   "query": "How can I get the system's default language and encoding settings without changing the current locale?"
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 900,
+   "rounds": 2,
+   "ms": 3149.4800000218675,
+   "answer": "lib.pdb:set_trace",
+   "query": "How can I add a breakpoint in my code for debugging?"
+  },
+  {
+   "picked": "lib.email.header:decode_header",
+   "tokens": 924,
+   "rounds": 2,
+   "ms": 4126.281599979848,
+   "answer": "lib.email.header:decode_header",
+   "query": "How can I decode email header values with different charsets?"
+  },
+  {
+   "picked": "lib.cgitb:enable",
+   "tokens": 973,
+   "rounds": 2,
+   "ms": 5562.53920000745,
+   "answer": "lib.cgitb:enable",
+   "query": "How can I format error tracebacks as HTML and save them to a specific directory?"
+  },
+  {
+   "picked": "lib.heapq:nsmallest",
+   "tokens": 927,
+   "rounds": 2,
+   "ms": 3451.6233999747783,
+   "answer": "lib.heapq:nsmallest",
+   "query": "How can I get the smallest n elements from a list?"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 937,
+   "rounds": 2,
+   "ms": 3840.6002999981865,
+   "answer": "lib.email.utils:format_datetime",
+   "query": "How can I format a datetime to RFC 2822 with GMT instead of +0000?"
+  },
+  {
+   "picked": "lib.doctest:debug_script",
+   "tokens": 920,
+   "rounds": 2,
+   "ms": 4988.016200019047,
+   "answer": "lib.doctest:debug_script",
+   "query": "How can I debug my test script that's written as a string?"
+  },
+  {
+   "picked": null,
+   "tokens": 2297,
+   "rounds": 3,
+   "ms": 8576.5473000356,
+   "answer": "lib.asyncio.tasks:as_completed",
+   "query": "How can I wait for multiple coroutines and get their results as they complete?"
+  },
+  {
+   "picked": null,
+   "tokens": 2147,
+   "rounds": 3,
+   "ms": 6022.423300019,
+   "answer": "lib.urllib.parse:urlparse",
+   "query": "How can I split a URL into its main parts like scheme, netloc, and path?"
+  },
+  {
+   "picked": "lib.http.cookiejar:iso2time",
+   "tokens": 915,
+   "rounds": 2,
+   "ms": 3894.9158000177704,
+   "answer": "lib.http.cookiejar:iso2time",
+   "query": "How do I parse ISO 8601 date and time strings in Python?"
+  },
+  {
+   "picked": "lib.types:resolve_bases",
+   "tokens": 892,
+   "rounds": 2,
+   "ms": 2855.634900042787,
+   "answer": "lib.types:resolve_bases",
+   "query": "How can I dynamically resolve method resolution order entries in Python?"
+  },
+  {
+   "picked": "lib.stat:S_ISCHR",
+   "tokens": 890,
+   "rounds": 2,
+   "ms": 3158.8749999646097,
+   "answer": "lib.stat:S_ISCHR",
+   "query": "How can I check if a file is a character special device?"
+  },
+  {
+   "picked": "lib.imghdr:test_webp",
+   "tokens": 918,
+   "rounds": 2,
+   "ms": 3885.0109000341035,
+   "answer": "lib.imghdr:test_webp",
+   "query": "How can I check if an image is in WebP format?"
+  },
+  {
+   "picked": "lib.inspect:getsourcelines",
+   "tokens": 903,
+   "rounds": 2,
+   "ms": 4995.149100024719,
+   "answer": "lib.inspect:getsourcelines",
+   "query": "How can I get the source code lines and starting line number for a function?"
+  },
+  {
+   "picked": "lib.logging:debug",
+   "tokens": 914,
+   "rounds": 2,
+   "ms": 3527.4365000077523,
+   "answer": "lib.logging:debug",
+   "query": "How can I log a debug message and ensure a console handler is added automatically?"
+  },
+  {
+   "picked": "lib.warnings:filterwarnings",
+   "tokens": 1020,
+   "rounds": 2,
+   "ms": 4837.898200028576,
+   "answer": "lib.warnings:filterwarnings",
+   "query": "How can I add a warning filter to customize warning behavior in my code?"
+  },
+  {
+   "picked": "lib.inspect:getgeneratorstate",
+   "tokens": 854,
+   "rounds": 2,
+   "ms": 4672.409799997695,
+   "answer": "lib.inspect:getgeneratorstate",
+   "query": "How can I check the current state of my generator?"
+  },
+  {
+   "picked": "lib.asyncio.tasks:ensure_future",
+   "tokens": 895,
+   "rounds": 2,
+   "ms": 3239.6986999665387,
+   "answer": "lib.asyncio.tasks:ensure_future",
+   "query": "How can I wrap a coroutine in a future object?"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 897,
+   "rounds": 2,
+   "ms": 2957.627299998421,
+   "answer": "lib.ipaddress:ip_address",
+   "query": "How can I convert a string or integer to an IP address object?"
+  },
+  {
+   "picked": "lib.dataclasses:replace",
+   "tokens": 1102,
+   "rounds": 2,
+   "ms": 5403.255799959879,
+   "answer": "lib.dataclasses:replace",
+   "query": "How can I create a new instance with updated fields from an existing frozen dataclass?"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 907,
+   "rounds": 2,
+   "ms": 5159.829700016417,
+   "answer": "lib.base64:urlsafe_b64decode",
+   "query": "How can I decode a URL-safe Base64 encoded string in Python?"
+  },
+  {
+   "picked": "lib.base64:encode",
+   "tokens": 907,
+   "rounds": 2,
+   "ms": 4853.146600013133,
+   "answer": "lib.base64:encode",
+   "query": "How can I encode a binary file to Base64 format in Python?"
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 946,
+   "rounds": 2,
+   "ms": 3019.8448000010103,
+   "answer": "lib.mimetypes:guess_type",
+   "query": "How can I determine a file's MIME type and encoding from its URL?"
+  },
+  {
+   "picked": "lib.email.utils:unquote",
+   "tokens": 909,
+   "rounds": 2,
+   "ms": 3134.786000009626,
+   "answer": "lib.email.utils:unquote",
+   "query": "How can I remove quotes from a string in Python?"
+  },
+  {
+   "picked": "lib.email:message_from_file",
+   "tokens": 908,
+   "rounds": 2,
+   "ms": 3531.763300008606,
+   "answer": "lib.email:message_from_file",
+   "query": "How can I read and parse an email from a file in Python?"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_preparation_data",
+   "tokens": 887,
+   "rounds": 2,
+   "ms": 3747.615600004792,
+   "answer": "lib.multiprocessing.spawn:get_preparation_data",
+   "query": "How can I get information needed for a child process to unpickle its parent object?"
+  },
+  {
+   "picked": "lib.mailcap:findmatch",
+   "tokens": 942,
+   "rounds": 2,
+   "ms": 4766.887999954633,
+   "answer": "lib.mailcap:findmatch",
+   "query": "How can I find the best matching mailcap entry for a specific file type?"
+  },
+  {
+   "picked": "lib.logging.config:stopListening",
+   "tokens": 848,
+   "rounds": 2,
+   "ms": 3558.244499959983,
+   "answer": "lib.logging.config:stopListening",
+   "query": "How do I stop the logging server I started earlier?"
+  },
+  {
+   "picked": "lib.os:walk",
+   "tokens": 936,
+   "rounds": 2,
+   "ms": 7420.624200021848,
+   "answer": "lib.os:walk",
+   "query": "How can I iterate through all directories and files in a directory tree?"
+  },
+  {
+   "picked": "lib.ast:walk",
+   "tokens": 943,
+   "rounds": 2,
+   "ms": 3860.7237999676727,
+   "answer": "lib.ast:walk",
+   "query": "Can you help me get all nodes in an AST starting from a specific node?"
+  },
+  {
+   "picked": "lib.multiprocessing.util:is_exiting",
+   "tokens": 874,
+   "rounds": 2,
+   "ms": 3627.9027000418864,
+   "answer": "lib.multiprocessing.util:is_exiting",
+   "query": "How can I check if my process is shutting down?"
+  },
+  {
+   "picked": "lib.stat:S_ISSOCK",
+   "tokens": 934,
+   "rounds": 2,
+   "ms": 5345.173100009561,
+   "answer": "lib.stat:S_ISSOCK",
+   "query": "How can I check if a file descriptor is for a socket in Python?"
+  },
+  {
+   "picked": "lib.inspect:currentframe",
+   "tokens": 934,
+   "rounds": 2,
+   "ms": 5214.353099989239,
+   "answer": "lib.traceback:walk_stack",
+   "query": "How can I get the current stack frames and line numbers in my code?"
+  },
+  {
+   "picked": null,
+   "tokens": 1589,
+   "rounds": 3,
+   "ms": 7106.5304999938235,
+   "answer": "lib.pickletools:read_uint2",
+   "query": "How do I read a 2-byte unsigned integer from a byte stream in Python?"
+  },
+  {
+   "picked": "lib.platform:version",
+   "tokens": 933,
+   "rounds": 2,
+   "ms": 6761.801799992099,
+   "answer": "lib.platform:version",
+   "query": "How can I get the system's release version in my code?"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 928,
+   "rounds": 2,
+   "ms": 4706.761699984781,
+   "answer": "lib.imghdr:test_tiff",
+   "query": "How can I check if an image file is a TIFF format?"
+  },
+  {
+   "picked": "lib.getopt:getopt",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 3393.709999974817,
+   "answer": "lib.getopt:getopt",
+   "query": "Help me parse command line options and arguments in my Python script."
+  },
+  {
+   "picked": "lib.inspect:getabsfile",
+   "tokens": 914,
+   "rounds": 2,
+   "ms": 3279.103899956681,
+   "answer": "lib.inspect:getabsfile",
+   "query": "How can I get the absolute path of a file for a specific object?"
+  },
+  {
+   "picked": "lib.shutil:copyfileobj",
+   "tokens": 976,
+   "rounds": 2,
+   "ms": 4158.3981000003405,
+   "answer": "lib.tarfile:copyfileobj",
+   "query": "How can I copy data from one file-like object to another in Python?"
+  },
+  {
+   "picked": "lib.inspect:getlineno",
+   "tokens": 878,
+   "rounds": 2,
+   "ms": 3208.750299992971,
+   "answer": "lib.inspect:getlineno",
+   "query": "How can I get the current line number from a frame object in Python?"
+  },
+  {
+   "picked": null,
+   "tokens": 1619,
+   "rounds": 3,
+   "ms": 5956.058999989182,
+   "answer": "lib.locale:setlocale",
+   "query": "How can I change the locale settings for my application?"
+  },
+  {
+   "picked": "lib.dis:pretty_flags",
+   "tokens": 917,
+   "rounds": 2,
+   "ms": 4214.63699999731,
+   "answer": "lib.dis:pretty_flags",
+   "query": "Can you show me a nice format for displaying code flags?"
+  },
+  {
+   "picked": "lib.unittest.case:addModuleCleanup",
+   "tokens": 868,
+   "rounds": 2,
+   "ms": 3073.1474999920465,
+   "answer": "lib.unittest.case:addModuleCleanup",
+   "query": "How can I ensure cleanup runs even if module setup fails?"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 900,
+   "rounds": 2,
+   "ms": 3105.5195000371896,
+   "answer": "lib.tty:cfmakecbreak",
+   "query": "How can I change the terminal to cbreak mode in my Python program?"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 898,
+   "rounds": 2,
+   "ms": 2995.706900022924,
+   "answer": "lib.multiprocessing.connection:address_type",
+   "query": "How can I find out the address types available in Python?"
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 936,
+   "rounds": 2,
+   "ms": 3674.2453000042588,
+   "answer": "lib.re:split",
+   "query": "How can I split a string by a pattern and get all resulting substrings?"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 931,
+   "rounds": 2,
+   "ms": 2961.36660000775,
+   "answer": "lib.typing:Self",
+   "query": "How can I type the return value of self in my class methods?"
+  },
+  {
+   "picked": "lib.tempfile:gettempprefixb",
+   "tokens": 911,
+   "rounds": 2,
+   "ms": 4153.706300014164,
+   "answer": "lib.tempfile:gettempprefixb",
+   "query": "What is the default byte prefix for temporary directories in Python?"
+  },
+  {
+   "picked": "lib.ipaddress:get_mixed_type_key",
+   "tokens": 886,
+   "rounds": 2,
+   "ms": 3731.771499966271,
+   "answer": "lib.ipaddress:get_mixed_type_key",
+   "query": "How can I sort IP addresses and networks together in Python?"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 892,
+   "rounds": 2,
+   "ms": 18811.587299976964,
+   "answer": "lib.enum:global_str",
+   "query": "How do I access an enum value without using the class name?"
+  },
+  {
+   "picked": "lib.urllib.request:urlopen",
+   "tokens": 926,
+   "rounds": 2,
+   "ms": 2854.658299998846,
+   "answer": "lib.urllib.request:urlopen",
+   "query": "How can I open a URL and send some data to the server?"
+  },
+  {
+   "picked": null,
+   "tokens": 1772,
+   "rounds": 3,
+   "ms": 4933.569999993779,
+   "answer": "lib.logging:error",
+   "query": "How can I log an error message and ensure a console handler is set up automatically?"
+  },
+  {
+   "picked": "lib.typing:assert_never",
+   "tokens": 986,
+   "rounds": 2,
+   "ms": 6706.366800004616,
+   "answer": "lib.typing:Never",
+   "query": "How can I define a function that should never be called?"
+  },
+  {
+   "picked": "lib.inspect:isabstract",
+   "tokens": 863,
+   "rounds": 2,
+   "ms": 3109.7393999807537,
+   "answer": "lib.inspect:isabstract",
+   "query": "How can I check if a class is an abstract base class?"
+  },
+  {
+   "picked": "lib.inspect:getmodulename",
+   "tokens": 909,
+   "rounds": 2,
+   "ms": 4055.3404999664053,
+   "answer": "lib.inspect:getmodulename",
+   "query": "How can I get the module name from a file path in Python?"
+  }
+ ],
+ "examples, hard": [
+  {
+   "picked": "lib.typing:dataclass_transform",
+   "tokens": 999,
+   "rounds": 2,
+   "ms": 4595.999800018035,
+   "answer": "lib.dataclasses:dataclass",
+   "query": "I need a way to automatically add special functions for my objects depending on their attributes."
+  },
+  {
+   "picked": "lib.urllib.request:parse_keqv_list",
+   "tokens": 2604,
+   "rounds": 4,
+   "ms": 5841.4931000443175,
+   "answer": "lib.urllib.request:parse_keqv_list",
+   "query": "I have a bunch of formatted pairs and need to extract the info without any repeats. Help?"
+  },
+  {
+   "picked": null,
+   "tokens": 2358,
+   "rounds": 3,
+   "ms": 11975.348899955861,
+   "answer": "lib.inspect:getsourcefile",
+   "query": "I need a way to find where something was created in the code, but I'm not sure how."
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 875,
+   "rounds": 2,
+   "ms": 3185.395599983167,
+   "answer": "lib.pydoc:getdoc",
+   "query": "I need a way to check what a function does without looking it up. Can you help?"
+  },
+  {
+   "picked": null,
+   "tokens": 2289,
+   "rounds": 3,
+   "ms": 7232.277899980545,
+   "answer": "lib.shutil:register_unpack_format",
+   "query": "Need help creating a function to handle different file types for extraction based on their extensions."
+  },
+  {
+   "picked": "lib.statistics:quantiles",
+   "tokens": 893,
+   "rounds": 2,
+   "ms": 3333.530400006566,
+   "answer": "lib.statistics:quantiles",
+   "query": "I need help finding points to split a collection of numbers into equal parts."
+  },
+  {
+   "picked": "lib.fnmatch:filter",
+   "tokens": 932,
+   "rounds": 2,
+   "ms": 3338.0418000160716,
+   "answer": "lib.email.utils:decode_params",
+   "query": "I need help extracting values from a tuple of names and strings based on some standard I found."
+  },
+  {
+   "picked": null,
+   "tokens": 3777,
+   "rounds": 5,
+   "ms": 8839.4152999972,
+   "answer": "lib.asyncio.events:set_event_loop",
+   "query": "I'm trying to set up something for managing tasks, but I\u2019m not sure how to do it properly."
+  },
+  {
+   "picked": "lib.inspect:getouterframes",
+   "tokens": 889,
+   "rounds": 2,
+   "ms": 3012.992599979043,
+   "answer": "lib.inspect:currentframe",
+   "query": "I need to find out who called my function, but I'm not sure how to do it."
+  },
+  {
+   "picked": null,
+   "tokens": 2208,
+   "rounds": 3,
+   "ms": 7828.779299976304,
+   "answer": "lib.asyncio.futures:wrap_future",
+   "query": "I'm trying to handle some asynchronous tasks but need help with a confusing concept or tool I've encountered."
+  },
+  {
+   "picked": "lib.inspect:isroutine",
+   "tokens": 962,
+   "rounds": 2,
+   "ms": 3880.7413000031374,
+   "answer": "lib.asyncio.coroutines:iscoroutine",
+   "query": "Need a way to check if something is a special function that can pause and resume execution."
+  },
+  {
+   "picked": "lib.quopri:needsquoting",
+   "tokens": 950,
+   "rounds": 2,
+   "ms": 2923.317400040105,
+   "answer": "lib.email.quoprimime:body_check",
+   "query": "I need a function that decides if certain characters need special handling for encoding."
+  },
+  {
+   "picked": "lib.shlex:split",
+   "tokens": 959,
+   "rounds": 2,
+   "ms": 2765.6741000246257,
+   "answer": "lib.http.cookiejar:parse_ns_headers",
+   "query": "I need a function to handle some old format strings that are tricky to split correctly."
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_command_line",
+   "tokens": 879,
+   "rounds": 2,
+   "ms": 3608.819900022354,
+   "answer": "lib.multiprocessing.spawn:get_command_line",
+   "query": "I need a way to get the initial part of a command for launching another program."
+  },
+  {
+   "picked": "lib.cgi:print_form",
+   "tokens": 857,
+   "rounds": 2,
+   "ms": 3531.597299966961,
+   "answer": "lib.cgi:test",
+   "query": "I need a simple way to show all incoming data in a web page. Any ideas?"
+  },
+  {
+   "picked": "lib.pydoc:resolve",
+   "tokens": 917,
+   "rounds": 2,
+   "ms": 3688.392699987162,
+   "answer": "lib.pydoc:resolve",
+   "query": "I need a way to retrieve an item and its identifier from a location or directly. Can you help?"
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 916,
+   "rounds": 2,
+   "ms": 4228.662699984852,
+   "answer": "lib.pydoc:visiblename",
+   "query": "I'm trying to figure out when to reveal info about a certain item in my code. Any tips?"
+  },
+  {
+   "picked": "lib.dis:dis",
+   "tokens": 996,
+   "rounds": 2,
+   "ms": 3544.0629000077024,
+   "answer": "lib.dis:disassemble",
+   "query": "Hey, I need to break down this function into something more understandable. Any ideas on how to do that?"
+  },
+  {
+   "picked": "lib.doctest:script_from_examples",
+   "tokens": 903,
+   "rounds": 2,
+   "ms": 3519.5853000041097,
+   "answer": "lib.tokenize:detect_encoding",
+   "query": "I need help figuring out how to identify text formats in my script."
+  },
+  {
+   "picked": null,
+   "tokens": 2284,
+   "rounds": 3,
+   "ms": 10604.335500043817,
+   "answer": "lib.email.quoprimime:header_check",
+   "query": "I need a way to handle certain characters in my text. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 8791,
+   "rounds": 8,
+   "ms": 12473.324200022034,
+   "answer": "lib.logging:getLogger",
+   "query": "I need help finding a way to access a specific tracking tool or the default one if I don\u2019t specify."
+  },
+  {
+   "picked": "lib.pty:spawn",
+   "tokens": 6055,
+   "rounds": 8,
+   "ms": 12086.006300000008,
+   "answer": "lib.os:execlpe",
+   "query": "I need to run a program with specific arguments and a custom environment, but I\u2019m not sure how."
+  },
+  {
+   "picked": "lib.pty:spawn",
+   "tokens": 896,
+   "rounds": 2,
+   "ms": 2866.685899964068,
+   "answer": "lib.pty:fork",
+   "query": "I need to create a new process and set it up properly, but I'm not sure how to do that."
+  },
+  {
+   "picked": null,
+   "tokens": 1687,
+   "rounds": 3,
+   "ms": 3907.947300001979,
+   "answer": "lib.posixpath:join",
+   "query": "I need to combine some folder names correctly, but I\u2019m not sure how to handle certain cases."
+  },
+  {
+   "picked": "lib.ftplib:ftpcp",
+   "tokens": 5812,
+   "rounds": 6,
+   "ms": 8985.720199998468,
+   "answer": "lib.shutil:move",
+   "query": "I need help with a function to transfer items and handle existing ones nicely."
+  },
+  {
+   "picked": "lib.shlex:split",
+   "tokens": 970,
+   "rounds": 2,
+   "ms": 3663.773200009018,
+   "answer": "lib.http.cookiejar:eff_request_host",
+   "query": "I need a way to get two values from some input, both in lowercase. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 2288,
+   "rounds": 3,
+   "ms": 8012.0108999544755,
+   "answer": "lib.statistics:median_high",
+   "query": "I need a function to find the middle number from a list, handling odd and even lengths differently."
+  },
+  {
+   "picked": null,
+   "tokens": 2072,
+   "rounds": 3,
+   "ms": 7573.749799979851,
+   "answer": "lib.nturl2path:pathname2url",
+   "query": "Need help creating a URL for a local resource, but not sure how to handle it for different environments."
+  },
+  {
+   "picked": null,
+   "tokens": 2652,
+   "rounds": 4,
+   "ms": 6564.658100018278,
+   "answer": "lib.posixpath:isjunction",
+   "query": "I need to check if a specific location in the filesystem connects multiple routes. Any ideas?"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 892,
+   "rounds": 2,
+   "ms": 3408.217499963939,
+   "answer": "lib.tty:setcbreak",
+   "query": "I need to get input without waiting for a newline, but I\u2019m not sure how to do it."
+  },
+  {
+   "picked": null,
+   "tokens": 7970,
+   "rounds": 8,
+   "ms": 12411.42060002312,
+   "answer": "lib.doctest:set_unittest_reportflags",
+   "query": "I need help with a function that changes settings and returns the previous value for testing purposes."
+  },
+  {
+   "picked": "lib.inspect:getmembers",
+   "tokens": 913,
+   "rounds": 2,
+   "ms": 3426.738399954047,
+   "answer": "lib.multiprocessing.managers:all_methods",
+   "query": "I need a way to get all the actions available in this object. Can you help?"
+  },
+  {
+   "picked": "lib.urllib.parse:unquote",
+   "tokens": 924,
+   "rounds": 2,
+   "ms": 2977.742000017315,
+   "answer": "lib.xml.sax.saxutils:unescape",
+   "query": "I need a way to convert some encoded characters back to normal in a text I have."
+  },
+  {
+   "picked": "lib.locale:getlocale",
+   "tokens": 7144,
+   "rounds": 7,
+   "ms": 10160.279600007925,
+   "answer": "lib.locale:getlocale",
+   "query": "I need a function that tells me the active regional options for character handling."
+  },
+  {
+   "picked": "lib.pickletools:read_bytes4",
+   "tokens": 873,
+   "rounds": 2,
+   "ms": 3026.3211999554187,
+   "answer": "lib.pickletools:read_bytes1",
+   "query": "I need a function to grab part of a binary stream but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.urllib.parse:unquote",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 3127.2388999932446,
+   "answer": "lib.urllib.parse:unquote_to_bytes",
+   "query": "I need to convert a URL-encoded string to its original format, but I don't know how to do it."
+  },
+  {
+   "picked": "lib.xml.etree.ElementTree:SubElement",
+   "tokens": 6204,
+   "rounds": 6,
+   "ms": 9249.315300025046,
+   "answer": "lib.xml.etree.ElementTree:SubElement",
+   "query": "Need help making a new item and adding it to another one, with some attributes."
+  },
+  {
+   "picked": "lib.platform:architecture",
+   "tokens": 992,
+   "rounds": 2,
+   "ms": 4486.155299993698,
+   "answer": "lib.platform:machine",
+   "query": "I need a way to get the architecture info, but I'm stuck figuring it out."
+  },
+  {
+   "picked": null,
+   "tokens": 2299,
+   "rounds": 3,
+   "ms": 7617.12999996962,
+   "answer": "lib.shutil:ignore_patterns",
+   "query": "I need help excluding certain files while copying directories in my project. Any suggestions?"
+  },
+  {
+   "picked": "lib.typing:get_overloads",
+   "tokens": 913,
+   "rounds": 2,
+   "ms": 2998.0876000481658,
+   "answer": "lib.typing:get_overloads",
+   "query": "I need a way to list all the variations of a specific function in my code."
+  },
+  {
+   "picked": "lib.sysconfig:get_config_var",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 2628.8212000508793,
+   "answer": "lib.cgitb:lookup",
+   "query": "I'm trying to retrieve something related to a variable but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.inspect:currentframe",
+   "tokens": 865,
+   "rounds": 2,
+   "ms": 2968.0498000234365,
+   "answer": "lib.inspect:isframe",
+   "query": "Need a way to check if something is a specific type of execution context in Python."
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 960,
+   "rounds": 2,
+   "ms": 4128.177299979143,
+   "answer": "lib.getpass:win_getpass",
+   "query": "I need a way to securely input sensitive info in my program without showing anything on the screen."
+  },
+  {
+   "picked": "lib.copy:deepcopy",
+   "tokens": 936,
+   "rounds": 2,
+   "ms": 3024.357299960684,
+   "answer": "lib.shutil:copy2",
+   "query": "I need a function that duplicates content and attributes without following links. Any suggestions?"
+  },
+  {
+   "picked": "lib.genericpath:samefile",
+   "tokens": 918,
+   "rounds": 2,
+   "ms": 3070.755399996415,
+   "answer": "lib.genericpath:islink",
+   "query": "I need to check if a certain file points to another one in my code. How do I do that?"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 933,
+   "rounds": 2,
+   "ms": 3503.631100000348,
+   "answer": "lib.locale:getdefaultlocale",
+   "query": "Need help finding out system language and character set without changing current environment."
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 897,
+   "rounds": 2,
+   "ms": 2622.355100000277,
+   "answer": "lib.pdb:set_trace",
+   "query": "I need a way to pause my program at a specific point for troubleshooting, even if it's not set up."
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 937,
+   "rounds": 2,
+   "ms": 3055.242700036615,
+   "answer": "lib.email.header:decode_header",
+   "query": "I need to break down some encoded text into parts but keep the original format. Any help?"
+  },
+  {
+   "picked": "lib.cgitb:enable",
+   "tokens": 1921,
+   "rounds": 3,
+   "ms": 5465.930400008801,
+   "answer": "lib.cgitb:enable",
+   "query": "I need a way to catch errors and show them nicely in a web format, but also log them if needed."
+  },
+  {
+   "picked": "lib.heapq:nsmallest",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3327.7806999976747,
+   "answer": "lib.heapq:nsmallest",
+   "query": "I need help getting the lowest values from a list but not sure how to do it efficiently."
+  },
+  {
+   "picked": null,
+   "tokens": 2161,
+   "rounds": 3,
+   "ms": 8815.337800013367,
+   "answer": "lib.email.utils:format_datetime",
+   "query": "Need help converting timestamps to a certain style for headers, with options for timezone handling."
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 905,
+   "rounds": 2,
+   "ms": 2696.8289999640547,
+   "answer": "lib.doctest:debug_script",
+   "query": "I have some code that's acting weird and I need help figuring it out."
+  },
+  {
+   "picked": null,
+   "tokens": 2584,
+   "rounds": 3,
+   "ms": 7860.26689998107,
+   "answer": "lib.asyncio.tasks:as_completed",
+   "query": "I need a way to handle multiple functions and get their results without waiting for all of them at once."
+  },
+  {
+   "picked": null,
+   "tokens": 2123,
+   "rounds": 3,
+   "ms": 5539.321199990809,
+   "answer": "lib.urllib.parse:urlparse",
+   "query": "I need to break down a web address into its parts easily, but I'm not sure how."
+  },
+  {
+   "picked": null,
+   "tokens": 2848,
+   "rounds": 3,
+   "ms": 11368.401799991261,
+   "answer": "lib.http.cookiejar:iso2time",
+   "query": "I need a function to handle different date and time string patterns. Can you help?"
+  },
+  {
+   "picked": "lib.inspect:getmro",
+   "tokens": 874,
+   "rounds": 2,
+   "ms": 3063.721099984832,
+   "answer": "lib.types:resolve_bases",
+   "query": "I need to figure out how to manage method lookup order in Python classes effectively."
+  },
+  {
+   "picked": "lib.typing:assert_type",
+   "tokens": 880,
+   "rounds": 2,
+   "ms": 2600.6639000261202,
+   "answer": "lib.stat:S_ISCHR",
+   "query": "I need to check if something belongs to a certain type of system resource. Any ideas?"
+  },
+  {
+   "picked": "lib.imghdr:test_png",
+   "tokens": 2414,
+   "rounds": 4,
+   "ms": 8233.110799978022,
+   "answer": "lib.imghdr:test_webp",
+   "query": "I need to check if a file is in that newer format for pictures. Any suggestions?"
+  },
+  {
+   "picked": "lib.inspect:getblock",
+   "tokens": 981,
+   "rounds": 2,
+   "ms": 3972.490799962543,
+   "answer": "lib.inspect:getsourcelines",
+   "query": "I need a way to pull code snippets and their starting point from different parts of my program."
+  },
+  {
+   "picked": "lib.pydoc:plainpager",
+   "tokens": 1008,
+   "rounds": 2,
+   "ms": 3629.2886000010185,
+   "answer": "lib.logging:debug",
+   "query": "Need a way to print info to the console, but not sure how to set it up if there's nothing already."
+  },
+  {
+   "picked": "lib.warnings:filterwarnings",
+   "tokens": 1916,
+   "rounds": 3,
+   "ms": 4222.738299984485,
+   "answer": "lib.warnings:filterwarnings",
+   "query": "I need to add a new warning rule but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.inspect:isroutine",
+   "tokens": 955,
+   "rounds": 2,
+   "ms": 2922.053199959919,
+   "answer": "lib.inspect:getgeneratorstate",
+   "query": "I want to check where my function is in its execution cycle. How can I do that?"
+  },
+  {
+   "picked": "lib.asyncio.tasks:ensure_future",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 4480.70919996826,
+   "answer": "lib.asyncio.tasks:ensure_future",
+   "query": "I need a way to handle something that might run later without messing things up. Got any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 10102,
+   "rounds": 8,
+   "ms": 11384.269300033338,
+   "answer": "lib.ipaddress:ip_address",
+   "query": "I need help converting an address format, but I'm not sure how to handle different versions."
+  },
+  {
+   "picked": "lib.dataclasses:replace",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 2982.5884999590926,
+   "answer": "lib.dataclasses:replace",
+   "query": "I need a way to update some attributes in an immutable class instance easily."
+  },
+  {
+   "picked": "lib.base64:b85decode",
+   "tokens": 1613,
+   "rounds": 3,
+   "ms": 4371.156400011387,
+   "answer": "lib.base64:urlsafe_b64decode",
+   "query": "I need help with a function to convert a specific encoded string format back to its original form."
+  },
+  {
+   "picked": null,
+   "tokens": 2583,
+   "rounds": 3,
+   "ms": 9597.72239997983,
+   "answer": "lib.base64:encode",
+   "query": "I need a way to transform some data for storage and retrieval, but I'm not sure how to start."
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 916,
+   "rounds": 2,
+   "ms": 3277.049300028011,
+   "answer": "lib.mimetypes:guess_type",
+   "query": "I need a function to determine the content format and compression from a URL."
+  },
+  {
+   "picked": "lib.email.utils:unquote",
+   "tokens": 876,
+   "rounds": 2,
+   "ms": 3332.3389000142924,
+   "answer": "lib.email.utils:unquote",
+   "query": "Hey, I need help with cleaning up some text by eliminating certain characters. Any suggestions?"
+  },
+  {
+   "picked": "lib.dataclasses:make_dataclass",
+   "tokens": 3152,
+   "rounds": 4,
+   "ms": 8084.883700008504,
+   "answer": "lib.email:message_from_file",
+   "query": "I need to handle some data and transform it using a specific structure but I'm not sure how."
+  },
+  {
+   "picked": "lib.asyncio.tasks:create_task",
+   "tokens": 1592,
+   "rounds": 3,
+   "ms": 5171.418500016443,
+   "answer": "lib.multiprocessing.spawn:get_preparation_data",
+   "query": "I'm trying to figure out how to set up a worker for my tasks. Any tips?"
+  },
+  {
+   "picked": "lib.cgi:parse_header",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 3135.1731999893673,
+   "answer": "lib.mailcap:findmatch",
+   "query": "I need help figuring out how to select the right command for a specific content type."
+  },
+  {
+   "picked": "lib.logging.config:stopListening",
+   "tokens": 941,
+   "rounds": 2,
+   "ms": 3240.0833999854513,
+   "answer": "lib.logging.config:stopListening",
+   "query": "I need to disable the thing that's waiting for connections in my code. How do I do that?"
+  },
+  {
+   "picked": "lib.os:walk",
+   "tokens": 946,
+   "rounds": 2,
+   "ms": 3455.661400046665,
+   "answer": "lib.os:walk",
+   "query": "I need a way to list folders and files in a folder and its subfolders."
+  },
+  {
+   "picked": "lib.ast:walk",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 3195.758699963335,
+   "answer": "lib.ast:walk",
+   "query": "Need a function to traverse a structure and get everything beneath a certain point without any particular sequence."
+  },
+  {
+   "picked": "lib.multiprocessing.util:is_exiting",
+   "tokens": 869,
+   "rounds": 2,
+   "ms": 2854.9912000307813,
+   "answer": "lib.multiprocessing.util:is_exiting",
+   "query": "Need a way to check if the app is closing soon. Any suggestions?"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 873,
+   "rounds": 2,
+   "ms": 3069.6195000200532,
+   "answer": "lib.stat:S_ISSOCK",
+   "query": "Need help checking if something is a network connection type."
+  },
+  {
+   "picked": null,
+   "tokens": 2171,
+   "rounds": 3,
+   "ms": 7757.381200033706,
+   "answer": "lib.traceback:walk_stack",
+   "query": "I need help navigating through call records in my code for debugging. Any tips?"
+  },
+  {
+   "picked": "lib.pickle:decode_long",
+   "tokens": 881,
+   "rounds": 2,
+   "ms": 3075.8044999674894,
+   "answer": "lib.pickletools:read_uint2",
+   "query": "I need a function to handle 2-byte binary data and convert it to an integer."
+  },
+  {
+   "picked": "lib.platform:version",
+   "tokens": 975,
+   "rounds": 2,
+   "ms": 4056.023399985861,
+   "answer": "lib.platform:version",
+   "query": "I need a way to find out what build I'm on, but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.genericpath:isfile",
+   "tokens": 870,
+   "rounds": 2,
+   "ms": 3228.7378999753855,
+   "answer": "lib.imghdr:test_tiff",
+   "query": "I need a way to check if a file is a specific format. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 2552,
+   "rounds": 4,
+   "ms": 6010.704100015573,
+   "answer": "lib.getopt:getopt",
+   "query": "I need help with parsing command line parameters in my program."
+  },
+  {
+   "picked": "lib.inspect:getsourcefile",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3266.743600019254,
+   "answer": "lib.inspect:getabsfile",
+   "query": "I need a way to find the unique origin of this item in my code. Any ideas?"
+  },
+  {
+   "picked": "lib.tarfile:copyfileobj",
+   "tokens": 992,
+   "rounds": 2,
+   "ms": 3053.762399998959,
+   "answer": "lib.tarfile:copyfileobj",
+   "query": "I need to move a specific amount of data between two open file handles. How can I do that?"
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 980,
+   "rounds": 2,
+   "ms": 3374.4389999774285,
+   "answer": "lib.inspect:getlineno",
+   "query": "I need to find where I'm at in my code while keeping things efficient. Any tips?"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 1740,
+   "rounds": 3,
+   "ms": 3935.024800011888,
+   "answer": "lib.locale:setlocale",
+   "query": "I need help adjusting regional settings for some functions, but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.pprint:pprint",
+   "tokens": 6798,
+   "rounds": 7,
+   "ms": 12102.243699948303,
+   "answer": "lib.dis:pretty_flags",
+   "query": "I need a way to display some settings clearly and nicely. Any suggestions?"
+  },
+  {
+   "picked": "lib.unittest.case:doModuleCleanups",
+   "tokens": 924,
+   "rounds": 2,
+   "ms": 4471.396000008099,
+   "answer": "lib.unittest.case:addModuleCleanup",
+   "query": "I need a way to ensure things run after an init issue, but I'm unsure how to do it."
+  },
+  {
+   "picked": "lib.tty:setraw",
+   "tokens": 921,
+   "rounds": 2,
+   "ms": 3247.896299988497,
+   "answer": "lib.tty:cfmakecbreak",
+   "query": "I need to change terminal input behavior for immediate character processing without waiting for a newline."
+  },
+  {
+   "picked": null,
+   "tokens": 2199,
+   "rounds": 3,
+   "ms": 9000.663999991957,
+   "answer": "lib.multiprocessing.connection:address_type",
+   "query": "I need to figure out what kind of network options I can work with in my code."
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 940,
+   "rounds": 2,
+   "ms": 3321.4696999639273,
+   "answer": "lib.re:split",
+   "query": "I need a way to break up a string based on a specific pattern and control the number of breaks."
+  },
+  {
+   "picked": "lib.inspect:get_annotations",
+   "tokens": 2617,
+   "rounds": 4,
+   "ms": 5546.743100043386,
+   "answer": "lib.typing:Self",
+   "query": "Need a way to annotate methods that reference the current instance in a clean way."
+  },
+  {
+   "picked": "lib.os:makedirs",
+   "tokens": 971,
+   "rounds": 2,
+   "ms": 3095.775900001172,
+   "answer": "lib.tempfile:gettempprefixb",
+   "query": "I need a way to create a unique folder for storing files but I'm not sure where to start."
+  },
+  {
+   "picked": null,
+   "tokens": 2641,
+   "rounds": 3,
+   "ms": 8112.755699956324,
+   "answer": "lib.ipaddress:get_mixed_type_key",
+   "query": "I need a way to compare different IP-related things for ordering."
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 864,
+   "rounds": 2,
+   "ms": 3257.6871999772266,
+   "answer": "lib.enum:global_str",
+   "query": "I want to use a type directly without the long prefix. Any easy way to do that?"
+  },
+  {
+   "picked": "lib.socket:create_connection",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 3285.70090001449,
+   "answer": "lib.urllib.request:urlopen",
+   "query": "Need help with a function to send data to a server and handle timeouts."
+  },
+  {
+   "picked": "lib.pydoc:plainpager",
+   "tokens": 967,
+   "rounds": 2,
+   "ms": 3117.187299998477,
+   "answer": "lib.logging:error",
+   "query": "I need to print a critical note, but it doesn't seem to show up anywhere. What's the fix?"
+  },
+  {
+   "picked": "lib.typing:NoReturn",
+   "tokens": 883,
+   "rounds": 2,
+   "ms": 3682.1880000061356,
+   "answer": "lib.typing:Never",
+   "query": "I need a way to indicate a function should not be called or doesn't return anything."
+  },
+  {
+   "picked": "lib.dataclasses:is_dataclass",
+   "tokens": 1518,
+   "rounds": 3,
+   "ms": 4558.827799977735,
+   "answer": "lib.inspect:isabstract",
+   "query": "I need help checking if something is a special kind of blueprint in Python."
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 938,
+   "rounds": 2,
+   "ms": 2809.8025000072084,
+   "answer": "lib.inspect:getmodulename",
+   "query": "I need a way to find the identifier for a specific piece of code, or if it doesn't exist, nothing."
+  }
+ ],
+ "no examples, hard": [
+  {
+   "picked": "lib.dataclasses:dataclass",
+   "tokens": 1008,
+   "rounds": 2,
+   "ms": 13348.69339998113,
+   "answer": "lib.dataclasses:dataclass",
+   "query": "I need a way to automatically add special functions for my objects depending on their attributes."
+  },
+  {
+   "picked": "lib.urllib.request:parse_keqv_list",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3025.740099954419,
+   "answer": "lib.urllib.request:parse_keqv_list",
+   "query": "I have a bunch of formatted pairs and need to extract the info without any repeats. Help?"
+  },
+  {
+   "picked": "lib.inspect:getfile",
+   "tokens": 916,
+   "rounds": 2,
+   "ms": 2815.5112999957055,
+   "answer": "lib.inspect:getsourcefile",
+   "query": "I need a way to find where something was created in the code, but I'm not sure how."
+  },
+  {
+   "picked": "lib.inspect:isroutine",
+   "tokens": 880,
+   "rounds": 2,
+   "ms": 2798.872100014705,
+   "answer": "lib.pydoc:getdoc",
+   "query": "I need a way to check what a function does without looking it up. Can you help?"
+  },
+  {
+   "picked": "lib.shutil:register_unpack_format",
+   "tokens": 1005,
+   "rounds": 2,
+   "ms": 3358.752300031483,
+   "answer": "lib.shutil:register_unpack_format",
+   "query": "Need help creating a function to handle different file types for extraction based on their extensions."
+  },
+  {
+   "picked": "lib.statistics:quantiles",
+   "tokens": 915,
+   "rounds": 2,
+   "ms": 2806.7909000092186,
+   "answer": "lib.statistics:quantiles",
+   "query": "I need help finding points to split a collection of numbers into equal parts."
+  },
+  {
+   "picked": "lib.fnmatch:filter",
+   "tokens": 1623,
+   "rounds": 3,
+   "ms": 4269.799700006843,
+   "answer": "lib.email.utils:decode_params",
+   "query": "I need help extracting values from a tuple of names and strings based on some standard I found."
+  },
+  {
+   "picked": null,
+   "tokens": 4073,
+   "rounds": 5,
+   "ms": 6977.491400029976,
+   "answer": "lib.asyncio.events:set_event_loop",
+   "query": "I'm trying to set up something for managing tasks, but I\u2019m not sure how to do it properly."
+  },
+  {
+   "picked": "lib.pstats:count_calls",
+   "tokens": 882,
+   "rounds": 2,
+   "ms": 3407.2074000141583,
+   "answer": "lib.inspect:currentframe",
+   "query": "I need to find out who called my function, but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.asyncio.tasks:create_task",
+   "tokens": 1508,
+   "rounds": 3,
+   "ms": 4530.313500028569,
+   "answer": "lib.asyncio.futures:wrap_future",
+   "query": "I'm trying to handle some asynchronous tasks but need help with a confusing concept or tool I've encountered."
+  },
+  {
+   "picked": null,
+   "tokens": 1877,
+   "rounds": 3,
+   "ms": 6197.616999968886,
+   "answer": "lib.asyncio.coroutines:iscoroutine",
+   "query": "Need a way to check if something is a special function that can pause and resume execution."
+  },
+  {
+   "picked": "lib.encodings.punycode:segregate",
+   "tokens": 910,
+   "rounds": 2,
+   "ms": 3256.8633999908343,
+   "answer": "lib.email.quoprimime:body_check",
+   "query": "I need a function that decides if certain characters need special handling for encoding."
+  },
+  {
+   "picked": "lib.shlex:split",
+   "tokens": 956,
+   "rounds": 2,
+   "ms": 3087.716999987606,
+   "answer": "lib.http.cookiejar:parse_ns_headers",
+   "query": "I need a function to handle some old format strings that are tricky to split correctly."
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_command_line",
+   "tokens": 882,
+   "rounds": 2,
+   "ms": 2994.409499980975,
+   "answer": "lib.multiprocessing.spawn:get_command_line",
+   "query": "I need a way to get the initial part of a command for launching another program."
+  },
+  {
+   "picked": "lib.cgi:print_form",
+   "tokens": 882,
+   "rounds": 2,
+   "ms": 3082.167799992021,
+   "answer": "lib.cgi:test",
+   "query": "I need a simple way to show all incoming data in a web page. Any ideas?"
+  },
+  {
+   "picked": "lib.pydoc:resolve",
+   "tokens": 937,
+   "rounds": 2,
+   "ms": 3277.8359999647364,
+   "answer": "lib.pydoc:resolve",
+   "query": "I need a way to retrieve an item and its identifier from a location or directly. Can you help?"
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 912,
+   "rounds": 2,
+   "ms": 3059.584000031464,
+   "answer": "lib.pydoc:visiblename",
+   "query": "I'm trying to figure out when to reveal info about a certain item in my code. Any tips?"
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 960,
+   "rounds": 2,
+   "ms": 2927.8520999941975,
+   "answer": "lib.dis:disassemble",
+   "query": "Hey, I need to break down this function into something more understandable. Any ideas on how to do that?"
+  },
+  {
+   "picked": "lib.doctest:script_from_examples",
+   "tokens": 960,
+   "rounds": 2,
+   "ms": 3299.810399999842,
+   "answer": "lib.tokenize:detect_encoding",
+   "query": "I need help figuring out how to identify text formats in my script."
+  },
+  {
+   "picked": null,
+   "tokens": 1936,
+   "rounds": 3,
+   "ms": 7291.136200015899,
+   "answer": "lib.email.quoprimime:header_check",
+   "query": "I need a way to handle certain characters in my text. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 7117,
+   "rounds": 7,
+   "ms": 10790.080400009174,
+   "answer": "lib.logging:getLogger",
+   "query": "I need help finding a way to access a specific tracking tool or the default one if I don\u2019t specify."
+  },
+  {
+   "picked": "lib.subprocess:run",
+   "tokens": 1740,
+   "rounds": 3,
+   "ms": 4707.054699945729,
+   "answer": "lib.os:execlpe",
+   "query": "I need to run a program with specific arguments and a custom environment, but I\u2019m not sure how."
+  },
+  {
+   "picked": "lib.pty:spawn",
+   "tokens": 887,
+   "rounds": 2,
+   "ms": 2891.0373999970034,
+   "answer": "lib.pty:fork",
+   "query": "I need to create a new process and set it up properly, but I'm not sure how to do that."
+  },
+  {
+   "picked": null,
+   "tokens": 9204,
+   "rounds": 8,
+   "ms": 10713.441999978386,
+   "answer": "lib.posixpath:join",
+   "query": "I need to combine some folder names correctly, but I\u2019m not sure how to handle certain cases."
+  },
+  {
+   "picked": "lib.ftplib:ftpcp",
+   "tokens": 5984,
+   "rounds": 6,
+   "ms": 9477.181900001597,
+   "answer": "lib.shutil:move",
+   "query": "I need help with a function to transfer items and handle existing ones nicely."
+  },
+  {
+   "picked": "lib.mailcap:parsefield",
+   "tokens": 7756,
+   "rounds": 7,
+   "ms": 10035.02369998023,
+   "answer": "lib.http.cookiejar:eff_request_host",
+   "query": "I need a way to get two values from some input, both in lowercase. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 2096,
+   "rounds": 3,
+   "ms": 7160.8719999785535,
+   "answer": "lib.statistics:median_high",
+   "query": "I need a function to find the middle number from a list, handling odd and even lengths differently."
+  },
+  {
+   "picked": null,
+   "tokens": 1802,
+   "rounds": 3,
+   "ms": 6022.257099975832,
+   "answer": "lib.nturl2path:pathname2url",
+   "query": "Need help creating a URL for a local resource, but not sure how to handle it for different environments."
+  },
+  {
+   "picked": "lib.genericpath:exists",
+   "tokens": 3247,
+   "rounds": 5,
+   "ms": 7823.755700024776,
+   "answer": "lib.posixpath:isjunction",
+   "query": "I need to check if a specific location in the filesystem connects multiple routes. Any ideas?"
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 1525,
+   "rounds": 3,
+   "ms": 4925.0400000019,
+   "answer": "lib.tty:setcbreak",
+   "query": "I need to get input without waiting for a newline, but I\u2019m not sure how to do it."
+  },
+  {
+   "picked": null,
+   "tokens": 8423,
+   "rounds": 8,
+   "ms": 12133.009299985133,
+   "answer": "lib.doctest:set_unittest_reportflags",
+   "query": "I need help with a function that changes settings and returns the previous value for testing purposes."
+  },
+  {
+   "picked": "lib.inspect:getmembers",
+   "tokens": 953,
+   "rounds": 2,
+   "ms": 3706.458600005135,
+   "answer": "lib.multiprocessing.managers:all_methods",
+   "query": "I need a way to get all the actions available in this object. Can you help?"
+  },
+  {
+   "picked": "lib.html:unescape",
+   "tokens": 898,
+   "rounds": 2,
+   "ms": 3060.614399961196,
+   "answer": "lib.xml.sax.saxutils:unescape",
+   "query": "I need a way to convert some encoded characters back to normal in a text I have."
+  },
+  {
+   "picked": "lib.locale:localize",
+   "tokens": 5412,
+   "rounds": 6,
+   "ms": 8538.848999945913,
+   "answer": "lib.locale:getlocale",
+   "query": "I need a function that tells me the active regional options for character handling."
+  },
+  {
+   "picked": "lib.bz2:BZ2File_readline",
+   "tokens": 1652,
+   "rounds": 3,
+   "ms": 4962.429100007284,
+   "answer": "lib.pickletools:read_bytes1",
+   "query": "I need a function to grab part of a binary stream but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.urllib.parse:unquote",
+   "tokens": 955,
+   "rounds": 2,
+   "ms": 3218.583099951502,
+   "answer": "lib.urllib.parse:unquote_to_bytes",
+   "query": "I need to convert a URL-encoded string to its original format, but I don't know how to do it."
+  },
+  {
+   "picked": "lib.xml.etree.ElementTree:SubElement",
+   "tokens": 6059,
+   "rounds": 6,
+   "ms": 9720.681499980856,
+   "answer": "lib.xml.etree.ElementTree:SubElement",
+   "query": "Need help making a new item and adding it to another one, with some attributes."
+  },
+  {
+   "picked": "lib.sysconfig:get_platform",
+   "tokens": 873,
+   "rounds": 2,
+   "ms": 3149.3714000098407,
+   "answer": "lib.platform:machine",
+   "query": "I need a way to get the architecture info, but I'm stuck figuring it out."
+  },
+  {
+   "picked": "lib.shutil:copytree",
+   "tokens": 986,
+   "rounds": 2,
+   "ms": 3386.7382000316866,
+   "answer": "lib.shutil:ignore_patterns",
+   "query": "I need help excluding certain files while copying directories in my project. Any suggestions?"
+  },
+  {
+   "picked": "lib.typing:get_overloads",
+   "tokens": 887,
+   "rounds": 2,
+   "ms": 3065.210999979172,
+   "answer": "lib.typing:get_overloads",
+   "query": "I need a way to list all the variations of a specific function in my code."
+  },
+  {
+   "picked": "lib.sysconfig:get_config_var",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 2924.1776000126265,
+   "answer": "lib.cgitb:lookup",
+   "query": "I'm trying to retrieve something related to a variable but I'm not sure how to do it."
+  },
+  {
+   "picked": null,
+   "tokens": 8160,
+   "rounds": 8,
+   "ms": 12033.85630005505,
+   "answer": "lib.inspect:isframe",
+   "query": "Need a way to check if something is a specific type of execution context in Python."
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 1546,
+   "rounds": 3,
+   "ms": 4212.431299965829,
+   "answer": "lib.getpass:win_getpass",
+   "query": "I need a way to securely input sensitive info in my program without showing anything on the screen."
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 934,
+   "rounds": 2,
+   "ms": 2914.6901999483816,
+   "answer": "lib.shutil:copy2",
+   "query": "I need a function that duplicates content and attributes without following links. Any suggestions?"
+  },
+  {
+   "picked": "lib.genericpath:samefile",
+   "tokens": 919,
+   "rounds": 2,
+   "ms": 3030.1105999969877,
+   "answer": "lib.genericpath:islink",
+   "query": "I need to check if a certain file points to another one in my code. How do I do that?"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 928,
+   "rounds": 2,
+   "ms": 3254.683599981945,
+   "answer": "lib.locale:getdefaultlocale",
+   "query": "Need help finding out system language and character set without changing current environment."
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 922,
+   "rounds": 2,
+   "ms": 3310.19250000827,
+   "answer": "lib.pdb:set_trace",
+   "query": "I need a way to pause my program at a specific point for troubleshooting, even if it's not set up."
+  },
+  {
+   "picked": "lib.email.iterators:body_line_iterator",
+   "tokens": 914,
+   "rounds": 2,
+   "ms": 3020.5649999552406,
+   "answer": "lib.email.header:decode_header",
+   "query": "I need to break down some encoded text into parts but keep the original format. Any help?"
+  },
+  {
+   "picked": null,
+   "tokens": 2895,
+   "rounds": 4,
+   "ms": 7095.308799995109,
+   "answer": "lib.cgitb:enable",
+   "query": "I need a way to catch errors and show them nicely in a web format, but also log them if needed."
+  },
+  {
+   "picked": "lib.heapq:nsmallest",
+   "tokens": 923,
+   "rounds": 2,
+   "ms": 3196.7870999942534,
+   "answer": "lib.heapq:nsmallest",
+   "query": "I need help getting the lowest values from a list but not sure how to do it efficiently."
+  },
+  {
+   "picked": null,
+   "tokens": 1977,
+   "rounds": 3,
+   "ms": 6458.933899994008,
+   "answer": "lib.email.utils:format_datetime",
+   "query": "Need help converting timestamps to a certain style for headers, with options for timezone handling."
+  },
+  {
+   "picked": "lib.logging:debug",
+   "tokens": 898,
+   "rounds": 2,
+   "ms": 2794.2733999807388,
+   "answer": "lib.doctest:debug_script",
+   "query": "I have some code that's acting weird and I need help figuring it out."
+  },
+  {
+   "picked": "lib.asyncio.tasks:gather",
+   "tokens": 947,
+   "rounds": 2,
+   "ms": 3254.8729000263847,
+   "answer": "lib.asyncio.tasks:as_completed",
+   "query": "I need a way to handle multiple functions and get their results without waiting for all of them at once."
+  },
+  {
+   "picked": "lib.urllib.parse:urlsplit",
+   "tokens": 924,
+   "rounds": 2,
+   "ms": 3537.733200006187,
+   "answer": "lib.urllib.parse:urlparse",
+   "query": "I need to break down a web address into its parts easily, but I'm not sure how."
+  },
+  {
+   "picked": null,
+   "tokens": 2430,
+   "rounds": 3,
+   "ms": 8133.065700007137,
+   "answer": "lib.http.cookiejar:iso2time",
+   "query": "I need a function to handle different date and time string patterns. Can you help?"
+  },
+  {
+   "picked": null,
+   "tokens": 1774,
+   "rounds": 3,
+   "ms": 6238.267000007909,
+   "answer": "lib.types:resolve_bases",
+   "query": "I need to figure out how to manage method lookup order in Python classes effectively."
+  },
+  {
+   "picked": null,
+   "tokens": 2141,
+   "rounds": 3,
+   "ms": 8363.915399997495,
+   "answer": "lib.stat:S_ISCHR",
+   "query": "I need to check if something belongs to a certain type of system resource. Any ideas?"
+  },
+  {
+   "picked": "lib.imghdr:what",
+   "tokens": 2874,
+   "rounds": 4,
+   "ms": 6206.152800004929,
+   "answer": "lib.imghdr:test_webp",
+   "query": "I need to check if a file is in that newer format for pictures. Any suggestions?"
+  },
+  {
+   "picked": "lib.dis:findlinestarts",
+   "tokens": 950,
+   "rounds": 2,
+   "ms": 3686.1896999762394,
+   "answer": "lib.inspect:getsourcelines",
+   "query": "I need a way to pull code snippets and their starting point from different parts of my program."
+  },
+  {
+   "picked": "lib.cgi:print_environ",
+   "tokens": 879,
+   "rounds": 2,
+   "ms": 2754.291200020816,
+   "answer": "lib.logging:debug",
+   "query": "Need a way to print info to the console, but not sure how to set it up if there's nothing already."
+  },
+  {
+   "picked": "lib.warnings:filterwarnings",
+   "tokens": 1972,
+   "rounds": 3,
+   "ms": 4846.372300002258,
+   "answer": "lib.warnings:filterwarnings",
+   "query": "I need to add a new warning rule but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.pdb:run",
+   "tokens": 978,
+   "rounds": 2,
+   "ms": 3442.1278000227176,
+   "answer": "lib.inspect:getgeneratorstate",
+   "query": "I want to check where my function is in its execution cycle. How can I do that?"
+  },
+  {
+   "picked": "lib.asyncio.tasks:create_task",
+   "tokens": 1544,
+   "rounds": 3,
+   "ms": 4627.76370003121,
+   "answer": "lib.asyncio.tasks:ensure_future",
+   "query": "I need a way to handle something that might run later without messing things up. Got any ideas?"
+  },
+  {
+   "picked": "lib.email.utils:parseaddr",
+   "tokens": 924,
+   "rounds": 2,
+   "ms": 3189.4112000009045,
+   "answer": "lib.ipaddress:ip_address",
+   "query": "I need help converting an address format, but I'm not sure how to handle different versions."
+  },
+  {
+   "picked": "lib.dataclasses:replace",
+   "tokens": 965,
+   "rounds": 2,
+   "ms": 3405.271499999799,
+   "answer": "lib.dataclasses:replace",
+   "query": "I need a way to update some attributes in an immutable class instance easily."
+  },
+  {
+   "picked": null,
+   "tokens": 2530,
+   "rounds": 4,
+   "ms": 5736.367600038648,
+   "answer": "lib.base64:urlsafe_b64decode",
+   "query": "I need help with a function to convert a specific encoded string format back to its original form."
+  },
+  {
+   "picked": null,
+   "tokens": 1892,
+   "rounds": 3,
+   "ms": 5915.241500013508,
+   "answer": "lib.base64:encode",
+   "query": "I need a way to transform some data for storage and retrieval, but I'm not sure how to start."
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 917,
+   "rounds": 2,
+   "ms": 3039.167799986899,
+   "answer": "lib.mimetypes:guess_type",
+   "query": "I need a function to determine the content format and compression from a URL."
+  },
+  {
+   "picked": null,
+   "tokens": 8060,
+   "rounds": 8,
+   "ms": 12540.630400006194,
+   "answer": "lib.email.utils:unquote",
+   "query": "Hey, I need help with cleaning up some text by eliminating certain characters. Any suggestions?"
+  },
+  {
+   "picked": "lib.dataclasses:dataclass",
+   "tokens": 1005,
+   "rounds": 2,
+   "ms": 3166.9787999708205,
+   "answer": "lib.email:message_from_file",
+   "query": "I need to handle some data and transform it using a specific structure but I'm not sure how."
+  },
+  {
+   "picked": "lib.asyncio.tasks:create_task",
+   "tokens": 1593,
+   "rounds": 3,
+   "ms": 4557.782200048678,
+   "answer": "lib.multiprocessing.spawn:get_preparation_data",
+   "query": "I'm trying to figure out how to set up a worker for my tasks. Any tips?"
+  },
+  {
+   "picked": "lib.cgi:parse_header",
+   "tokens": 883,
+   "rounds": 2,
+   "ms": 3121.249799965881,
+   "answer": "lib.mailcap:findmatch",
+   "query": "I need help figuring out how to select the right command for a specific content type."
+  },
+  {
+   "picked": "lib.logging.config:stopListening",
+   "tokens": 906,
+   "rounds": 2,
+   "ms": 2663.4336999850348,
+   "answer": "lib.logging.config:stopListening",
+   "query": "I need to disable the thing that's waiting for connections in my code. How do I do that?"
+  },
+  {
+   "picked": "lib.os:walk",
+   "tokens": 974,
+   "rounds": 2,
+   "ms": 3183.892300003208,
+   "answer": "lib.os:walk",
+   "query": "I need a way to list folders and files in a folder and its subfolders."
+  },
+  {
+   "picked": "lib.ast:walk",
+   "tokens": 916,
+   "rounds": 2,
+   "ms": 2892.6639999845065,
+   "answer": "lib.ast:walk",
+   "query": "Need a function to traverse a structure and get everything beneath a certain point without any particular sequence."
+  },
+  {
+   "picked": "lib.multiprocessing.util:is_exiting",
+   "tokens": 876,
+   "rounds": 2,
+   "ms": 3318.3139999746345,
+   "answer": "lib.multiprocessing.util:is_exiting",
+   "query": "Need a way to check if the app is closing soon. Any suggestions?"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 856,
+   "rounds": 2,
+   "ms": 2803.4282000153325,
+   "answer": "lib.stat:S_ISSOCK",
+   "query": "Need help checking if something is a network connection type."
+  },
+  {
+   "picked": null,
+   "tokens": 2208,
+   "rounds": 3,
+   "ms": 7887.344799994025,
+   "answer": "lib.traceback:walk_stack",
+   "query": "I need help navigating through call records in my code for debugging. Any tips?"
+  },
+  {
+   "picked": "lib.pickle:decode_long",
+   "tokens": 897,
+   "rounds": 2,
+   "ms": 3286.8045999784954,
+   "answer": "lib.pickletools:read_uint2",
+   "query": "I need a function to handle 2-byte binary data and convert it to an integer."
+  },
+  {
+   "picked": "lib.platform:python_build",
+   "tokens": 982,
+   "rounds": 2,
+   "ms": 4648.773399996571,
+   "answer": "lib.platform:version",
+   "query": "I need a way to find out what build I'm on, but I'm not sure how to do it."
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 8798,
+   "rounds": 8,
+   "ms": 11699.75810003234,
+   "answer": "lib.imghdr:test_tiff",
+   "query": "I need a way to check if a file is a specific format. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 2570,
+   "rounds": 4,
+   "ms": 7017.832800047472,
+   "answer": "lib.getopt:getopt",
+   "query": "I need help with parsing command line parameters in my program."
+  },
+  {
+   "picked": "lib.inspect:getfile",
+   "tokens": 889,
+   "rounds": 2,
+   "ms": 3179.777599987574,
+   "answer": "lib.inspect:getabsfile",
+   "query": "I need a way to find the unique origin of this item in my code. Any ideas?"
+  },
+  {
+   "picked": null,
+   "tokens": 1870,
+   "rounds": 3,
+   "ms": 4283.141800027806,
+   "answer": "lib.tarfile:copyfileobj",
+   "query": "I need to move a specific amount of data between two open file handles. How can I do that?"
+  },
+  {
+   "picked": null,
+   "tokens": 1889,
+   "rounds": 3,
+   "ms": 5940.40760002099,
+   "answer": "lib.inspect:getlineno",
+   "query": "I need to find where I'm at in my code while keeping things efficient. Any tips?"
+  },
+  {
+   "picked": null,
+   "tokens": 2220,
+   "rounds": 3,
+   "ms": 7694.884700002149,
+   "answer": "lib.locale:setlocale",
+   "query": "I need help adjusting regional settings for some functions, but I'm not sure how to do it."
+  },
+  {
+   "picked": null,
+   "tokens": 9211,
+   "rounds": 8,
+   "ms": 12217.843499965966,
+   "answer": "lib.dis:pretty_flags",
+   "query": "I need a way to display some settings clearly and nicely. Any suggestions?"
+  },
+  {
+   "picked": "lib.unittest.case:doModuleCleanups",
+   "tokens": 867,
+   "rounds": 2,
+   "ms": 2712.7695999806747,
+   "answer": "lib.unittest.case:addModuleCleanup",
+   "query": "I need a way to ensure things run after an init issue, but I'm unsure how to do it."
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 937,
+   "rounds": 2,
+   "ms": 3681.793900032062,
+   "answer": "lib.tty:cfmakecbreak",
+   "query": "I need to change terminal input behavior for immediate character processing without waiting for a newline."
+  },
+  {
+   "picked": null,
+   "tokens": 3869,
+   "rounds": 5,
+   "ms": 10325.031100015622,
+   "answer": "lib.multiprocessing.connection:address_type",
+   "query": "I need to figure out what kind of network options I can work with in my code."
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 951,
+   "rounds": 2,
+   "ms": 2993.431699986104,
+   "answer": "lib.re:split",
+   "query": "I need a way to break up a string based on a specific pattern and control the number of breaks."
+  },
+  {
+   "picked": "lib.typing:no_type_check",
+   "tokens": 884,
+   "rounds": 2,
+   "ms": 3614.8649000097066,
+   "answer": "lib.typing:Self",
+   "query": "Need a way to annotate methods that reference the current instance in a clean way."
+  },
+  {
+   "picked": "lib.os:makedirs",
+   "tokens": 1039,
+   "rounds": 2,
+   "ms": 4176.978399977088,
+   "answer": "lib.tempfile:gettempprefixb",
+   "query": "I need a way to create a unique folder for storing files but I'm not sure where to start."
+  },
+  {
+   "picked": "lib.ipaddress:get_mixed_type_key",
+   "tokens": 887,
+   "rounds": 2,
+   "ms": 2793.1140000000596,
+   "answer": "lib.ipaddress:get_mixed_type_key",
+   "query": "I need a way to compare different IP-related things for ordering."
+  },
+  {
+   "picked": "lib.typing:TypeAlias",
+   "tokens": 894,
+   "rounds": 2,
+   "ms": 3007.601200020872,
+   "answer": "lib.enum:global_str",
+   "query": "I want to use a type directly without the long prefix. Any easy way to do that?"
+  },
+  {
+   "picked": "lib.urllib.request:urlopen",
+   "tokens": 991,
+   "rounds": 2,
+   "ms": 3616.970599978231,
+   "answer": "lib.urllib.request:urlopen",
+   "query": "Need help with a function to send data to a server and handle timeouts."
+  },
+  {
+   "picked": "lib.pydoc:plainpager",
+   "tokens": 879,
+   "rounds": 2,
+   "ms": 2642.5427999929525,
+   "answer": "lib.logging:error",
+   "query": "I need to print a critical note, but it doesn't seem to show up anywhere. What's the fix?"
+  },
+  {
+   "picked": "lib.typing:NoReturn",
+   "tokens": 944,
+   "rounds": 2,
+   "ms": 4742.492799996398,
+   "answer": "lib.typing:Never",
+   "query": "I need a way to indicate a function should not be called or doesn't return anything."
+  },
+  {
+   "picked": "lib.inspect:isabstract",
+   "tokens": 886,
+   "rounds": 2,
+   "ms": 2802.4614000460133,
+   "answer": "lib.inspect:isabstract",
+   "query": "I need help checking if something is a special kind of blueprint in Python."
+  },
+  {
+   "picked": "lib.dis:code_info",
+   "tokens": 899,
+   "rounds": 2,
+   "ms": 2700.5375000298955,
+   "answer": "lib.inspect:getmodulename",
+   "query": "I need a way to find the identifier for a specific piece of code, or if it doesn't exist, nothing."
+  }
+ ]
+}

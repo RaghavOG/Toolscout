@@ -28,7 +28,9 @@
   vaguely worded requests found in the top 5 rose from 51.5% to 66% (68% with reranking), and plainly worded
   ones from 94.5% to 98.5%, in the benchmark.
 - `search_tools` returns each tool's parameters, so agents can call without `load_tool`.
-- The server sends instructions telling agents to use a tool rather than explain.
+- The server sends instructions telling agents to use a tool rather than explain. With a real agent at 1,000 tools,
+  plainly worded requests: right tool 61% -> 79%, answered in words instead 26 -> 11 of 100, 5.4 s -> 3.9 s.
+  Vaguely worded ones barely changed (24% -> 26%).
 - Optional numpy for faster vector search and less memory; tools and vectors cached in memory; tools embedded
   during `sync` and `allow`.
 
