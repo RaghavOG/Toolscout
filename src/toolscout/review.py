@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from toolscout import index, registry
+from toolscout import config, examples, index, registry
 from toolscout.effects import CHANGES, Project
 
 log = logging.getLogger(__name__)
@@ -65,17 +65,26 @@ def decide(root: Path, tool_id: str, action: str, seen: str) -> str:
 def page(root: Path, token: str, message: str = "") -> str:
     report = registry.sync(root)
     project, cards = Project(root), []
+    known = examples.known(root, registry.load(root))
     escape = html.escape
     for tool_id, entry in sorted(registry.load(root).items(), key=lambda item: (item[1]["status"] != "pending", item[0])):
         kinds = "".join(_badge(kind) for kind in entry.get("effects", [])) or '<span class="muted">no effects detected</span>'
         gate = "each call waits for approval" if entry["writes"] else "calls run without asking"
         parameters = ", ".join(entry["parameters"]["properties"]) or "none"
-        warning = "".join(f'<div class="pending">{escape(text)}</div>' for text in _warnings(entry))
+        notes = _warnings(entry)
+        if registry.dangerous(root, entry):
+            where = ("It is offered over HTTP because [approval] remote_dangerous names it."
+                     if tool_id in config.load(root)["approval"]["remote_dangerous"]
+                     else "It is offered to local connections only.")
+            notes.insert(0, f"Dangerous: every call waits for a person. {where}")
+        warning = "".join(f'<div class="pending">{escape(text)}</div>' for text in notes)
+        said = known.get(tool_id, [])
+        asked = f'<div class="muted">Found for requests like: {escape("; ".join(said))}</div>' if said else ""
         cards.append(f"""<article>
 <h2><code>{escape(tool_id)}</code> <span class="badge {escape(entry['status'])}">{escape(entry['status'])}</span></h2>
 <pre>{escape(entry['description'] or 'No description.')}</pre>
 <div>{kinds}</div><div class="muted">Parameters: {escape(parameters)}. If approved, {gate}.</div>
-<div class="muted">{escape(_who_may_call(entry))}</div>{warning}
+<div class="muted">{escape(_who_may_call(entry))}</div>{warning}{asked}
 <details><summary>Call tree</summary>{_tree(project.tree(entry['file'], entry['function']))}</details>
 <form method="post" action="/?token={escape(token)}">
 <input type="hidden" name="token" value="{escape(token)}"><input type="hidden" name="id" value="{escape(tool_id)}">
@@ -92,9 +101,9 @@ def page(root: Path, token: str, message: str = "") -> str:
 
 def _who_may_call(entry: dict) -> str:
     if entry.get("roles"):
-        text = f"Only signed callers with one of these roles: {', '.join(entry['roles'])}."
+        text = f"Only identified callers with one of these roles: {', '.join(entry['roles'])}."
     elif entry.get("caller"):
-        text = "Only signed callers."
+        text = "Only identified callers."
     else:
         text = "Anyone who can connect may call it."
     return text + (f" The server fills in '{entry['caller']}'." if entry.get("caller") else "")

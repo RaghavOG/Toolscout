@@ -454,4 +454,4 @@ def test_the_review_page_shows_who_may_call_and_warns(tmp_path):
     registry.sync(tmp_path)
     page = review.page(tmp_path, "t")
     assert page.count("does not ask who is calling") == 1
-    assert "Only signed callers with one of these roles: member." in page
+    assert "Only identified callers with one of these roles: member." in page

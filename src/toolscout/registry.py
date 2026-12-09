@@ -37,13 +37,16 @@ def sync(root: Path, check: bool = False) -> dict:
     found, problems = scan(root, settings["scan"]["exclude"])
     needs_approval = set(settings["approval"]["effects"])
     trusted = set(settings["approval"]["trusted"])
+    dangerous_effects = set(settings["approval"]["dangerous"])
     project = Project(root)
     for tool_id, entry in found.items():
         entry["effects"] = project.kinds(entry["file"], entry["function"])
         # Detected changes need approval even without writes=True, unless you list the tool as
         # trusted. A writes=True label always counts.
         detected = tool_id not in trusted and bool(needs_approval & set(entry["effects"]))
-        entry["writes"] = entry["writes"] or detected
+        # A dangerous tool always waits for a person, even one listed as trusted.
+        risky = bool(entry.get("dangerous")) or bool(dangerous_effects & set(entry["effects"]))
+        entry["writes"] = entry["writes"] or detected or risky
     report = {"new": [], "changed": [], "described": [], "removed": [], "disabled": [],
               "problems": [f"{where}: {why}" for where, why in problems.items()]}
     tools = {}
@@ -112,10 +115,21 @@ def may_use(entry: dict, caller) -> bool:
     return not roles or bool(set(roles) & set(caller.roles))
 
 
-def usable(root: Path, tool_id: str, caller) -> dict:
+def dangerous(root: Path, entry: dict) -> bool:
+    """Marked @tool(dangerous=True), or does something listed in [approval] dangerous."""
+    return bool(entry.get("dangerous")) or bool(
+        set(entry.get("effects", [])) & set(config.load(root)["approval"]["dangerous"]))
+
+
+def reachable(root: Path, tool_id: str, entry: dict, remote: bool) -> bool:
+    """Dangerous tools are not offered over HTTP unless [approval] remote_dangerous names them."""
+    return not remote or tool_id in config.load(root)["approval"]["remote_dangerous"] or not dangerous(root, entry)
+
+
+def usable(root: Path, tool_id: str, caller, remote: bool = False) -> dict:
     """approved(), for one caller. A tool they may not use looks the same as one that does not exist."""
     entry = load(root).get(tool_id)
-    if entry is not None and not may_use(entry, caller):
+    if entry is not None and not (may_use(entry, caller) and reachable(root, tool_id, entry, remote)):
         raise ToolError(f"Tool not available: {tool_id}")
     return approved(root, tool_id)
 

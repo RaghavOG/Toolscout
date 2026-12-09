@@ -30,7 +30,7 @@ from contextlib import closing
 from itertools import islice
 from pathlib import Path
 
-from toolscout import config, embeddings, registry, rerank
+from toolscout import config, embeddings, examples, registry, rerank
 
 log = logging.getLogger(__name__)
 
@@ -43,8 +43,8 @@ THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
 class _Catalog:
     """The approved tools as of one version of the tool list file."""
 
-    def __init__(self, stamp: tuple, tools: dict):
-        self.stamp, self.tools = stamp, tools
+    def __init__(self, stamp: tuple, tools: dict, root: Path | None = None):
+        self.stamp, self.tools, self.root = stamp, tools, root
         self.texts = {i: _text(i, t) for i, t in tools.items()}
         self.model, self.vectors = None, None
         self.failed, self.retry_at = None, 0.0  # the model that last failed, and when to try it again
@@ -56,7 +56,7 @@ class _Catalog:
             if self.words is None:
                 self.words = sqlite3.connect(":memory:", check_same_thread=False)
                 weakref.finalize(self, self.words.close)
-                _refresh_keywords(self.words, self.tools)
+                _refresh_keywords(self.words, self.tools, self.examples())
             return _keyword_ranking(self.words, query, allowed)
 
     def load_vectors(self, root: Path, model: str, embed) -> tuple:
@@ -68,13 +68,25 @@ class _Catalog:
                 raise embeddings.EmbeddingError("the tools could not be embedded a moment ago")
             try:
                 with closing(sqlite3.connect(config.directory(root) / "index.db")) as db:
-                    embedded = _store_vectors(db, self.tools, model, embed)
+                    embedded = _store_vectors(db, self.tools, model, embed, self.examples())
                     self.vectors = _load_vectors(db, model, self.tools)
             except embeddings.EmbeddingError:
                 self.failed, self.retry_at = model, time.monotonic() + RETRY_SECONDS
                 raise
             self.model = model
             return self.vectors, embedded
+
+    def examples(self) -> dict:
+        return examples.known(self.root, self.tools) if self.root is not None else {}
+
+    def forget(self) -> None:
+        """Build the vectors and keywords again on the next search: the examples changed."""
+        with self.vector_lock:
+            self.model = self.vectors = None
+        with self.word_lock:
+            if self.words is not None:
+                self.words.close()
+            self.words = None
 
 
 _catalogs: dict[Path, _Catalog] = {}
@@ -84,17 +96,33 @@ _query_lock = threading.Lock()
 
 
 class _Matrix:
-    """All the vectors as one numpy block."""
+    """All the vectors as one numpy block. A tool's first row is its description; any others are its examples."""
 
     def __init__(self, numpy, rows: list[tuple[str, bytes]]):
-        rows = sorted(rows)  # equal scores then come out in id order, as with lists
+        # Equal scores then come out in id order, as with lists. Stable, so each tool's description stays first.
+        rows = sorted(rows, key=lambda row: row[0])
         self.numpy = numpy
-        self.ids = [tool_id for tool_id, _ in rows]
+        row_ids = [tool_id for tool_id, _ in rows]
+        self.ids = list(dict.fromkeys(row_ids))
+        # Where each tool's rows start, or None when every tool has one row.
+        self.starts = None if len(self.ids) == len(row_ids) else numpy.array(
+            [i for i, tool_id in enumerate(row_ids) if i == 0 or row_ids[i - 1] != tool_id])
         self.block = numpy.frombuffer(b"".join(blob for _, blob in rows), dtype=numpy.float32).reshape(len(rows), -1)
+
+    def _per_tool(self, scores):
+        """The average of the description's score and the best example's, or the description's alone."""
+        np = self.numpy
+        described = scores[self.starts]
+        others = scores.copy()
+        others[self.starts] = -np.inf
+        best_example = np.maximum.reduceat(others, self.starts)
+        return np.where(np.isfinite(best_example), (described + best_example) / 2, described)
 
     def nearest(self, wanted: list[float], allowed: set | None = None) -> list[str]:
         # einsum, not @: with @ two identical vectors can score differently in the last digit.
         scores = self.numpy.einsum("ij,j->i", self.block, self.numpy.asarray(wanted, dtype=self.numpy.float32))
+        if self.starts is not None:
+            scores = self._per_tool(scores)
         order = self.numpy.argsort(-scores, kind="stable")
         if allowed is None:
             return [self.ids[i] for i in order[:50]]
@@ -131,8 +159,11 @@ def use_one_thread(root: Path) -> None:
         del os.environ["OPENBLAS_NUM_THREADS"]  # tools run by the server keep their usual threads
 
 
-def search(root: Path, query: str, limit: int = 0, allow=None) -> list[dict]:
-    """allow(tool entry) says which tools this caller may see. Left out, all approved tools."""
+def search(root: Path, query: str, limit: int = 0, allow=None, parameters: bool = False) -> list[dict]:
+    """allow(tool entry) says which tools this caller may see. Left out, all approved tools.
+
+    parameters=True adds each tool's parameters, so an agent can call it without loading it first.
+    """
     settings = config.load(root)["search"]
     limit = max(1, min(limit or settings["limit"], settings["max_limit"]))
     catalog = _catalog(root)
@@ -152,8 +183,15 @@ def search(root: Path, query: str, limit: int = 0, allow=None) -> list[dict]:
         ranking = rerank.apply(root, query, ranking, catalog.tools)
     except rerank.RerankError as error:
         log.warning("keeping the original order: %s", error)
-    return [{"id": i, "description": catalog.tools[i]["description"].split("\n")[0]}
-            for i in ranking[:limit]]
+    found = [{"id": i, "description": catalog.tools[i]["description"].split("\n")[0]} for i in ranking[:limit]]
+    if parameters:
+        for match in found:
+            entry = catalog.tools[match["id"]]
+            match["parameters"] = entry["parameters"]["properties"]
+            match["required"] = entry["parameters"]["required"]
+            if entry["writes"]:
+                match["needs_approval"] = True
+    return found
 
 
 def prepare(root: Path) -> int:
@@ -161,6 +199,8 @@ def prepare(root: Path) -> int:
     catalog = _catalog(root)
     if config.load(root)["search"]["provider"] != "builtin" or not catalog.tools:
         return 0
+    if examples.generate(root, catalog.tools):
+        catalog.forget()
     provider = embeddings.configured(root)
     if provider is None:
         catalog.keyword_ranking("")
@@ -187,8 +227,9 @@ def _catalog(root: Path) -> _Catalog:
         stamp = _stamp(root)
         catalog = _catalogs.get(key)
         if catalog is None or catalog.stamp != stamp:
-            tools = {i: t for i, t in registry.load(root).items() if t["status"] == "approved"}
-            catalog = _catalogs[key] = _Catalog(stamp, tools)
+            # Each entry carries its id, so a search filter can tell tools apart by name.
+            tools = {i: {**t, "id": i} for i, t in registry.load(root).items() if t["status"] == "approved"}
+            catalog = _catalogs[key] = _Catalog(stamp, tools, root)
         return catalog
 
 
@@ -250,10 +291,11 @@ def _text(tool_id: str, entry: dict) -> str:
     return f"{words}\n{entry['description']}\n{parameters}"
 
 
-def _refresh_keywords(db, tools: dict) -> None:
+def _refresh_keywords(db, tools: dict, extra: dict | None = None) -> None:
     db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(id UNINDEXED, text, tokenize='porter unicode61')")
     stored = dict(db.execute("SELECT id, text FROM words"))
-    wanted = {i: _text(i, t) for i, t in tools.items()}
+    extra = extra or {}
+    wanted = {i: "\n".join([_text(i, t), *extra.get(i, [])]) for i, t in tools.items()}
     stale = [(i,) for i in stored if stored[i] != wanted.get(i)]
     db.executemany("DELETE FROM words WHERE id = ?", stale)
     db.executemany("INSERT INTO words VALUES (?, ?)",
@@ -269,24 +311,29 @@ def _keyword_ranking(db, query: str, allowed: set | None = None) -> list[str]:
     return list(islice((row[0] for row in rows if allowed is None or row[0] in allowed), 50))
 
 
-def _store_vectors(db, tools: dict, model: str, embed) -> int:
-    """Embed the tools that are new or reworded since the last time. Returns how many."""
-    db.execute("CREATE TABLE IF NOT EXISTS vectors (id TEXT, model TEXT, hash TEXT, vector BLOB, PRIMARY KEY (id, model))")
-    stored = dict(db.execute("SELECT id, hash FROM vectors WHERE model = ?", (model,)))
-    texts = {i: _text(i, t) for i, t in tools.items()}
-    hashes = {i: hashlib.sha256(text.encode()).hexdigest() for i, text in texts.items()}
+def _store_vectors(db, tools: dict, model: str, embed, extra: dict | None = None) -> int:
+    """Embed the tools that are new, reworded or have new examples since the last time. Returns how many tools."""
+    db.execute("CREATE TABLE IF NOT EXISTS tool_vectors (id TEXT, model TEXT, n INTEGER, hash TEXT, vector BLOB, "
+               "PRIMARY KEY (id, model, n))")
+    stored = dict(db.execute("SELECT id, hash FROM tool_vectors WHERE model = ? AND n = 0", (model,)))
+    extra = extra or {}
+    texts = {i: [_text(i, t), *extra.get(i, [])] for i, t in tools.items()}
+    hashes = {i: hashlib.sha256("\x00".join(found).encode()).hexdigest() for i, found in texts.items()}
     todo = [i for i in tools if stored.get(i) != hashes[i]]
+    flat = [(i, n, text) for i in todo for n, text in enumerate(texts[i])]
     # Ask the model before writing, so the file is not locked while we wait.
-    fresh = list(zip(todo, embed([texts[i] for i in todo]), strict=True)) if todo else []
-    db.executemany("DELETE FROM vectors WHERE id = ?", [(i,) for i in stored if i not in tools])
-    db.executemany("INSERT OR REPLACE INTO vectors VALUES (?, ?, ?, ?)",
-                   [(tool_id, model, hashes[tool_id], _pack(vector)) for tool_id, vector in fresh])
+    vectors = embed([text for _, _, text in flat]) if flat else []
+    if len(vectors) != len(flat):
+        raise embeddings.EmbeddingError(f"asked for {len(flat)} vectors, got {len(vectors)}")
+    db.executemany("DELETE FROM tool_vectors WHERE id = ?", [(i,) for i in stored if i not in tools or i in todo])
+    db.executemany("INSERT OR REPLACE INTO tool_vectors VALUES (?, ?, ?, ?, ?)",
+                   [(i, model, n, hashes[i], _pack(vector)) for (i, n, _), vector in zip(flat, vectors, strict=True)])
     db.commit()
     return len(todo)
 
 
 def _load_vectors(db, model: str, tools: dict) -> "_Matrix | list[tuple[str, list[float]]]":
-    rows = [row for row in db.execute("SELECT id, vector FROM vectors WHERE model = ?", (model,))
+    rows = [row for row in db.execute("SELECT id, vector FROM tool_vectors WHERE model = ? ORDER BY id, n", (model,))
             if row[0] in tools]
     numpy = _numpy()
     # One block needs every vector to be the same length.
@@ -299,8 +346,18 @@ def _load_vectors(db, model: str, tools: dict) -> "_Matrix | list[tuple[str, lis
 def _nearest(vectors: "_Matrix | list", wanted: list[float], allowed: set | None = None) -> list[str]:
     if isinstance(vectors, _Matrix):
         return vectors.nearest(wanted, allowed)
-    scores = {tool_id: math.sumprod(wanted, vector) for tool_id, vector in vectors
-              if allowed is None or tool_id in allowed}
+    described: dict[str, float] = {}
+    best_example: dict[str, float] = {}
+    for tool_id, vector in vectors:  # each tool's description first, then its examples
+        if allowed is None or tool_id in allowed:
+            score = math.sumprod(wanted, vector)
+            if tool_id not in described:
+                described[tool_id] = score
+            elif score > best_example.get(tool_id, -math.inf):
+                best_example[tool_id] = score
+    # Averaged, not the best of the two: on the benchmark this helped both vague and plainly worded requests,
+    # while taking the best made plain ones worse (benchmarks/results_v8_vague.md).
+    scores = {i: (s + best_example[i]) / 2 if i in best_example else s for i, s in described.items()}
     return sorted(scores, key=lambda i: (-scores[i], i))[:50]
 
 

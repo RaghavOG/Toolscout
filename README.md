@@ -1,12 +1,34 @@
-# ToolScout (0.1, early release)
+# ToolScout
 
 Turn approved Python functions into agent tools, found by search over one MCP server.
 
-- [Set up in your project](docs/SETUP.md)
-- [Every command](docs/COMMANDS.md)
-- [Users, roles and private results](docs/ACCESS.md)
-- [Limits and your own checks](docs/LIMITS.md)
-- [Settings: your own models, search, database, approval rules, server](docs/CONFIGURATION.md)
+An agent given hundreds of tools gets slower, costlier and more confused, and the OpenAI API refuses more than 128.
+ToolScout gives the agent four tools instead: **search, load, call, check a call**. Behind them can be any number
+of your own functions, each one approved by a person, run in its own process, and held for approval when it
+changes data.
+
+```python
+from toolscout import Caller, tool
+
+@tool
+def get_order(order_id: str) -> dict:
+    """Look up one order by its id."""
+
+@tool(writes=True, roles=["support"], examples=["customer was charged twice"])
+def refund_order(order_id: str, caller: Caller) -> dict:
+    """Refund a paid order."""
+```
+
+## How to explain it
+
+"Agents break down when you hand them hundreds of tools. ToolScout reads your Python code without running it,
+lets you approve which functions agents may use, and gives the agent a search tool to find the right one when it
+needs it. Anything that changes data waits for a human, and your app's own login decides who may do what."
+
+Measured with `gpt-4o-mini` on real function descriptions ([details](benchmarks/)): at 100 tools, 84% fewer
+tokens per task than loading every tool (1,219 against 7,839), and the right tool picked 89% of the time against
+76%. At 1,000 tools, with example requests on, the right tool is in the top 5 search results for 98.5% of plainly
+worded requests and 66% of vaguely worded ones ([search](docs/SEARCH.md)).
 
 ## Try it (PowerShell, from this folder)
 
@@ -17,24 +39,50 @@ Turn approved Python functions into agent tools, found by search over one MCP se
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Vector search (optional)
+## Documentation
 
-Create `toolscout.toml` in the project folder with one of:
+| Guide | For |
+|---|---|
+| [Set up in your project](docs/SETUP.md) | Install, mark functions, approve, connect an agent |
+| [Who may connect, and what they may do](docs/ACCESS.md) | Your own login, API keys, signed tokens, roles, dangerous tools, who approves |
+| [Limits and your own checks](docs/LIMITS.md) | Rate, size and concurrency limits, per-caller limits, middleware |
+| [Search](docs/SEARCH.md) | How tools are found, example requests, reranking, measured accuracy |
+| [Configuration](docs/CONFIGURATION.md) | Every setting in `toolscout.toml`, and what can be given in code |
+| [Commands](docs/COMMANDS.md) | Every command |
+| [Going to production](docs/PRODUCTION.md) | Checklist: HTTPS, secrets, processes, monitoring, CI |
+| [How it works inside](docs/ARCHITECTURE.md) | The request pipeline and what each file does |
+| [Security model](SECURITY.md) | What it protects against, and what it does not |
+| [Releasing](docs/RELEASING.md) | Building and publishing |
 
-```toml
-embeddings = "openai"   # sends tool names, descriptions, parameter names and queries to OpenAI
-embeddings = "local"    # needs: pip install "toolscout[local]", downloads a model on first use
+## Three ways to serve it
+
+```python
+# 1. Inside your FastAPI or Starlette app, with your own login
+import toolscout
+toolscout.mount(app, root=".", path="/mcp", authenticate=my_login)
+
+# 2. On a FastMCP server you already have
+toolscout.register(mcp, root=".", prefix="shop_")
 ```
 
-Add `rerank = "openai"` to let `gpt-4o-mini` reorder the top 20. It is much more accurate and much slower
-(about 1.6 s per search in our test, against 0.4 s), costs a model call per search, and sends the query,
-tool ids and first description lines to OpenAI.
+```powershell
+# 3. On its own: stdio for a local agent, or HTTP
+.\.venv\Scripts\python.exe -m toolscout.cli mcp
+.\.venv\Scripts\python.exe -m toolscout.cli mcp --transport http
+```
 
-For OpenAI, put `OPENAI_API_KEY=...` in `.env` yourself. Without vectors, search uses keywords only.
+Clients of a mounted route connect to `http://host:port/mcp/` (with the trailing slash).
 
-With vectors on, approved tools are embedded when you run `allow` or `sync`, then kept in memory
-([caching](docs/CONFIGURATION.md#caching), [measurements](benchmarks/results_v5_caching.md)).
-With many tools, also install `"toolscout[fast]"` ([faster vector search](docs/CONFIGURATION.md#faster-vector-search-numpy-optional)).
+## What you choose, and what is built in
+
+| | Built in | Or your own |
+|---|---|---|
+| Who is calling | No login, one shared token, signed tokens (JWT), API keys, a gateway header | `authenticate(request)` function |
+| Who may use a tool | `@tool(roles=[...])` | Checks inside the tool using `Caller` |
+| Limits | Per minute, per day, at once, request size | Per-caller limits, shared counting (e.g. Redis) |
+| Extra checks | | Middleware around every request |
+| Search | Keywords, local or OpenAI embeddings, model rerank, example requests | Your embeddings, reranker, search engine or vector database |
+| Calls and audit log | SQLite | Your own store (e.g. Postgres) |
 
 ## What happens when code changes (run `sync`)
 
@@ -42,94 +90,36 @@ With many tools, also install `"toolscout[fast]"` ([faster vector search](docs/C
 |---|---|
 | Comments, layout | Nothing |
 | Description only | Approval kept, re-indexed |
-| Code, parameters, or an imported project file | Back to review |
+| Code, parameters, settings, or an imported project file | Back to review |
 | Deleted or renamed | Removed |
 | File cannot be parsed | Kept but disabled |
 
 `sync --check` writes nothing and fails if the list is out of date (for CI).
 
-## Serve it from your FastAPI app
-
-```python
-import toolscout
-from fastapi import FastAPI
-
-app = FastAPI()
-toolscout.mount(app, root=".", path="/mcp")   # needs TOOLSCOUT_TOKEN (24+ characters)
-```
-
-Clients connect to `http://host:port/mcp/` (with the trailing slash) and send `Authorization: Bearer <token>`.
-That one token is shared by everyone. To give each user their own, with roles, see [access](docs/ACCESS.md).
-The route is [limited](docs/LIMITS.md) to 60 requests a minute per user unless you change it.
-Tools still run in a separate process, so they do not share the app's in-memory objects.
-
 ## Tools that change data
 
 ```powershell
 .\.venv\Scripts\python.exe -m toolscout.cli --root <project> pending
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> approve <call_id>
+.\.venv\Scripts\python.exe -m toolscout.cli --root <project> approve <call_id> --by <your name>
 .\.venv\Scripts\python.exe -m toolscout.cli --root <project> log
 ```
 
-Read [SECURITY.md](SECURITY.md) before using it on anything real.
-
-## Find candidates and see what they touch
-
-```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> scan
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> show module:function
-```
-
-`scan` and `show` read source code only. A tool with a detected change (database or file write, delete,
-process, network write, shared state, `eval`) waits for approval even without `writes=True`.
-
-The analysis errs towards false alarms: methods are matched by name across the project, and SQL that is
-not a plain string counts as a write. It can still miss effects inside installed libraries. List a false
-alarm under `[approval] trusted`.
-
-## Review page
-
-```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> review
-```
-
-Opens a page on your own machine listing each tool, what it was detected to touch and its call tree, with
-Approve and Block buttons. If the code changed after the page loaded, approval is refused. The link holds a
-secret that changes on every start. Pending tool *calls* are still approved with `approve <call_id>`.
-
-## How a call flows
-
-| File | Job |
-|---|---|
-| `config.py` | Reads and checks `toolscout.toml` |
-| `sdk.py` | `@tool` labels a function |
-| `scanner.py` | Reads source code (without running it) and builds each parameter schema |
-| `registry.py` | `toolscout.tools.json`: approval and change detection |
-| `index.py` | Vector search when switched on, BM25 keywords otherwise |
-| `effects.py` | Call tree and detected effects |
-| `rerank.py` | Optional model reordering of the top 20 |
-| `review.py` | Local page to approve or block tools |
-| `embeddings.py` | Local or OpenAI embeddings, off by default |
-| `server.py` | MCP server with `search_tools`, `load_tool`, `call_tool`, `get_call` |
-| `state.py` | Pending write calls, the audit log and revoked tokens |
-| `auth.py` | Signed tokens: who is calling |
-| `limits.py` | How often each caller may ask, and how many calls run at once |
-| `middleware.py` | Your own checks around every request |
-| `web.py` | `mount()` for FastAPI and Starlette |
-| `runner.py` | Checks approval, code hash and arguments |
-| `worker.py` | Runs the function in a separate process |
+A tool with a detected change (database or file write, delete, process, network write, shared state, `eval`) waits
+for approval even without `writes=True`. The detection reads source code only and errs towards false alarms; list
+a false alarm under `[approval] trusted`. `scan` lists functions that could become tools, and `show` prints one's
+call tree with what it touches.
 
 ## Limits today
 
-- Search quality depends on the settings: see `benchmarks/results_v3.md`. Adding example requests to docstrings helps.
-- Change detection follows static imports of project files. Dynamic imports, data files and installed libraries are not tracked.
-- Write detection is a heuristic, not proof.
-- Class methods cannot be tools; wrap them in a top-level function.
-- Only top-level functions with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.
+- Change detection follows static imports of project files. Dynamic imports, data files and installed libraries
+  are not tracked. Write detection is a heuristic, not proof.
+- Only top-level functions, with `str`, `int`, `float`, `bool`, `list`, `dict` (optionally `| None`) parameters.
+  Wrap class methods in a top-level function.
+- Tools are not sandboxed, and no independent security review has been done.
 
 ## Test on Linux
 
-`docker build -f Dockerfile.test .` runs the tests and installs the built package. Releasing: [docs/RELEASING.md](docs/RELEASING.md).
+`docker build -f Dockerfile.test .` runs the tests and installs the built package.
 
 ## Licence
 

@@ -77,8 +77,9 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
                 "dependencies": dependencies,
             }
             # Added only when used, so lists written by earlier versions do not all read as changed.
-            if marker["roles"]:
-                tools[tool_id]["roles"] = marker["roles"]
+            for setting in ("roles", "dangerous", "examples"):
+                if marker[setting]:
+                    tools[tool_id][setting] = marker[setting]
             if caller:
                 tools[tool_id]["caller"] = caller
     return tools, problems
@@ -145,22 +146,25 @@ def _marker(node, names: set[str]) -> dict | None:
         return None
     if len(found) > 1:
         return {"error": "use @tool only once on a function"}
-    writes, roles = False, []
+    marker = {"writes": False, "roles": [], "dangerous": False, "examples": []}
     if call := found[0]:
         # A misspelt or hidden setting must not leave a tool open to everyone.
-        if call.args or any(keyword.arg not in ("writes", "roles") for keyword in call.keywords):
-            return {"error": "@tool takes only writes=... and roles=[...], written out by name"}
+        if call.args or any(keyword.arg not in marker for keyword in call.keywords):
+            return {"error": "@tool takes only writes=, roles=, dangerous= and examples=, written out by name"}
         for keyword in call.keywords:
-            if keyword.arg == "writes":
-                # Anything other than a literal False counts as a write.
-                writes = not (isinstance(keyword.value, ast.Constant) and keyword.value.value is False)
-            else:
-                items = keyword.value.elts if isinstance(keyword.value, (ast.List, ast.Tuple)) else []
-                if not items or not all(isinstance(i, ast.Constant) and isinstance(i.value, str) and i.value
-                                        for i in items):
-                    return {"error": 'roles must be written as a list of names, for example roles=["admin"]'}
-                roles = sorted({item.value for item in items})
-    return {"writes": writes, "roles": roles}
+            value = keyword.value
+            if keyword.arg in ("writes", "dangerous"):
+                # Anything other than a literal False counts as yes.
+                marker[keyword.arg] = not (isinstance(value, ast.Constant) and value.value is False)
+                continue
+            items = value.elts if isinstance(value, (ast.List, ast.Tuple)) else []
+            if not items or not all(isinstance(i, ast.Constant) and isinstance(i.value, str) and i.value.strip()
+                                    for i in items):
+                return {"error": f'{keyword.arg} must be written as a list of text, for example '
+                                 f'{keyword.arg}=["{"admin" if keyword.arg == "roles" else "refund my last order"}"]'}
+            texts = [item.value.strip() for item in items]
+            marker[keyword.arg] = sorted(set(texts)) if keyword.arg == "roles" else list(dict.fromkeys(texts))[:20]
+    return marker
 
 
 def _schema(node, caller_names: set[str]) -> tuple[dict, str]:

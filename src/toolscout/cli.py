@@ -1,5 +1,5 @@
 """Command line: init, config, sync, list, allow, block, search, scan, show, review, pending, approve, deny, log,
-token, mcp."""
+check, token, mcp."""
 
 import argparse
 import os
@@ -29,7 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     page.add_argument("--no-browser", action="store_true")
     commands.add_parser("pending", help="show write calls waiting for approval")
     for name in ("approve", "deny"):
-        commands.add_parser(name, help=f"{name} one waiting call").add_argument("call_id")
+        decision = commands.add_parser(name, help=f"{name} one waiting call")
+        decision.add_argument("call_id")
+        decision.add_argument("--by", default="", help="who is deciding (required with approver_must_differ)")
+    commands.add_parser("check", help="list what to fix before going to production")
     commands.add_parser("log", help="show recent activity")
     token = commands.add_parser("token", help="signed tokens for individual users").add_subparsers(
         dest="action", required=True)
@@ -70,6 +73,7 @@ def main(argv: list[str] | None = None) -> int:
             for tool_id, entry in registry.load(root).items():
                 kinds = ", ".join(entry.get("effects", []))
                 access = f"  roles: {', '.join(entry['roles'])}" if entry.get("roles") else ""
+                access += "  DANGEROUS" if registry.dangerous(root, entry) else ""
                 access += "  receives caller" if entry.get("caller") else ""
                 print(f"{entry['status']:<9} {'writes' if entry['writes'] else 'reads ':<6} {tool_id}  {kinds}{access}")
         elif args.command in ("allow", "block"):
@@ -108,15 +112,23 @@ def main(argv: list[str] | None = None) -> int:
                 by = f"  asked by {asked_by['user_id']}" if asked_by else ""
                 print(f"{call['id']}  {call['tool_id']}  {call['arguments']}{by}")
         elif args.command == "approve":
-            print(runner.approve(root, args.call_id))
+            print(runner.approve(root, args.call_id, args.by))
         elif args.command == "deny":
-            runner.deny(root, args.call_id)
+            runner.deny(root, args.call_id, args.by)
             print(f"denied: {args.call_id}")
         elif args.command == "log":
             for row in state.history(root):
                 when = datetime.fromtimestamp(row["at"]).isoformat(sep=" ", timespec="seconds")
                 line = f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}  {row.get('user') or ''}"
                 print(line.rstrip())
+        elif args.command == "check":
+            from toolscout import readiness
+
+            found = readiness.check(root)
+            for level, message in found:
+                print(f"{level:<7} {message}")
+            print("no problems found" if not found else f"{len(found)} item(s)")
+            return 1 if any(level == "problem" for level, _ in found) else 0
         elif args.command == "token":
             _token(root, args)
         else:
@@ -177,7 +189,7 @@ def _show_config(root: Path) -> None:
     env_file = root / ".env"
     local = config.read_env_file(env_file) if env_file.is_file() else {}
     print()
-    for section in ("embeddings", "rerank"):
+    for section in ("embeddings", "rerank", "examples"):
         name = config.key_variable(settings[section])
         if settings[section]["provider"] == "openai" and name:
             print(f"{section}: {name} is {'set' if os.environ.get(name) or local.get(name) else 'NOT set'}")

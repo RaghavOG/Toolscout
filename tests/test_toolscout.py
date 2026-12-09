@@ -52,7 +52,7 @@ def test_write_waits_for_approval_and_runs_once(project):
     with pytest.raises(ToolError, match="No pending call"):
         runner.approve(project, call_id)
     events = [row["event"] for row in state.history(project)]
-    assert events == ["succeeded", "started", "requested"]
+    assert events == ["succeeded", "started", "approved", "requested"]
 
 
 def test_denied_expired_or_changed_writes_never_run(project, monkeypatch):

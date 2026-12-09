@@ -15,15 +15,16 @@ from toolscout.sdk import Caller
 PRIVATE_VARIABLES = {"TOOLSCOUT_TOKEN", "TOOLSCOUT_SECRET"}
 
 
-def call(root: Path, tool_id: str, arguments: dict, who: auth.Identity | None = None) -> dict:
-    """Run a read now, or queue a write for approval."""
+def call(root: Path, tool_id: str, arguments: dict, who: auth.Identity | None = None, remote: bool = False) -> dict:
+    """Run a read now, or queue a write for approval. remote: the request came over HTTP."""
     caller = who.caller if who else None
     user = caller.user_id if caller else ""
     try:
-        entry = registry.usable(root, tool_id, caller)
+        entry = registry.usable(root, tool_id, caller, remote)
     except ToolError:
         listed = registry.load(root).get(tool_id)
-        if listed is not None and not registry.may_use(listed, caller):
+        if listed is not None and not (registry.may_use(listed, caller)
+                                       and registry.reachable(root, tool_id, listed, remote)):
             state.audit(root, "refused", tool_id, user=user)
         raise
     registry.check_arguments(entry["parameters"], arguments)
@@ -36,13 +37,25 @@ def call(root: Path, tool_id: str, arguments: dict, who: auth.Identity | None = 
     return {"status": "done", "result": _execute(root, tool_id, entry, arguments, caller=caller)}
 
 
-def approve(root: Path, call_id: str):
-    """Run one pending write. Only the command line calls this, never MCP."""
+def approve(root: Path, call_id: str, by: str = ""):
+    """Run one pending write. Only the command line calls this, never MCP.
+
+    by: who is approving. With [approval] approver_must_differ it is required, and it cannot be the
+    person who asked for the call.
+    """
     waiting = state.get(root, call_id)
-    if waiting is None or not state.claim(root, call_id, "running"):
+    if waiting is None:
+        raise ToolError(f"No pending call: {call_id} (unknown, expired or already handled)")
+    asked_by = state.owner(waiting)
+    if config.load(root)["approval"]["approver_must_differ"]:
+        if not by.strip():
+            raise ToolError("Say who is approving: toolscout approve <call_id> --by <your name>")
+        if asked_by and by.strip() == asked_by["user_id"]:
+            raise ToolError("The person who asked for a call cannot approve it.")
+    if not state.claim(root, call_id, "running"):
         raise ToolError(f"No pending call: {call_id} (unknown, expired or already handled)")
     tool_id = waiting["tool_id"]
-    asked_by = state.owner(waiting)
+    state.audit(root, "approved", tool_id, call_id, by.strip())
     caller = Caller(asked_by["user_id"], tuple(asked_by["roles"])) if asked_by else None
     try:
         if asked_by and auth.is_revoked(root, asked_by["token_id"], asked_by["user_id"], asked_by["issued"]):
@@ -58,11 +71,11 @@ def approve(root: Path, call_id: str):
     return result
 
 
-def deny(root: Path, call_id: str) -> None:
+def deny(root: Path, call_id: str, by: str = "") -> None:
     waiting = state.get(root, call_id)
     if waiting is None or not state.claim(root, call_id, "denied"):
         raise ToolError(f"No pending call: {call_id}")
-    state.audit(root, "denied", waiting["tool_id"], call_id, (state.owner(waiting) or {}).get("user_id", ""))
+    state.audit(root, "denied", waiting["tool_id"], call_id, by.strip() or (state.owner(waiting) or {}).get("user_id", ""))
 
 
 def status(root: Path, call_id: str, who: auth.Identity | None = None) -> dict:

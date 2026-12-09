@@ -8,16 +8,24 @@ from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError as McpToolError
 from fastmcp.server.dependencies import get_http_request
 
-from toolscout import auth, config, index, limits, middleware, registry, runner
+from toolscout import auth, config, index, limits, registry, runner
+from toolscout import middleware as _middleware
 from toolscout.registry import ToolError
 from toolscout.sdk import ToolRequest
 
 
-def build(root: Path) -> FastMCP:
+def build(root: Path, middleware_functions=(), limits_for=None) -> FastMCP:
     settings = config.load(root)["server"]
-    mcp = FastMCP(settings["name"], instructions=settings["instructions"] or None)
-    register(mcp, root)
+    mcp = FastMCP(settings["name"], instructions=settings["instructions"] or INSTRUCTIONS)
+    register(mcp, root, middleware=middleware_functions, limits_for=limits_for)
     return mcp
+
+
+INSTRUCTIONS = (
+    "These tools act on this application's data. When a request could be answered or done by a tool, use one "
+    "instead of explaining how the user could do it: call search_tools with a short description of the task, "
+    "then call_tool with the best match. If nothing fits, search again with other words before saying no tool "
+    "exists. Calls that change data wait for a person to approve them; tell the user the call_id.")
 
 
 def _guarded() -> tuple[bool, auth.Identity | None]:
@@ -33,25 +41,28 @@ def _guarded() -> tuple[bool, auth.Identity | None]:
     return auth.SCOPE_KEY in scope, scope.get(auth.SCOPE_KEY)
 
 
-def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "") -> None:
-    """Add the four ToolScout tools to a FastMCP server you already have."""
+def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "", *, middleware=(), limits_for=None) -> None:
+    """Add the four ToolScout tools to a FastMCP server you already have.
+
+    middleware: functions f(request, proceed), run after any listed in [middleware] use.
+    limits_for(caller) -> dict | None: different limits for some callers, instead of [limits] per_caller.
+    """
     root = Path(root).resolve()
-    checks = middleware.load(root)
-    limiter = limits.Limiter(root)
+    checks = _middleware.load(root) + _middleware.check_all(list(middleware))
+    limiter = limits.Limiter(root, limits_for)
     index.warm(root)
 
     def handle(action: str, run, **details):
         """Every request: who is it, is it within the limits, your checks, then the request."""
         guarded, who = _guarded()
         caller = who.caller if who else None
-        user = caller.user_id if caller else ""
         try:
             # Limits belong to ToolScout's HTTP route; a local connection is not limited.
             if guarded:
-                limiter.count(user)
-            place = limiter.one_call(user) if guarded and action == "call" else nullcontext()
+                limiter.count(caller)
+            place = limiter.one_call(caller) if guarded and action == "call" else nullcontext()
             with place:
-                return middleware.run(checks, ToolRequest(action, caller, **details), lambda: run(who, caller))
+                return _middleware.run(checks, ToolRequest(action, caller, **details), lambda: run(who, caller, guarded))
         except ToolError as error:
             raise McpToolError(str(error)) from None
 
@@ -61,16 +72,25 @@ def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "") -> None:
 
     @add
     def search_tools(query: str, limit: int = 0) -> list[dict]:
-        """Find tools that match a task. Use this before load_tool or call_tool."""
-        return handle("search", lambda who, caller: index.search(
-            root, query, limit, lambda entry: registry.may_use(entry, caller)), query=query)
+        """Find tools for a task. Describe what the user wants done in a few words.
+
+        Returns the best matches with their parameters, so you can call one with call_tool straight away.
+        If none fits, search again with different words.
+        """
+        def find(who, caller, remote):
+            def allow(entry):
+                return registry.may_use(entry, caller) and registry.reachable(root, entry["id"], entry, remote)
+
+            return index.search(root, query, limit, allow, parameters=True)
+
+        return handle("search", find, query=query)
 
     @add
     def load_tool(tool_id: str) -> dict:
-        """Get the parameters of one tool returned by search_tools."""
+        """Get the full description and parameters of one tool returned by search_tools."""
 
-        def load(who, caller):
-            entry = registry.usable(root, tool_id, caller)
+        def load(who, caller, remote):
+            entry = registry.usable(root, tool_id, caller, remote)
             return {"id": tool_id, "description": entry["description"],
                     "parameters": entry["parameters"], "writes": entry["writes"]}
 
@@ -78,12 +98,12 @@ def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "") -> None:
 
     @add
     def call_tool(tool_id: str, arguments: dict) -> dict:
-        """Run a tool. Load it first. Tools that change data return a call_id and wait for a person."""
+        """Run a tool found with search_tools. Tools that change data return a call_id and wait for a person."""
         # Middleware gets a copy, so what runs is what the agent sent.
-        return handle("call", lambda who, caller: runner.call(root, tool_id, arguments, who),
+        return handle("call", lambda who, caller, remote: runner.call(root, tool_id, arguments, who, remote),
                       tool_id=tool_id, arguments=copy.deepcopy(arguments))
 
     @add
     def get_call(call_id: str) -> dict:
         """Check a call that was waiting for approval."""
-        return handle("status", lambda who, caller: runner.status(root, call_id, who), call_id=call_id)
+        return handle("status", lambda who, caller, remote: runner.status(root, call_id, who), call_id=call_id)

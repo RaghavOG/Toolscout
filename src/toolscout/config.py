@@ -12,6 +12,9 @@ from pathlib import Path
 
 FILE = "toolscout.toml"
 OPENAI_URL = "https://api.openai.com/v1"
+# "none": anyone who can connect. "shared": one token for everyone. "signed": a JWT per user.
+# "module:function": your own login, see docs/ACCESS.md.
+AUTH_MODES = ("none", "shared", "signed")
 EFFECTS = ["database-write", "database-read", "file-write", "delete", "process", "network-write",
            "network-read", "state-write", "dynamic"]
 
@@ -20,16 +23,20 @@ DEFAULTS = {
                    "timeout": 30, "batch_size": 100},
     "rerank": {"provider": "none", "model": "gpt-4o-mini", "base_url": OPENAI_URL, "api_key_env": "",
                "timeout": 15, "candidates": 20, "json_mode": True},
+    "examples": {"provider": "none", "model": "gpt-4o-mini", "base_url": OPENAI_URL, "api_key_env": "",
+                 "timeout": 30, "count": 5, "workers": 8},
     "search": {"provider": "builtin", "limit": 5, "max_limit": 20, "query_cache": 256},
     "approval": {"effects": ["database-write", "file-write", "delete", "process", "network-write",
-                             "state-write", "dynamic"], "trusted": []},
+                             "state-write", "dynamic"], "trusted": [],
+                 "dangerous": ["delete", "process", "dynamic"], "remote_dangerous": [],
+                 "approver_must_differ": False},
     "run": {"python": "", "timeout": 30, "max_result_chars": 100_000, "approval_expiry": 3600,
             "env_file": "", "hide_env": []},
     "scan": {"exclude": []},
     "storage": {"directory": ".toolscout", "state": "sqlite"},
     "auth": {"mode": "shared", "secret_env": "TOOLSCOUT_SECRET"},
     "limits": {"calls_per_minute": 60, "calls_per_day": 2000, "concurrent_calls": 4, "max_request_kb": 64,
-               "backend": "memory"},
+               "backend": "memory", "per_caller": ""},
     "middleware": {"use": []},
     "server": {"name": "toolscout", "instructions": "", "transport": "stdio", "host": "127.0.0.1",
                "port": 8000, "path": "/mcp", "token_env": "TOOLSCOUT_TOKEN", "allowed_origins": []},
@@ -69,14 +76,14 @@ def load(root: Path) -> dict:
                 raise ToolError(f"{FILE}: unknown setting '{section}.{key}'")
             _check(f"{section}.{key}", value, DEFAULTS[section][key])
             settings[section][key] = value
-    unknown = set(settings["approval"]["effects"]) - set(EFFECTS)
+    unknown = (set(settings["approval"]["effects"]) | set(settings["approval"]["dangerous"])) - set(EFFECTS)
     if unknown:
         raise ToolError(f"{FILE}: unknown effects {sorted(unknown)}. Choose from {EFFECTS}")
     if settings["server"]["transport"] not in ("stdio", "http"):
         raise ToolError(f'{FILE}: server.transport must be "stdio" or "http"')
-    if settings["auth"]["mode"] not in ("shared", "signed"):
-        raise ToolError(f'{FILE}: auth.mode must be "shared" or "signed"')
-    for section in ("embeddings", "rerank"):
+    if settings["auth"]["mode"] not in AUTH_MODES and ":" not in settings["auth"]["mode"]:
+        raise ToolError(f'{FILE}: auth.mode must be one of {", ".join(AUTH_MODES)} or "module:function"')
+    for section in ("embeddings", "rerank", "examples"):
         if not settings[section]["base_url"].startswith(("http://", "https://")):
             raise ToolError(f"{FILE}: {section}.base_url must start with http:// or https://")
     return settings

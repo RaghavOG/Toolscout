@@ -32,7 +32,7 @@ class Identity(NamedTuple):
     """A caller, plus what is needed to check later that the access was not withdrawn."""
 
     caller: Caller
-    token_id: str
+    token_id: str  # "" when your own login identified the caller
     issued: float
 
 
@@ -97,7 +97,8 @@ def revoke(root: Path, token_id: str = "", user: str = "") -> None:
 
 
 def is_revoked(root: Path, token_id: str, user: str, issued: float) -> bool:
-    if state.revoked_at(root, f"token:{token_id}") is not None:
+    """With your own login there is no token id; issued is when the request was checked."""
+    if token_id and state.revoked_at(root, f"token:{token_id}") is not None:
         return True
     cut_off = state.revoked_at(root, f"user:{user}")
     return cut_off is not None and issued <= cut_off

@@ -21,13 +21,16 @@ log = logging.getLogger(__name__)
 
 def load(root: Path) -> list:
     """Import the functions when the server starts, so a mistake stops it there."""
-    found = []
-    for spec in config.load(root)["middleware"]["use"]:
-        function = config.plugin(root, spec)
+    return check_all([config.plugin(root, spec) for spec in config.load(root)["middleware"]["use"]])
+
+
+def check_all(functions: list) -> list:
+    """Refuse anything that cannot be called as f(request, proceed)."""
+    for function in functions:
         if not callable(function) or inspect.iscoroutinefunction(function):
-            raise ToolError(f'{config.FILE}: "{spec}" must be an ordinary function (not async)')
-        found.append(function)
-    return found
+            name = getattr(function, "__name__", repr(function))
+            raise ToolError(f'middleware "{name}" must be an ordinary function (not async)')
+    return functions
 
 
 def run(functions: list, request: ToolRequest, action):

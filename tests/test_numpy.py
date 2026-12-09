@@ -31,6 +31,22 @@ def test_both_ways_rank_the_same():
         assert index._Matrix(numpy, stored).nearest(wanted) == index._nearest(as_lists(stored), wanted)
 
 
+def test_both_ways_rank_the_same_with_examples():
+    """Each tool's description first, then 0 to 5 examples; a tool scores the average of the two kinds."""
+    source = random.Random(2)
+    stored = []
+    for i in range(150):
+        for _ in range(1 + i % 6):
+            stored.append((f"tool{i:03}", index._pack(random_vector(source))))
+    for _ in range(5):
+        wanted = index._normalised(random_vector(source))
+        with_numpy = index._Matrix(numpy, stored).nearest(wanted)
+        assert with_numpy == index._nearest(as_lists(stored), wanted)
+        assert len(with_numpy) == len(set(with_numpy)) == 50
+        some = {"tool003", "tool007", "tool100"}
+        assert index._Matrix(numpy, stored).nearest(wanted, some) == index._nearest(as_lists(stored), wanted, some)
+
+
 @pytest.mark.parametrize("size", [7, 101, 1001])
 def test_equal_scores_come_out_in_id_order(size):
     source = random.Random(size)

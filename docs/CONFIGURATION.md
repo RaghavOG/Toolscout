@@ -28,14 +28,32 @@ Or your own functions, from a module in the project:
 ```toml
 embeddings = "my_plugins:embed"
 rerank = "my_plugins:rerank"
+examples = "my_plugins:write_examples"
 ```
 
 ```python
 def embed(texts: list[str]) -> list[list[float]]: ...
 def rerank(query: str, candidates: list[tuple[str, str]]) -> list[str]: ...  # (id, description) -> ids
+def write_examples(tool_id: str, description: str) -> list[str]: ...       # requests a user might type
 ```
 
 The agent's own model is chosen in your MCP client, not here.
+
+## Example requests
+
+```toml
+[examples]
+provider = "openai"        # "none" (default), "openai" or "module:function"
+model = "gpt-4o-mini"
+count = 5                  # requests written per tool
+workers = 8                # tools written at the same time
+base_url = "https://api.openai.com/v1"
+api_key_env = ""
+timeout = 30
+```
+
+When a tool is approved, a model writes requests a user might type for it; search then also matches those. Sends
+each approved tool's id, description and parameter names. See [search](SEARCH.md).
 
 ## Your own search engine or vector database
 
@@ -129,10 +147,13 @@ hide_env = ["ADMIN_KEY"]   # never passed to tool code
 # A call waits for a person if the tool has any of these detected effects.
 effects = ["database-write", "file-write", "delete", "process", "network-write", "state-write", "dynamic"]
 trusted = ["reports:build_summary"]  # false alarms: run without asking
+dangerous = ["delete", "process", "dynamic"]  # not offered over HTTP, always wait for a person
+remote_dangerous = []               # dangerous tools you do want offered over HTTP, by id
+approver_must_differ = false        # true: approve needs --by, and not the person who asked
 ```
 
-Also available: `database-read`, `network-read`. `trusted` never overrides `@tool(writes=True)`.
-Run `sync` after changing these; affected tools go back to review.
+Also available: `database-read`, `network-read`. `trusted` never overrides `@tool(writes=True)` or a dangerous
+tool. Run `sync` after changing these; affected tools go back to review. See [dangerous tools](ACCESS.md#dangerous-tools).
 
 ## Running tools
 
@@ -158,15 +179,15 @@ token_env = "ACME_MCP_TOKEN"        # 24+ characters
 allowed_origins = ["https://app.example.com"]
 ```
 
-## Users
+## Who may connect
 
 ```toml
 [auth]
-mode = "shared"                     # or "signed": a token for each user
-secret_env = "TOOLSCOUT_SECRET"     # signing secret, 32+ characters
+mode = "shared"                     # "none", "shared", "signed" or "module:function" (your own login)
+secret_env = "TOOLSCOUT_SECRET"     # signing secret for "signed", 32+ characters
 ```
 
-See [users, roles and private results](ACCESS.md).
+`toolscout.mount(app, authenticate=...)` overrides `mode`. See [access](ACCESS.md).
 
 ## Limits and your own checks
 
@@ -177,12 +198,14 @@ calls_per_day = 2000
 concurrent_calls = 4
 max_request_kb = 64
 backend = "memory"                  # or "module:factory"
+per_caller = ""                     # "module:function": different limits for some callers
 
 [middleware]
 use = []                            # e.g. ["my_checks:office_hours"]
 ```
 
-See [limits and your own checks](LIMITS.md).
+`toolscout.mount(app, middleware=[...], limits_for=...)` does the same in code. See
+[limits and your own checks](LIMITS.md).
 
 ## Other
 
@@ -195,6 +218,16 @@ query_cache = 256
 [scan]
 exclude = ["migrations", "app/legacy"]
 ```
+
+## Settings you can also give in code
+
+| In code | In `toolscout.toml` |
+|---|---|
+| `mount(app, authenticate=f)` | `[auth] mode = "module:function"` |
+| `mount(app, middleware=[f])`, `register(mcp, middleware=[f])` | `[middleware] use = [...]` (both run: the file's first) |
+| `mount(app, limits_for=f)` | `[limits] per_caller` |
+| `mount(app, path=..., token_env=..., allowed_origins=...)` | `[server]` |
+| `@tool(writes=, roles=, dangerous=, examples=)` | `[approval]`, for detected effects |
 
 ## Not configurable
 

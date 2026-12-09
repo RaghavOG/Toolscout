@@ -34,9 +34,20 @@ class Refused(Exception):
     """Raise this in middleware to say no. The message is shown to the agent."""
 
 
-def tool(function=None, *, writes: bool = False, roles: list[str] | None = None):
+def tool(function=None, *, writes: bool = False, roles: list[str] | None = None, dangerous: bool = False,
+         examples: list[str] | None = None):
+    """Mark a function as a tool. Nothing is exposed until you sync and approve it.
+
+    writes: it changes data, so each call waits for a person. Detected changes count anyway.
+    roles: only callers with one of these roles may see or call it.
+    dangerous: never offered over HTTP unless [approval] remote_dangerous names it; always waits for a person.
+    examples: requests a user might type for it, which help search find it from vague wording.
+    ToolScout reads these settings from the source code, so write them as plain values.
+    """
+
     def mark(target):
-        target.__toolscout__ = {"writes": writes, "roles": list(roles or [])}
+        target.__toolscout__ = {"writes": writes, "roles": list(roles or []), "dangerous": dangerous,
+                                "examples": list(examples or [])}
         return target
 
     return mark if function is None else mark(function)
