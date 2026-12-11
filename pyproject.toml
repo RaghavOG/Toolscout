@@ -24,10 +24,12 @@ dependencies = ["fastmcp>=3,<4", "pyjwt>=2.8", "starlette"]
 fast = ["numpy>=1.26"]
 local = ["fastembed"]
 dev = ["pytest", "fastapi", "ruff", "numpy>=1.26"]
+docs = ["mkdocs-material>=9.6,<10"]
 
 [project.urls]
 Source = "https://github.com/RaghavOG/Toolscout"
 Issues = "https://github.com/RaghavOG/Toolscout/issues"
+Documentation = "https://raghavog.github.io/Toolscout/"
 
 [project.scripts]
 toolscout = "toolscout.cli:main"

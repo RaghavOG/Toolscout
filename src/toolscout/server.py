@@ -14,7 +14,9 @@ from toolscout.registry import ToolError
 from toolscout.sdk import ToolRequest
 
 
-def build(root: Path, middleware_functions=(), limits_for=None) -> FastMCP:
+def build(root: str | Path = ".", middleware_functions=(), limits_for=None) -> FastMCP:
+    """A complete ToolScout MCP server for one project, as `toolscout mcp` serves it."""
+    root = Path(root).resolve()
     settings = config.load(root)["server"]
     mcp = FastMCP(settings["name"], instructions=settings["instructions"] or INSTRUCTIONS)
     register(mcp, root, middleware=middleware_functions, limits_for=limits_for)

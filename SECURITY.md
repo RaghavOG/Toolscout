@@ -1,7 +1,7 @@
 # Security model
 
 No independent security review has been done. Before other people use your server, read
-[going to production](docs/PRODUCTION.md) and run `toolscout check`.
+[going to production](docs/guides/production.md) and run `toolscout check`.
 
 ## What ToolScout does
 - A function is callable only after you approve it, and only while its code matches.
@@ -15,11 +15,11 @@ No independent security review has been done. Before other people use your serve
 - Arguments are checked against the function's type hints.
 - Tools run in a separate process with a time limit (30 seconds by default). The server token and signing
   secret variables are not passed to them.
-- The HTTP route checks every request with the [login you choose](docs/ACCESS.md): your own function, API keys,
+- The HTTP route checks every request with the [login you choose](docs/guides/authentication.md): your own function, API keys,
   a gateway header, signed tokens, or one shared token. It refuses to start when that is not set up, and
   `mode = "none"` only listens on this computer. Requests from unlisted browser origins are rejected.
 - A login function that fails refuses the request; its error goes to the server log, not to the caller.
-- The HTTP route [limits](docs/LIMITS.md) how often and how much each user can send, and how many of their tools
+- The HTTP route [limits](docs/guides/limits.md) how often and how much each user can send, and how many of their tools
   run at once. A broken limit or check refuses rather than lets through.
 - When callers are identified: tools can be limited to roles; a `Caller` parameter is filled in by the server,
   never by the agent; and a call's result can be read only by whoever asked for it.
@@ -47,7 +47,7 @@ No independent security review has been done. Before other people use your serve
 - The vectors of recent search wordings are shared between users, so a very fast search can hint that somebody
   searched the same words before.
 - No TLS. Put it behind HTTPS.
-- [Limits](docs/LIMITS.md) count requests that were let in. They do not slow down someone guessing tokens or keys,
+- [Limits](docs/guides/limits.md) count requests that were let in. They do not slow down someone guessing tokens or keys,
   or sending bodies very slowly, and the built-in counts reset when the server restarts. Your gateway should cover
   those.
 - Example requests written by a model (`[examples]`) change only the order of search results. The model sees each

@@ -155,9 +155,9 @@ roles (here `find_products`) are offered:
 
 1. Install ToolScout into your project's environment.
 2. Put `@tool` on the functions agents should use, with type hints and a one-line docstring.
-3. Write `login.py` around your existing login (session cookie, JWT, API keys). See [access](../../docs/ACCESS.md).
+3. Write `login.py` around your existing login (session cookie, JWT, API keys). See [access](../../docs/guides/own-login.md).
 4. Copy `toolscout.toml` and adjust it.
 5. `sync`, `review`, `check`, then `toolscout.mount(app)` in your app.
 6. Commit `toolscout.toml` and `toolscout.tools.json`; ignore `.toolscout/` and `.env`.
 
-Before others use it: [going to production](../../docs/PRODUCTION.md).
+Before others use it: [going to production](../../docs/guides/production.md).

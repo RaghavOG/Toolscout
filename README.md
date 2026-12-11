@@ -28,7 +28,7 @@ needs it. Anything that changes data waits for a human, and your app's own login
 Measured with `gpt-4o-mini` on real function descriptions ([details](benchmarks/)): at 100 tools, 84% fewer
 tokens per task than loading every tool (1,219 against 7,839), and the right tool picked 89% of the time against
 76%. At 1,000 tools, with example requests on, the right tool is in the top 5 search results for 98.5% of plainly
-worded requests and 66% of vaguely worded ones ([search](docs/SEARCH.md)).
+worded requests and 66% of vaguely worded ones ([search](docs/concepts/search.md)).
 
 ## Try it (PowerShell, from this folder)
 
@@ -41,19 +41,18 @@ worded requests and 66% of vaguely worded ones ([search](docs/SEARCH.md)).
 
 ## Documentation
 
-| Guide | For |
+**Full documentation: https://raghavog.github.io/Toolscout/** (source in [`docs/`](docs/index.md); build it locally
+with `mkdocs serve`).
+
+| Start here | For |
 |---|---|
-| [Set up in your project](docs/SETUP.md) | Install, mark functions, approve, connect an agent |
-| [Starter project](examples/starter/README.md) | A working FastAPI app with its own login to copy from |
-| [Who may connect, and what they may do](docs/ACCESS.md) | Your own login, API keys, signed tokens, roles, dangerous tools, who approves |
-| [Limits and your own checks](docs/LIMITS.md) | Rate, size and concurrency limits, per-caller limits, middleware |
-| [Search](docs/SEARCH.md) | How tools are found, example requests, reranking, measured accuracy |
-| [Configuration](docs/CONFIGURATION.md) | Every setting in `toolscout.toml`, and what can be given in code |
-| [Commands](docs/COMMANDS.md) | Every command |
-| [Going to production](docs/PRODUCTION.md) | Checklist: HTTPS, secrets, processes, monitoring, CI |
-| [How it works inside](docs/ARCHITECTURE.md) | The request pipeline and what each file does |
+| [Quickstart](docs/getting-started/quickstart.md) | Mark, approve, search and call a tool in five minutes |
+| [Add it to a FastAPI app](docs/getting-started/fastapi-app.md) | A real app with its own login ([starter project](examples/starter/README.md)) |
+| [Architecture](docs/concepts/architecture.md) | The components and the request pipeline |
+| [Who may connect](docs/guides/authentication.md) | Your own login, API keys, signed tokens, roles |
+| [Configuration](docs/reference/configuration.md) | Every setting |
+| [Going to production](docs/guides/production.md) | HTTPS, secrets, processes, monitoring, CI |
 | [Security model](SECURITY.md) | What it protects against, and what it does not |
-| [Releasing](docs/RELEASING.md) | Building and publishing |
 
 ## Three ways to serve it
 

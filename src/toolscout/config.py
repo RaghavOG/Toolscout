@@ -13,7 +13,7 @@ from pathlib import Path
 FILE = "toolscout.toml"
 OPENAI_URL = "https://api.openai.com/v1"
 # "none": anyone who can connect. "shared": one token for everyone. "signed": a JWT per user.
-# "module:function": your own login, see docs/ACCESS.md.
+# "module:function": your own login, see docs/guides/own-login.md.
 AUTH_MODES = ("none", "shared", "signed")
 EFFECTS = ["database-write", "database-read", "file-write", "delete", "process", "network-write",
            "network-read", "state-write", "dynamic"]

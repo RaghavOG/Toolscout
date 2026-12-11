@@ -14,3 +14,4 @@ benchmarks/real/results/load.json
 # vectors made by vague.py: large, and made again from the text files next to them
 benchmarks/real/results/vague_cache/*.npy
 examples/starter/shop.db
+site/

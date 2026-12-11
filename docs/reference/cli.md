@@ -1,7 +1,7 @@
-# Commands
+# Command line
 
-Form: `python -m toolscout.cli --root <project> <command>`. `--root` goes before the command and
-defaults to the current folder.
+Form: `toolscout [--root <project>] <command>`, or `python -m toolscout.cli ...` where the `toolscout` command
+is blocked. `--root` goes before the command and defaults to the current folder.
 
 Two different approvals:
 - `allow` approves a **tool** (this function may be offered to agents).
@@ -33,13 +33,13 @@ Two different approvals:
 
 | Command | What it does | Changes |
 |---|---|---|
-| `mcp [--transport stdio\|http]` | Starts the MCP server. With `stdio` your MCP client starts it for you. `http` checks callers as `[auth] mode` says ([access](ACCESS.md)) and refuses to start if that is not set up. | Calls and log |
+| `mcp [--transport stdio\|http]` | Starts the MCP server. With `stdio` your MCP client starts it for you. `http` checks callers as `[auth] mode` says ([who may connect](../guides/authentication.md)) and refuses to start if that is not set up. | Calls and log |
 | `pending` | Write calls waiting for a person, with their arguments and who asked. Expired ones are hidden. | Nothing |
 | `approve CALL_ID [--by NAME]` | Runs that call once, if the code is unchanged and the asker's access was not revoked, and prints the result. `--by` records who approved; with `approver_must_differ` it is required and cannot be the asker. | Runs your function |
 | `deny CALL_ID [--by NAME]` | Refuses that call. It can never run. | Call database |
 | `log` | Last 50 events: requested, approved, started, succeeded, failed, denied, refused (not allowed), with the user (or approver) when known. No arguments or results. | Nothing |
 
-## Users ([details](ACCESS.md))
+## Users ([details](../guides/signed-tokens.md))
 
 | Command | What it does | Changes |
 |---|---|---|
@@ -47,15 +47,4 @@ Two different approvals:
 | `token create --user NAME [--role R]... [--expires 30d]` | Prints a token for one user. Needs the secret in this terminal. It is not stored. | Nothing |
 | `token revoke --user NAME` or `--id ID` | Stops that user's current tokens, or one token, at once. `--user` also stops their calls waiting for approval, with any login mode. | Call database |
 
-## What agents see over MCP
-
-| Tool | Does |
-|---|---|
-| `search_tools(query, limit)` | Finds approved tools this caller may use, each with its parameters, so the agent can call one straight away |
-| `load_tool(tool_id)` | Returns one tool's full description and parameters (optional) |
-| `call_tool(tool_id, arguments)` | Runs a read, or queues a write and returns a `call_id` |
-| `get_call(call_id)` | Status and result of a queued call |
-
-There is no approve tool over MCP. Over HTTP these requests are [limited](LIMITS.md) and dangerous tools are left
-out unless [named](ACCESS.md#dangerous-tools). The server also sends instructions telling the agent to use a tool
-rather than explain how the user could do it; replace them with `[server] instructions`.
+What agents can do over MCP is in [MCP tools](mcp-tools.md).

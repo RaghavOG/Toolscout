@@ -2,7 +2,7 @@
 
 from toolscout.sdk import Caller, Refused, ToolRequest, tool
 
-__all__ = ["Caller", "Refused", "ToolRequest", "mount", "register", "tool"]
+__all__ = ["Caller", "Refused", "ToolRequest", "build", "mount", "register", "tool"]
 
 
 def __getattr__(name):
@@ -11,6 +11,10 @@ def __getattr__(name):
         from toolscout.web import mount
 
         return mount
+    if name == "build":
+        from toolscout.server import build
+
+        return build
     if name == "register":
         from toolscout.server import register
 

@@ -3,7 +3,7 @@
 Read this before other people or other machines use your ToolScout server. Then run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli check
+toolscout check
 ```
 
 It lists what to fix (`problem`), what to decide (`warning`) and what to know (`note`), and exits with 1 when there
@@ -13,12 +13,12 @@ is a problem, so you can run it in CI.
 
 | Situation | Setting | Guide |
 |---|---|---|
-| Your app already has a login | `mount(app, authenticate=your_function)` | [Use your app's own login](ACCESS.md#use-your-apps-own-login) |
-| Callers have API keys | `authenticate=toolscout.logins.api_keys(...)` | [Ready-made logins](ACCESS.md#ready-made-logins) |
+| Your app already has a login | `mount(app, authenticate=your_function)` | [Use your app's own login](own-login.md) |
+| Callers have API keys | `authenticate=toolscout.logins.api_keys(...)` | [Ready-made logins](own-login.md#ready-made-logins) |
 | A gateway logs people in | `authenticate=toolscout.logins.trusted_header(...)` | same |
-| No login, but you need per-user access | `[auth] mode = "signed"` | [Signed tokens](ACCESS.md#signed-tokens-built-in) |
-| One trusted service | `[auth] mode = "shared"` | [One shared token](ACCESS.md#one-shared-token) |
-| Only you, on your computer | stdio, or `mode = "none"` | [No login](ACCESS.md#no-login) |
+| No login, but you need per-user access | `[auth] mode = "signed"` | [Signed tokens](signed-tokens.md) |
+| One trusted service | `[auth] mode = "shared"` | [One shared token](authentication.md#one-shared-token) |
+| Only you, on your computer | stdio, or `mode = "none"` | [No login](authentication.md#no-login) |
 
 If you need roles, per-user limits or private results, pick one of the first four.
 
@@ -67,7 +67,7 @@ Set `[run] timeout` to the longest a tool should take.
 | Several machines | | Your own `[storage] state` (for example Postgres) and `[limits] backend` (for example Redis) |
 
 Limits and the search cache are held per process. With the built-in memory counting, four workers each allow the
-full limit. See [several server processes](LIMITS.md#several-server-processes).
+full limit. See [several server processes](custom-backends.md#several-server-processes).
 
 ## 7. Search that finds the right tool
 
@@ -76,7 +76,7 @@ full limit. See [several server processes](LIMITS.md#several-server-processes).
 - Turn on example requests (`[examples] provider = "openai"`), or write your own with `@tool(examples=[...])`.
 - With many tools, install `toolscout[fast]`.
 
-See [search](SEARCH.md) for measured results.
+See [search](search-tuning.md) for measured results.
 
 ## 8. Watch it
 
@@ -84,7 +84,7 @@ See [search](SEARCH.md) for measured results.
   results in the log.
 - ToolScout logs through Python's `logging` under the `toolscout` name: refused limits, broken logins, failed
   middleware, search falling back to keywords. Send those to your log system.
-- For your own records or alerts, add a [middleware](LIMITS.md#your-own-checks-middleware) function.
+- For your own records or alerts, add a [middleware](middleware.md) function.
 
 ## 9. Back up and upgrade
 
@@ -96,8 +96,8 @@ See [search](SEARCH.md) for measured results.
 ## 10. CI
 
 ```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli sync --check
-.\.venv\Scripts\python.exe -m toolscout.cli check
+toolscout sync --check
+toolscout check
 ```
 
 The first fails when code changed without the tool list being updated; the second when the settings would leave
@@ -106,4 +106,4 @@ the server open or unable to start.
 ## What ToolScout does not do
 
 No independent security review has been done. It does not sandbox tool code, prove that a tool is read-only,
-encrypt stored arguments and results, or stop prompt injection in tool results. See [SECURITY.md](../SECURITY.md).
+encrypt stored arguments and results, or stop prompt injection in tool results. See [SECURITY.md](../concepts/security-model.md).

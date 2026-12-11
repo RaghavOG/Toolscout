@@ -35,3 +35,20 @@ A version number can be uploaded only once. Publishing makes the code public, ev
 ```powershell
 docker build -f Dockerfile.test --build-arg PYTHON=3.12 .
 ```
+
+## Documentation site
+
+The site is built from `docs/` and `mkdocs.yml` with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+
+Preview while writing:
+
+```powershell
+python -m pip install -e ".[docs]"
+mkdocs serve
+```
+
+`.github/workflows/docs.yml` builds it on every push and pull request with `--strict`, so a broken link fails the
+build, and publishes it from `main` to https://raghavog.github.io/Toolscout/.
+
+To turn publishing on once: in the repository, **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+GitHub Pages needs a public repository on a free plan (a paid plan allows a private one).

@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 class Caller:
     """Who is calling a tool.
 
-    A parameter annotated with this is filled in by ToolScout from the signed token.
+    A parameter annotated with this is filled in by ToolScout with whoever your login says is calling.
     The agent does not see the parameter and cannot set it.
     """
 

@@ -27,7 +27,7 @@ def check(root: Path) -> list[tuple[str, str]]:
                                  "since tokens travel in every request."))
     if settings["embeddings"]["provider"] == "none" and settings["search"]["provider"] == "builtin":
         found.append(("note", "Search uses keywords only. Vaguely worded requests find the right tool far less "
-                              "often; see docs/SEARCH.md."))
+                              "often; see docs/guides/search-tuning.md."))
     return found
 
 

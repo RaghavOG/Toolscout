@@ -1,0 +1,142 @@
+site_name: ToolScout
+site_description: Turn approved Python functions into agent tools, found by search over one MCP server.
+site_url: https://raghavog.github.io/Toolscout/
+repo_url: https://github.com/RaghavOG/Toolscout
+repo_name: RaghavOG/Toolscout
+edit_uri: edit/main/docs/
+copyright: MIT licence. Copyright 2026 Raghav Singla.
+docs_dir: docs
+strict: true
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - Add it to a FastAPI app: getting-started/fastapi-app.md
+      - Connect an agent: getting-started/connect-an-agent.md
+  - Concepts:
+      - concepts/index.md
+      - Why ToolScout: concepts/why.md
+      - Architecture: concepts/architecture.md
+      - Tool lifecycle: concepts/tool-lifecycle.md
+      - Reading code without running it: concepts/static-analysis.md
+      - How search works: concepts/search.md
+      - Calls and approvals: concepts/approvals.md
+      - Security model: concepts/security-model.md
+  - Guides:
+      - guides/index.md
+      - Writing tools: guides/writing-tools.md
+      - Who may connect: guides/authentication.md
+      - Your own login: guides/own-login.md
+      - Signed tokens: guides/signed-tokens.md
+      - Roles and record ownership: guides/roles.md
+      - Dangerous tools: guides/dangerous-tools.md
+      - Approving calls: guides/approving-calls.md
+      - Limits: guides/limits.md
+      - Middleware: guides/middleware.md
+      - Better search: guides/search-tuning.md
+      - Your own models and databases: guides/custom-backends.md
+      - Going to production: guides/production.md
+      - Troubleshooting: guides/troubleshooting.md
+  - Reference:
+      - reference/index.md
+      - Python API: reference/python-api.md
+      - Configuration: reference/configuration.md
+      - Command line: reference/cli.md
+      - MCP tools: reference/mcp-tools.md
+      - HTTP responses: reference/http.md
+      - Files ToolScout writes: reference/files.md
+  - Benchmarks: benchmarks.md
+  - Project:
+      - project/index.md
+      - Changelog: project/changelog.md
+      - FAQ: project/faq.md
+      - Releasing: project/releasing.md
