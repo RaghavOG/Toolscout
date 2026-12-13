@@ -28,7 +28,7 @@ def api_keys(keys: dict, header: str = "authorization"):
 
     def authenticate(request):
         sent = request.headers.get(header, "")
-        if header == "authorization":
+        if header.lower() == "authorization":
             scheme, _, sent = sent.partition(" ")
             if scheme.lower() != "bearer":
                 return None
