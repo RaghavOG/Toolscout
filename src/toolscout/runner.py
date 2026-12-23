@@ -1,6 +1,7 @@
 """Check a call, then hand it to the worker process. Writes wait for a person."""
 
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -10,6 +11,8 @@ from pathlib import Path
 from toolscout import auth, config, registry, state
 from toolscout.registry import ToolError
 from toolscout.sdk import Caller
+
+log = logging.getLogger(__name__)
 
 # Never handed to tool code, whatever the settings say.
 PRIVATE_VARIABLES = {"TOOLSCOUT_TOKEN", "TOOLSCOUT_SECRET"}
@@ -67,6 +70,9 @@ def approve(root: Path, call_id: str, by: str = ""):
     except ToolError as error:
         state.finish(root, call_id, "failed", str(error))
         raise
+    except BaseException:  # Ctrl+C or a fault here must not leave the call "running" for ever
+        state.finish(root, call_id, "failed", "Stopped before it finished. It may have done part of its work.")
+        raise
     state.finish(root, call_id, "done", result)
     return result
 
@@ -120,12 +126,20 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
                 raise ToolError(f"Cannot start the Python set in run.python: {error}") from None
             if not output.exists():
                 raise ToolError("Tool process ended without a result.")
-            text = output.read_text(encoding="utf-8")
-        if len(text) > limits["max_result_chars"]:
-            raise ToolError("Tool result is too large.")
-        answer = json.loads(text)
+            # One character is at most 4 bytes, so a huge result is refused without reading it.
+            if output.stat().st_size > 4 * limits["max_result_chars"] + 1000:
+                raise ToolError("Tool result is too large.")
+            try:
+                answer = json.loads(output.read_text(encoding="utf-8"))
+                answer["ok"], answer.get("result")
+            except (ValueError, LookupError, TypeError, AttributeError):  # it stopped while writing
+                raise ToolError("Tool process ended without a result.") from None
         if not answer["ok"]:
+            # Where it went wrong is for whoever runs the server, not for the agent.
+            log.warning("%s failed\n%s", tool_id, answer.get("trace", ""))
             raise ToolError(f"Tool failed: {answer['error']}")
+        if len(json.dumps(answer["result"], ensure_ascii=False)) > limits["max_result_chars"]:
+            raise ToolError("Tool result is too large.")
     except ToolError:
         state.audit(root, "failed", tool_id, call_id, user)
         raise

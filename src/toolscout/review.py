@@ -1,4 +1,4 @@
-"""A local page to see what each tool can touch, then approve or block it.
+"""A local page to see what each tool can touch, then approve or block it, and to decide on waiting calls.
 
 Listens on 127.0.0.1 only, needs the secret in the link, and uses no JavaScript.
 """
@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from toolscout import config, examples, index, registry
+from toolscout import config, examples, index, registry, runner, state
 from toolscout.effects import CHANGES, Project
 
 log = logging.getLogger(__name__)
@@ -33,6 +33,7 @@ h2{font-size:16px;margin:0}code{font-family:ui-monospace,monospace;font-size:13p
 .badge{border:1px solid currentColor;border-radius:99px;padding:0 8px;font-size:12px;margin-right:4px}
 .approved{color:var(--ok)}.blocked,.change{color:var(--bad)}.pending{color:var(--warn)}.muted,.read{color:var(--muted)}
 ul{list-style:none;margin:4px 0;padding-left:18px;border-left:1px solid var(--line)}
+input{font:inherit;margin-right:6px}
 button{font:inherit;padding:4px 14px;margin-right:6px;border:1px solid var(--line);border-radius:6px;
 background:transparent;color:var(--fg);cursor:pointer}pre{white-space:pre-wrap;color:var(--muted)}
 """
@@ -62,6 +63,32 @@ def decide(root: Path, tool_id: str, action: str, seen: str) -> str:
     return f"{tool_id} {action}."
 
 
+def decide_call(root: Path, call_id: str, action: str, by: str) -> str:
+    """Run or refuse one waiting call. The same checks apply as for `toolscout approve`."""
+    if action == "deny":
+        runner.deny(root, call_id, by)
+        return f"Call {call_id} denied."
+    result = json.dumps(runner.approve(root, call_id, by), ensure_ascii=False)
+    return f"Call {call_id} ran. Result: {result[:500]}{'...' if len(result) > 500 else ''}"
+
+
+def _waiting(root: Path, token: str) -> str:
+    """The calls that wait for a person, with everything the agent asked for."""
+    escape, cards = html.escape, []
+    for call in state.pending(root):
+        asked_by = state.owner(call)
+        who = f"Asked by {asked_by['user_id']}." if asked_by else "Asked over a connection that identifies nobody."
+        arguments = json.dumps(json.loads(call["arguments"]), indent=2, ensure_ascii=False)
+        cards.append(f"""<article><h2><code>{escape(call['tool_id'])}</code> <span class="badge pending">waiting</span></h2>
+<div class="muted">{escape(who)}</div><pre>{escape(arguments)}</pre>
+<form method="post" action="/?token={escape(token)}">
+<input type="hidden" name="token" value="{escape(token)}"><input type="hidden" name="call" value="{escape(call['id'])}">
+<label>Your name <input name="by" autocomplete="name"></label>
+<button name="action" value="run">Approve and run</button><button name="action" value="deny">Deny</button>
+</form></article>""")
+    return f"<h1>Waiting calls</h1>{''.join(cards)}" if cards else ""
+
+
 def page(root: Path, token: str, message: str = "") -> str:
     report = registry.sync(root)
     project, cards = Project(root), []
@@ -72,6 +99,8 @@ def page(root: Path, token: str, message: str = "") -> str:
         gate = "each call waits for approval" if entry["writes"] else "calls run without asking"
         parameters = ", ".join(entry["parameters"]["properties"]) or "none"
         notes = _warnings(entry)
+        if startup := project.startup(entry["file"]):
+            notes.append(f"Code outside functions runs before every call: {'; '.join(startup)}.")
         if registry.dangerous(root, entry):
             where = ("It is offered over HTTP because [approval] remote_dangerous names it."
                      if tool_id in config.load(root)["approval"]["remote_dangerous"]
@@ -95,8 +124,9 @@ def page(root: Path, token: str, message: str = "") -> str:
     note = f'<p role="status"><strong>{escape(message)}</strong></p>' if message else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>ToolScout review</title><style>{STYLE}</style></head>
-<body><h1>Tool review</h1><p class="muted">Effects are what the scanner detected. An empty list is not proof of safety.</p>
-{note}{problems}{''.join(cards) or '<p>No functions are marked with @tool yet.</p>'}</body></html>"""
+<body>{note}{_waiting(root, token)}<h1>Tool review</h1>
+<p class="muted">Effects are what the scanner detected. An empty list is not proof of safety.</p>
+{problems}{''.join(cards) or '<p>No functions are marked with @tool yet.</p>'}</body></html>"""
 
 
 def _who_may_call(entry: dict) -> str:
@@ -177,7 +207,10 @@ def server(root: Path, port: int = 0, token: str | None = None) -> tuple[Threadi
                 return self._send(403, "Forbidden")
             try:
                 with lock:
-                    message = decide(root, form.get("id", ""), form.get("action", ""), form.get("seen", ""))
+                    if form.get("action") in ("run", "deny"):
+                        message = decide_call(root, form.get("call", ""), form["action"], form.get("by", ""))
+                    else:
+                        message = decide(root, form.get("id", ""), form.get("action", ""), form.get("seen", ""))
             except registry.ToolError as error:
                 message = str(error)
             self._render(message)

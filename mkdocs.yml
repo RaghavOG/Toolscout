@@ -102,10 +102,12 @@ nav:
       - Quickstart: getting-started/quickstart.md
       - Add it to a FastAPI app: getting-started/fastapi-app.md
       - Connect an agent: getting-started/connect-an-agent.md
+  - Use cases: use-cases.md
   - Concepts:
       - concepts/index.md
       - Why ToolScout: concepts/why.md
       - Architecture: concepts/architecture.md
+      - System design: concepts/system-design.md
       - Tool lifecycle: concepts/tool-lifecycle.md
       - Reading code without running it: concepts/static-analysis.md
       - How search works: concepts/search.md

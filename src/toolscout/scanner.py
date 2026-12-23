@@ -2,9 +2,13 @@
 
 import ast
 import hashlib
+import os
 from pathlib import Path
 
-SKIP = {".venv", "venv", ".git", "__pycache__", "node_modules", ".toolscout", "tests", "build", "dist"}
+# Never your code, not even when something imports a name found there.
+NOT_CODE = {".venv", "venv", ".git", "__pycache__", "node_modules", ".toolscout", "site-packages", ".tox", ".nox"}
+# Not searched for tools. A tool that imports a helper from here is still followed into it.
+SKIP = NOT_CODE | {"tests", "build", "dist"}
 TYPES = {"str": "string", "int": "integer", "float": "number", "bool": "boolean", "list": "array", "dict": "object"}
 
 
@@ -20,7 +24,50 @@ def code_hash(data: bytes) -> str:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and _marker(node, names):
             if ast.get_docstring(node) is not None:
                 node.body = node.body[1:]
-    return hashlib.sha256(ast.dump(tree).encode()).hexdigest()
+    return hashlib.sha256(_canonical(tree).encode()).hexdigest()
+
+
+def _canonical(node) -> str:
+    """The syntax tree as text. ast.dump is not used: Python 3.13 writes the same code differently from 3.12."""
+    if isinstance(node, ast.AST):
+        fields = ((name, getattr(node, name, None)) for name in sorted(node._fields))
+        inside = ",".join(f"{name}={_canonical(value)}" for name, value in fields if value is not None and value != [])
+        return f"{type(node).__name__}({inside})"
+    if isinstance(node, list):
+        return f"[{','.join(_canonical(item) for item in node)}]"
+    return repr(node)
+
+
+def python_files(root: Path) -> list[Path]:
+    """The project's .py files in a fixed order. Skipped folders and virtual environments are never entered."""
+    found = []
+    for folder, folders, files in os.walk(root):
+        folders[:] = [f for f in folders if f not in SKIP and not os.path.exists(os.path.join(folder, f, "pyvenv.cfg"))]
+        found += [Path(folder, name) for name in files if name.endswith(".py")]
+    return sorted(found)
+
+
+def source_roots(root: Path) -> list[Path]:
+    """Where the project's imports start: its folder, and src/ when the packages live in there."""
+    source = root / "src"
+    return [root, source] if source.is_dir() and not (source / "__init__.py").exists() else [root]
+
+
+def outside_functions(tree: ast.Module, main: bool = False):
+    """Everything that runs when a file is imported, plus the def and class statements themselves, not their insides.
+
+    main=True also gives what is under `if __name__ == "__main__":`.
+    """
+    queue = list(tree.body)
+    while queue:
+        node = queue.pop(0)
+        yield node
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            continue
+        if not main and isinstance(node, ast.If) and "__name__" in {n.id for n in ast.walk(node.test) if isinstance(n, ast.Name)}:
+            queue += node.orelse
+            continue
+        queue += ast.iter_child_nodes(node)
 
 
 def excluded(relative: Path, exclude) -> bool:
@@ -34,7 +81,7 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
     """Return tools by id, plus problems keyed by file path or tool id."""
     tools: dict = {}
     problems: dict = {}
-    for path in sorted(root.rglob("*.py")):
+    for path in python_files(root):
         relative = path.relative_to(root)
         if excluded(relative, exclude):
             continue
@@ -50,6 +97,10 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
         if not names:
             continue
         functions = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node not in functions \
+                    and _marker(node, names) is not None:
+                problems[f"{name} line {node.lineno}"] = f"{node.name} must be at the top level of the file to be a tool"
         marked = [(n, m) for n in functions if (m := _marker(n, names)) is not None]
         if not marked:
             continue
@@ -63,6 +114,8 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
             try:
                 if "error" in marker:
                     raise ScanError(marker["error"])
+                if _bindings(tree, node.name) > 1:
+                    raise ScanError("this name is given to something else in the same file, so another function could run")
                 schema, caller = _schema(node, caller_names)
             except ScanError as error:
                 problems[tool_id] = str(error)
@@ -91,7 +144,7 @@ def _dependencies(root: Path, start: Path) -> dict:
     queue = [start]
     while queue:
         path = queue.pop()
-        for found in _imported_files(root, path):
+        for found in imported_files(root, path):
             key = found.relative_to(root).as_posix()
             if found != start and key not in seen:
                 seen[key] = code_hash(found.read_bytes())
@@ -99,10 +152,24 @@ def _dependencies(root: Path, start: Path) -> dict:
     return dict(sorted(seen.items()))
 
 
-def _imported_files(root: Path, path: Path):
+def _bindings(tree: ast.Module, name: str) -> int:
+    """How many times a file gives this name a value at the top level."""
+    count = 0
+    for node in outside_functions(tree, main=True):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            count += node.name == name
+        elif isinstance(node, ast.Name):
+            count += node.id == name and not isinstance(node.ctx, ast.Load)
+        elif isinstance(node, ast.alias):
+            count += (node.asname or node.name.split(".")[0]) == name
+    return count
+
+
+def imported_files(root: Path, path: Path, tree: ast.Module | None = None):
+    """The project files one file imports."""
     modules: list[list[str]] = []
     package = list(path.relative_to(root).parts[:-1])
-    for node in ast.walk(ast.parse(path.read_bytes())):
+    for node in ast.walk(tree or ast.parse(path.read_bytes())):
         if isinstance(node, ast.Import):
             modules += [alias.name.split(".") for alias in node.names]
         elif isinstance(node, ast.ImportFrom):
@@ -112,10 +179,11 @@ def _imported_files(root: Path, path: Path):
             modules += [base + [alias.name] for alias in node.names]
     for parts in modules:
         for end in range(1, len(parts) + 1):
-            target = root.joinpath(*parts[:end])
-            for candidate in (target.parent / f"{target.name}.py", target / "__init__.py"):
-                if candidate.is_file() and not SKIP & set(candidate.relative_to(root).parts):
-                    yield candidate
+            for source in source_roots(root):
+                target = source.joinpath(*parts[:end])
+                for candidate in (target.parent / f"{target.name}.py", target / "__init__.py"):
+                    if candidate.is_file() and not NOT_CODE & set(candidate.relative_to(root).parts):
+                        yield candidate
 
 
 def _tool_names(tree: ast.Module) -> set[str]:
@@ -124,14 +192,21 @@ def _tool_names(tree: ast.Module) -> set[str]:
 
 
 def _imported_as(tree: ast.Module, name: str) -> set[str]:
-    """Local names given to `from toolscout import <name>`."""
-    return {
-        alias.asname or alias.name
-        for node in tree.body
-        if isinstance(node, ast.ImportFrom) and node.module == "toolscout"
-        for alias in node.names
-        if alias.name == name
-    }
+    """How a file can write toolscout's <name>: from the package, or as toolscout.<name>."""
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "toolscout" and not node.level:
+            found |= {alias.asname or alias.name for alias in node.names if alias.name == name}
+        elif isinstance(node, ast.Import):
+            found |= {f"{alias.asname or alias.name}.{name}" for alias in node.names if alias.name == "toolscout"}
+    return found
+
+
+def _written(node) -> str:
+    """tool or toolscout.tool, as text."""
+    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+        return f"{node.value.id}.{node.attr}"
+    return node.id if isinstance(node, ast.Name) else ""
 
 
 def _marker(node, names: set[str]) -> dict | None:
@@ -140,7 +215,7 @@ def _marker(node, names: set[str]) -> dict | None:
     for decorator in node.decorator_list:
         call = decorator if isinstance(decorator, ast.Call) else None
         target = call.func if call else decorator
-        if isinstance(target, ast.Name) and target.id in names:
+        if _written(target) in names:
             found.append(call)
     if not found:
         return None
@@ -178,7 +253,7 @@ def _schema(node, caller_names: set[str]) -> tuple[dict, str]:
 
     properties, required, callers = {}, [], []
     for arg, is_required in parameters:
-        if isinstance(arg.annotation, ast.Name) and arg.annotation.id in caller_names:
+        if _written(arg.annotation) in caller_names:
             callers.append(arg.arg)
             continue
         properties[arg.arg] = _json_type(arg.annotation, arg.arg)

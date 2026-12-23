@@ -13,12 +13,18 @@ Run `toolscout check` first: it finds most setup problems.
     `@tool(**settings)`.
 
 ??? question "My function is not found"
-    It must be top level, marked `@tool` imported exactly as `from toolscout import tool`, and not under a skipped
+    It must be top level, marked with `@tool` or `@toolscout.tool`, and not under a skipped
     folder (`tests`, `build`, `dist`, `.venv`, or `[scan] exclude`).
 
 ??? question "A tool went back to *pending* though I only changed a helper"
     That is intended: approval covers every project file the tool imports. See
     [what counts as a change](../concepts/tool-lifecycle.md#what-counts-as-a-change).
+
+??? question "Every tool went back to *pending* after an upgrade"
+    0.3 hashes code in a new way, once. Run `toolscout sync`, look at the new effects, and approve again.
+
+??? question "A tool that only reads waits for approval"
+    Run `toolscout show ID` to see why. If it is a false alarm, add its id to `[approval] trusted`.
 
 ## Calls
 

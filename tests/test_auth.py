@@ -215,7 +215,7 @@ def test_nobody_identified_means_restricted_tools_are_closed(library):
             return [m["id"] for m in found], errors
 
     found, errors = asyncio.run(over_a_local_connection())
-    assert found == [OPEN] and all(errors)
+    assert sorted(found) == [OPEN, ENV] and all(errors)  # the two anyone may use
     with pytest.raises(ToolError, match="not available"):
         runner.call(library, MINE, {})
 

@@ -13,3 +13,6 @@
 dist
 build
 PRODUCTION_CHECKLIST.md
+benchmarks/real/projects/
+benchmarks/real/results/
+site/

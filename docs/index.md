@@ -7,7 +7,7 @@ hide:
 
 <div class="ts-hero" markdown>
 
-<span class="ts-badge">v0.2.0 · Python 3.12+ · MIT</span>
+<span class="ts-badge">v0.3.0 · Python 3.12+ · MIT</span>
 
 # Give agents every tool.<br>Show them only the right one.
 
@@ -139,6 +139,10 @@ flowchart LR
 -   **Have an app?** Add ToolScout to FastAPI with your own login.
 
     [:octicons-arrow-right-24: FastAPI guide](getting-started/fastapi-app.md)
+
+-   **Is it for you?** Six use cases with code, and when not to use it.
+
+    [:octicons-arrow-right-24: Use cases](use-cases.md)
 
 -   **Going live?** HTTPS, secrets, processes, monitoring, CI.
 

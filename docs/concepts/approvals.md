@@ -5,7 +5,7 @@ ToolScout has **two different approvals**, and keeping them apart is the core of
 | | Approving a tool | Approving a call |
 |---|---|---|
 | Question | "May agents use this function at all?" | "Run this one change, with these arguments, now?" |
-| Command | `toolscout allow ID` or the review page | `toolscout approve CALL_ID` |
+| Command | `toolscout allow ID` or the review page | `toolscout approve CALL_ID` or the review page |
 | How often | Once, until the code changes | Every call of a tool that changes data |
 | Saved in | `toolscout.tools.json` (in git) | `.toolscout/state.db` (audit log) |
 

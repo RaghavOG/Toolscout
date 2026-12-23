@@ -24,8 +24,8 @@ A pending publisher does not reserve the name until the first upload.
 3. Tag and push:
 
    ```powershell
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 A version number can be uploaded only once. Publishing makes the code public, even if the repository is private.

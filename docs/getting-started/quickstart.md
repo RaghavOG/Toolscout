@@ -5,7 +5,7 @@ Every output below is real.
 
 ## 1. Mark functions
 
-Create a folder with one file:
+Create a folder with one file (or let `toolscout init --sample` write one for you):
 
 ```python title="orders.py"
 from toolscout import tool
@@ -120,6 +120,8 @@ $ python try.py
 The read ran at once. The refund is waiting.
 
 ## 6. Approve the write
+
+On the review page (`toolscout review`), where waiting calls are listed first, or from the command line:
 
 ```console
 $ toolscout pending

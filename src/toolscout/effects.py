@@ -7,19 +7,56 @@ result as "safe".
 """
 
 import ast
+import re
 import sys
 from pathlib import Path
 
-from toolscout.scanner import SKIP, _marker, _tool_names, excluded
+from toolscout.scanner import (
+    NOT_CODE,
+    _marker,
+    _tool_names,
+    excluded,
+    imported_files,
+    outside_functions,
+    python_files,
+    source_roots,
+)
 
-# Kinds that make a call wait for a person.
-CHANGES = {"database-write", "file-write", "delete", "process", "network-write", "state-write", "dynamic"}
-HTTP_WRITE = {"post", "put", "patch", "delete", "request", "send"}
-SQL_READ = ("select", "pragma", "explain")
+# Kinds that change something.
+CHANGES = {"database-write", "file-write", "delete", "process", "network-write", "library-write", "state-write", "dynamic"}
+HTTP_LIBRARIES = {"requests", "httpx", "aiohttp", "urllib3"}
+HTTP_WRITE = {"post", "put", "patch", "delete", "request", "send", "stream", "urlopen"}
+# Libraries where opening a connection already means talking to another machine in both directions.
+NETWORK_LIBRARIES = {"socket", "smtplib", "ftplib", "paramiko", "websocket", "websockets"}
 DOCUMENT_WRITES = {"commit", "insert_one", "insert_many", "update_one", "update_many", "delete_one",
-                   "delete_many", "replace_one", "save", "bulk_create", "bulk_update"}
+                   "delete_many", "replace_one", "find_one_and_update", "find_one_and_delete", "find_one_and_replace",
+                   "bulk_write", "save", "bulk_create", "bulk_update", "bulk_save_objects", "to_sql"}
 MUTATORS = {"append", "extend", "insert", "pop", "popitem", "clear", "update", "remove", "setdefault", "add", "discard"}
-
+PROCESS = {"os.system", "os.popen", "os.startfile", "os.kill", "os.killpg", "os.fork", "os.posix_spawn", "os.posix_spawnp",
+           "asyncio.create_subprocess_exec", "asyncio.create_subprocess_shell", "multiprocessing.Process", "pty.spawn"}
+SUBPROCESS = {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput"}
+DELETE = {"os.remove", "os.unlink", "os.rmdir", "os.removedirs", "shutil.rmtree", "pathlib.Path.unlink", "pathlib.Path.rmdir"}
+FILE_WRITE = {"os.rename", "os.renames", "os.replace", "os.link", "os.symlink", "os.truncate", "os.chown", "os.utime", "os.mkdir",
+              "os.makedirs", "os.chmod", "shutil.move", "shutil.copy", "shutil.copy2", "shutil.copyfile",
+              "shutil.copyfileobj", "shutil.copytree", "shutil.make_archive", "shutil.unpack_archive",
+              "urllib.request.urlretrieve"}
+FILE_WRITE_METHODS = {"write_text", "write_bytes", "mkdir", "makedirs", "touch", "chmod", "symlink_to", "hardlink_to",
+                      "extractall"}
+EXPORTS = {"to_csv", "to_excel", "to_parquet", "to_json", "to_pickle", "savefig"}
+DYNAMIC = {"eval", "exec", "__import__", "importlib.import_module", "runpy.run_path", "runpy.run_module",
+           *(f"{library}.{name}" for library in ("pickle", "marshal", "dill", "cloudpickle") for name in ("load", "loads"))}
+# An installed library's function whose name starts with one of these probably changes something.
+WRITE_VERBS = {"create", "insert", "update", "upsert", "delete", "remove", "destroy", "drop", "purge", "put", "patch", "post",
+               "send", "publish", "upload", "write", "cancel", "refund", "charge", "capture", "transfer", "pay", "terminate",
+               "invoke", "trigger", "submit", "revoke", "grant", "commit", "save", "set", "setex", "hset", "lpush", "rpush",
+               "sadd", "zadd", "xadd", "incr", "decr", "expire"}
+# ...unless it only makes an object in memory: create_engine(), create_async_client().
+IN_MEMORY = {"engine", "pool", "client", "session", "sessionmaker", "connection", "model", "logger", "app"}
+# These describe the web app around a tool. Calling them touches nothing.
+PLAIN_LIBRARIES = {"toolscout", "fastapi", "starlette", "pydantic", "typing_extensions"}
+# What runs when an object is made or used in a with statement.
+CONSTRUCTORS = ("__new__", "__init__", "__post_init__", "__enter__", "__exit__", "__aenter__", "__aexit__")
+PRAGMA_WRITES = {"optimize", "incremental_vacuum", "wal_checkpoint"}
 
 # Too common on built-in types to match against project methods by name.
 BUILTIN_NAMES = {"get", "items", "keys", "values", "join", "split", "format", "strip", "lower", "upper",
@@ -29,19 +66,23 @@ BUILTIN_NAMES = {"get", "items", "keys", "values", "join", "split", "format", "s
 class Project:
     def __init__(self, root: Path):
         self.root = root
+        self.sources = source_roots(root)
+        self.imported: set[str] = set()  # top names of everything the modules read so far import
         self._modules: dict = {}
+        self._files: dict = {}
+        self._facts: dict = {}
         self._methods: dict | None = None
 
     def methods(self, name: str) -> list[tuple[str, str]]:
         """Every project method with this name, as (file, "Class.method")."""
         if self._methods is None:
             self._methods = {}
-            for path in sorted(self.root.rglob("*.py")):
-                relative = path.relative_to(self.root)
-                module = None if SKIP & set(relative.parts) else self.module(relative.as_posix())
+            for path in python_files(self.root):
+                relative = path.relative_to(self.root).as_posix()
+                module = self.module(relative)
                 for key in module.functions if module else []:
                     if "." in key:
-                        self._methods.setdefault(key.split(".")[1], []).append((relative.as_posix(), key))
+                        self._methods.setdefault(key.split(".")[1], []).append((relative, key))
         return [] if name in BUILTIN_NAMES else self._methods.get(name, [])
 
     def module(self, file: str):
@@ -51,51 +92,188 @@ class Project:
             except (OSError, SyntaxError, ValueError):
                 self._modules[file] = None
             else:
-                self._modules[file] = _Module(self.root, file, tree)
+                self._modules[file] = _Module(self, file, tree)
         return self._modules[file]
 
-    def tree(self, file: str, function: str, seen: frozenset = frozenset()) -> dict:
-        """The function, its detected effects, and the project functions it calls."""
-        node = {"name": f"{file}:{function}", "effects": [], "calls": []}
+    def module_file(self, parts: tuple[str, ...]) -> str | None:
+        """The project file behind "a.b.c", if there is one."""
+        if parts not in self._files:
+            self._files[parts] = None
+            for source in self.sources:
+                base = source.joinpath(*parts)
+                for candidate in (base.parent / f"{base.name}.py", base / "__init__.py"):
+                    if self._files[parts] is None and candidate.is_file() \
+                            and not NOT_CODE & set(candidate.relative_to(self.root).parts):
+                        self._files[parts] = candidate.relative_to(self.root).as_posix()
+        return self._files[parts]
+
+    def owns(self, top: str) -> bool:
+        return any((source / top).is_dir() or (source / f"{top}.py").is_file() for source in self.sources)
+
+    def locate(self, dotted: str, depth: int = 0) -> list[tuple[str, str]]:
+        """The project functions a dotted name stands for, through re-exports. A class stands for its constructor."""
+        parts = tuple(dotted.replace("()", "").split("."))
+        for end in range(len(parts) - 1, 0, -1):
+            if file := self.module_file(parts[:end]):
+                return self._member(file, parts[end:], depth)
+        return []
+
+    def _member(self, file: str, rest: tuple[str, ...], depth: int) -> list[tuple[str, str]]:
         module = self.module(file)
-        definition = module.functions.get(function) if module else None
-        if definition is None:
-            return node
-        seen = seen | {(file, function)}
-        targets = []
+        if module is None or depth > 8:
+            return []
+        if ".".join(rest) in module.functions:
+            return [(file, ".".join(rest))]
+        if rest[0] in module.classes:
+            return self.constructor(file, rest[0], depth) if len(rest) == 1 else []
+        if rest[0] in module.names:  # imported there, so it lives somewhere else
+            return self.locate(".".join([module.names[rest[0]], *rest[1:]]), depth + 1)
+        for star in module.stars:
+            if found := self.locate(".".join([star, *rest]), depth + 1):
+                return found
+        return []
+
+    def constructor(self, file: str, name: str, depth: int = 0) -> list[tuple[str, str]]:
+        module = self.module(file)
+        found = [(file, f"{name}.{method}") for method in CONSTRUCTORS if f"{name}.{method}" in module.functions]
+        for base in module.classes[name].bases if depth <= 8 else []:
+            if isinstance(base, ast.Name) and base.id in module.classes and base.id != name:
+                found += self.constructor(file, base.id, depth + 1)
+            elif module.is_imported(base):
+                found += self.locate(module.dotted(base), depth + 1)
+        return found
+
+    def facts(self, file: str, function: str) -> tuple[list, list]:
+        """(detected effects, project functions it calls or passes on) for one function."""
+        if (file, function) not in self._facts:
+            module = self.module(file)
+            definition = module.functions.get(function) if module else None
+            self._facts[file, function] = self._read(module, definition) if definition else ([], [])
+        return self._facts[file, function]
+
+    def _read(self, module, definition) -> tuple[list, list]:
+        effects, targets = [], []
+        # A decorator from this project wraps the function, so its code runs too. Others, such as
+        # @router.delete, are not something the function does.
+        for decorator in definition.decorator_list:
+            targets += module.resolve(decorator.func if isinstance(decorator, ast.Call) else decorator)
+        local = _assigned(ast.walk(definition), definition)
         library = module.library_variables(definition)
-        # The body only: decorators such as @router.delete are not something the function does.
-        for item in (child for statement in definition.body for child in ast.walk(statement)):
-            node["effects"] += module.effects(item)
+        items = [child for statement in definition.body for child in ast.walk(statement)]
+        called = {id(item.func) for item in items if isinstance(item, ast.Call)}
+        for item in items:
+            effects += module.effects(item, local)
             if isinstance(item, ast.Call):
-                found = module.resolve(item.func)
-                matches = [found] if found else []
+                matches = module.resolve(item.func)
                 receiver = item.func.value if isinstance(item.func, ast.Attribute) else None
-                if not found and receiver is not None and not (isinstance(receiver, ast.Name) and receiver.id in library):
+                if not matches and receiver is not None and not (
+                        isinstance(receiver, ast.Name) and receiver.id in library):
                     matches = self.methods(item.func.attr)
-                targets += [t for t in matches if t not in seen and t not in targets]
-        node["calls"] = [self.tree(f, name, seen) for f, name in targets]
+                targets += matches
+            elif id(item) not in called:
+                passed, kinds = module.reference(item, local)
+                targets += passed
+                effects += kinds
+        return effects, list(dict.fromkeys(targets))
+
+    def tree(self, file: str, function: str, shown: set | None = None) -> dict:
+        """The function, its detected effects, and the project functions it calls. Each is expanded once."""
+        shown = set() if shown is None else shown
+        node = {"name": f"{file}:{function}", "effects": [], "calls": []}
+        if (file, function) in shown:
+            return node
+        shown.add((file, function))
+        effects, targets = self.facts(file, function)
+        node["effects"] = effects
+        node["calls"] = [self.tree(f, name, shown) for f, name in targets if (f, name) != (file, function)]
         return node
 
     def kinds(self, file: str, function: str) -> list[str]:
-        found: set = set()
-        stack = [self.tree(file, function)]
-        while stack:
-            node = stack.pop()
-            found.update(kind for kind, _, _ in node["effects"])
-            stack += node["calls"]
-        return sorted(found)
+        return sorted({kind for kind, _, _ in self._reached([(file, function)])})
+
+    def _reached(self, queue: list) -> list:
+        """The effects of these functions and everything they lead to."""
+        seen, found = set(queue), []
+        while queue:
+            effects, targets = self.facts(*queue.pop())
+            found += effects
+            queue += [t for t in targets if t not in seen]
+            seen.update(targets)
+        return found
+
+    def startup(self, file: str) -> list[str]:
+        """Changes made by code outside functions. It runs again on every call, because each call is a new process."""
+        queue, seen, found = [self.root / file], set(), []
+        while queue:
+            path = queue.pop(0)
+            relative = path.relative_to(self.root).as_posix()
+            module = None if relative in seen else self.module(relative)
+            seen.add(relative)
+            if module is None:
+                continue
+            queue += imported_files(self.root, path, module.tree)
+            for item in outside_functions(module.tree):
+                if isinstance(item, ast.Call):
+                    reached = module.effects(item, {}) + self._reached(module.resolve(item.func))
+                    kinds = sorted({k for k, _, _ in reached} & CHANGES - {"state-write", "library-write"})
+                    found += [f"{', '.join(kinds)}: {module.dotted(item.func)} ({relative} line {item.lineno})"] if kinds else []
+        return list(dict.fromkeys(found))
+
+
+def _assigned(items, definition=None) -> dict[str, list]:
+    """What each variable is set to: name -> values. None stands for a value that cannot be read off."""
+    found: dict[str, list] = {}
+
+    def note(target, value):
+        if isinstance(target, ast.Name):
+            found.setdefault(target.id, []).append(value)
+        elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self":
+            found.setdefault(f"self.{target.attr}", []).append(value)
+        elif isinstance(target, (ast.Tuple, ast.List)):
+            for item in target.elts:
+                note(item, None)
+        elif isinstance(target, ast.Starred):
+            note(target.value, None)
+
+    if definition is not None:
+        given = definition.args
+        for arg in [*given.posonlyargs, *given.args, *given.kwonlyargs, given.vararg, given.kwarg]:
+            if arg is not None:
+                note(ast.Name(arg.arg), _of_type(arg.annotation))
+    for node in items:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                note(target, node.value)
+        elif isinstance(node, ast.AnnAssign):
+            note(node.target, node.value or _of_type(node.annotation))
+        elif isinstance(node, ast.NamedExpr):
+            note(node.target, node.value)
+        elif isinstance(node, ast.withitem) and node.optional_vars:
+            note(node.optional_vars, node.context_expr)
+        elif isinstance(node, (ast.AugAssign, ast.For, ast.AsyncFor, ast.comprehension)):
+            note(node.target, None)
+    return found
+
+
+def _of_type(annotation):
+    """"client: httpx.Client" says as much as "client = httpx.Client()"."""
+    if isinstance(annotation, ast.BinOp):  # X | None
+        annotation = annotation.left
+    return ast.Call(annotation, [], []) if isinstance(annotation, (ast.Name, ast.Attribute)) else None
 
 
 class _Module:
-    def __init__(self, root: Path, file: str, tree: ast.Module):
-        self.root, self.file, self.tree = root, file, tree
-        self.functions = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
-        for cls in (n for n in tree.body if isinstance(n, ast.ClassDef)):
+    def __init__(self, project: Project, file: str, tree: ast.Module):
+        self.project, self.root, self.file, self.tree = project, project.root, file, tree
+        outside = list(outside_functions(tree, main=True))
+        self.functions = {n.name: n for n in outside if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        self.classes = {n.name: n for n in outside if isinstance(n, ast.ClassDef)}
+        for cls in self.classes.values():
             for n in cls.body:
                 if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     self.functions[f"{cls.name}.{n.name}"] = n
         self.names: dict = {}  # local name -> dotted name it stands for
+        self.stars: list[str] = []  # from x import *
         package = Path(file).parts[:-1]
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -106,9 +284,21 @@ class _Module:
                 base = list(package[: len(package) - node.level + 1]) if node.level else []
                 base += node.module.split(".") if node.module else []
                 for alias in node.names:
-                    self.names[alias.asname or alias.name] = ".".join([*base, alias.name])
+                    if alias.name == "*":
+                        self.stars.append(".".join(base))
+                    else:
+                        self.names[alias.asname or alias.name] = ".".join([*base, alias.name])
+        project.imported |= {name.split(".")[0] for name in self.names.values()}
         self.globals = {t.id for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign))
                         for t in (n.targets if isinstance(n, ast.Assign) else [n.target]) if isinstance(t, ast.Name)}
+        self.values = _assigned(outside)
+        inside = _assigned(ast.walk(tree))
+        self.values.update({name: values for name, values in inside.items() if name.startswith("self.")})
+
+    def is_imported(self, node) -> bool:
+        while isinstance(node, ast.Attribute):
+            node = node.value
+        return isinstance(node, ast.Name) and node.id in self.names
 
     def dotted(self, node) -> str:
         if isinstance(node, ast.Name):
@@ -119,26 +309,95 @@ class _Module:
             return f"{self.dotted(node.func)}()"
         return "?"
 
-    def resolve(self, function) -> tuple[str, str] | None:
-        """If a call goes to a function in this project, where is it?"""
-        if isinstance(function, ast.Name) and function.id in self.functions:
-            return self.file, function.id
+    def expand(self, node, local: dict, depth: int = 0) -> str:
+        """dotted(), with variables replaced by what made them: s.post -> requests.Session().post."""
+        if isinstance(node, ast.Await):
+            return self.expand(node.value, local, depth)
+        if isinstance(node, ast.Call):
+            return f"{self.expand(node.func, local, depth)}()"
+        if isinstance(node, ast.Name):
+            if node.id in local:
+                return self._made_by(local[node.id], local, depth) or node.id
+            if node.id in self.names:
+                return self._elsewhere(self.names[node.id], depth)
+            return self._made_by(self.values.get(node.id, []), {}, depth) or node.id
+        if isinstance(node, ast.Attribute):
+            if isinstance(node.value, ast.Name) and node.value.id == "self":
+                return self._made_by(self.values.get(f"self.{node.attr}", []), {}, depth) or f"self.{node.attr}"
+            return self._elsewhere(f"{self.expand(node.value, local, depth)}.{node.attr}", depth)
+        return "?"
+
+    def _made_by(self, values: list, local: dict, depth: int) -> str:
+        """When a variable has several values, one that comes from an import says the most."""
+        found = [self.expand(value, local, depth + 1) for value in values
+                 if isinstance(value, (ast.Call, ast.Name, ast.Attribute, ast.Await))] if depth < 6 else []
+        return next((name for name in found if name.split(".")[0] in self.project.imported), found[0] if found else "")
+
+    def _elsewhere(self, dotted: str, depth: int) -> str:
+        """A variable imported from another project file, replaced by what made it there."""
+        *module, name = dotted.split(".")
+        file = self.project.module_file(tuple(module)) if module and "()" not in dotted and depth < 6 else None
+        other = self.project.module(file) if file else None
+        if other is None or other is self or name not in other.values and name not in other.names:
+            return dotted
+        return other.expand(ast.Name(name), {}, depth + 1)
+
+    def resolve(self, function) -> list[tuple[str, str]]:
+        """If a call goes to a function or class of this project, where is it?"""
+        if isinstance(function, ast.Name):
+            if function.id in self.functions:
+                return [(self.file, function.id)]
+            if function.id in self.classes:
+                return self.project.constructor(self.file, function.id)
         # Only an imported name can stand for a module; a variable that happens to
         # share a file's name (any letter case, on Windows) cannot.
-        base_name = function
-        while isinstance(base_name, ast.Attribute):
-            base_name = base_name.value
-        if not (isinstance(base_name, ast.Name) and base_name.id in self.names):
-            return None
-        parts = self.dotted(function).split(".")
-        if len(parts) < 2:
-            return None
-        *module, name = parts
-        base = self.root.joinpath(*module)
-        for candidate in (base.parent / f"{base.name}.py", base / "__init__.py"):
-            if candidate.is_file() and not SKIP & set(candidate.relative_to(self.root).parts):
-                return candidate.relative_to(self.root).as_posix(), name
-        return None
+        if self.is_imported(function):
+            return self.project.locate(self.dotted(function))
+        if isinstance(function, ast.Name):
+            for star in self.stars:
+                if found := self.project.locate(f"{star}.{function.id}"):
+                    return found
+        return []
+
+    def reference(self, node, local: dict, depth: int = 0) -> tuple[list, list]:
+        """A function handed on instead of called, as in map(os.remove, paths) or {"wipe": wipe}. Assume it is called."""
+        if not isinstance(node, (ast.Name, ast.Attribute)) or not isinstance(node.ctx, ast.Load):
+            return [], []
+        if isinstance(node, ast.Name):
+            if node.id in local:
+                return [], []
+            if node.id in self.functions:
+                return [(self.file, node.id)], []
+            if node.id in ("eval", "exec"):
+                return [], [("dynamic", node.id, node.lineno)]
+            if node.id not in self.names:
+                return self._listed(node.id, depth)
+        if not self.is_imported(node) or self._base(node) in local:
+            return [], []
+        name = self.dotted(node)
+        head, last = name.split(".")[0], name.split(".")[-1]
+        kind = _named_kind(name) or ("network-write" if head in HTTP_LIBRARIES and last in HTTP_WRITE else None)
+        targets = [(file, function) for file, function in self.project.locate(name)
+                   if function.split(".")[-1] not in CONSTRUCTORS]
+        return targets, [(kind, name, node.lineno)] if kind else []
+
+    def _listed(self, name: str, depth: int) -> tuple[list, list]:
+        """The functions kept in a module-level variable: ACTIONS = {"refund": refund, "wipe": wipe}."""
+        targets, effects = [], []
+        for value in self.values.get(name, []) if depth < 3 else []:
+            items = list(ast.walk(value)) if value is not None else []
+            called = {id(item.func) for item in items if isinstance(item, ast.Call)}
+            for item in items:
+                if id(item) not in called:
+                    more, kinds = self.reference(item, {}, depth + 1)
+                    targets, effects = targets + more, effects + kinds
+        return targets, effects
+
+    @staticmethod
+    def _base(node) -> str:
+        while isinstance(node, ast.Attribute):
+            node = node.value
+        return node.id
 
     def library_variables(self, definition) -> set[str]:
         """Variables only ever made by a standard library call, e.g. db = sqlite3.connect(...).
@@ -159,17 +418,12 @@ class _Module:
         return library - other
 
     def _from_standard_library(self, value) -> bool:
-        if not isinstance(value, ast.Call):
+        if not isinstance(value, ast.Call) or not self.is_imported(value.func):
             return False
-        base = value.func
-        while isinstance(base, ast.Attribute):
-            base = base.value
-        if not (isinstance(base, ast.Name) and base.id in self.names):
-            return False
-        top = self.names[base.id].split(".")[0]
-        return top in sys.stdlib_module_names and not (self.root / f"{top}.py").exists()
+        top = self.names[self._base(value.func)].split(".")[0]
+        return top in sys.stdlib_module_names and not self.project.owns(top)
 
-    def effects(self, node) -> list[tuple[str, str, int]]:
+    def effects(self, node, local: dict) -> list[tuple[str, str, int]]:
         if isinstance(node, ast.Global):
             return [("state-write", f"global {', '.join(node.names)}", node.lineno)]
         if isinstance(node, (ast.Assign, ast.AugAssign, ast.Delete)):
@@ -179,47 +433,76 @@ class _Module:
                     and t.value.id in self.globals]
         if not isinstance(node, ast.Call):
             return []
-        name = self.dotted(node.func)
-        kind = self._call_kind(node, name)
-        return [(kind, name, node.lineno)] if kind else []
+        written, full = self.dotted(node.func), self.expand(node.func, local)
+        for name in dict.fromkeys((full, written)):
+            if kind := self._call_kind(node, name, local):
+                return [(kind, name, node.lineno)]
+        kind = self._library_kind(full)
+        return [(kind, full, node.lineno)] if kind else []
 
-    def _call_kind(self, node: ast.Call, name: str) -> str | None:
+    def _library_kind(self, name: str) -> str | None:
+        """A call into an installed library. Its code is not read, so its name has to do."""
+        head, last = name.split(".")[0], name.split(".")[-1].removesuffix("()")
+        if head not in self.project.imported or head in sys.stdlib_module_names or head in PLAIN_LIBRARIES \
+                or self.project.owns(head):
+            return None
+        words = last.split("_")
+        return "library-write" if words[0] in WRITE_VERBS and words[-1] not in IN_MEMORY else "library-call"
+
+    def _call_kind(self, node: ast.Call, name: str, local: dict) -> str | None:
         head, last = name.split(".")[0], name.split(".")[-1]
-        if name in ("eval", "exec", "__import__", "importlib.import_module") or isinstance(node.func, ast.Call) \
-                and self.dotted(node.func.func) == "getattr":
+        method = isinstance(node.func, ast.Attribute)
+        if kind := _named_kind(name):
+            return kind
+        # getattr(thing, name)(), directly or through a variable
+        if name == "getattr()":
             return "dynamic"
-        if head == "subprocess" or name in ("os.system", "os.popen") or name.startswith(("os.exec", "os.spawn")):
-            return "process"
-        if name in ("os.remove", "os.unlink", "os.rmdir", "os.removedirs", "shutil.rmtree") or last in ("unlink", "rmdir"):
+        if last in ("unlink", "rmdir"):
             return "delete"
-        if head in ("requests", "httpx", "aiohttp"):
+        if head in HTTP_LIBRARIES or name.startswith("http.client."):
+            if last in ("request", "stream", "urlopen") and node.args and isinstance(node.args[0], ast.Constant) \
+                    and str(node.args[0].value).upper() in ("GET", "HEAD", "OPTIONS"):
+                return "network-read"
             return "network-write" if last in HTTP_WRITE else "network-read"
-        if name == "urllib.request.urlopen":
-            return "network-write" if len(node.args) > 1 or any(k.arg == "data" for k in node.keywords) else "network-read"
-        if head == "socket" or head == "smtplib":
+        if name in ("urllib.request.urlopen", "urllib.request.Request"):
+            sends = len(node.args) > 1 or any(k.arg in ("data", "method") for k in node.keywords)
+            return "network-write" if sends else "network-read"
+        if head in NETWORK_LIBRARIES:
             return "network-write"
-        if name == "open" or last == "open" and isinstance(node.func, ast.Attribute):
-            return self._open_kind(node, 1 if name == "open" else 0)
-        if last in ("write_text", "write_bytes", "mkdir", "makedirs", "touch", "chmod") or name in (
-                "os.rename", "os.replace", "shutil.move", "shutil.copy", "shutil.copy2", "shutil.copyfile",
-                "shutil.copytree"):
+        if name == "os.open":
+            flags = node.args[1] if len(node.args) > 1 else None
+            return None if flags is not None and self.dotted(flags) == "os.O_RDONLY" else "file-write"
+        if name in ("open", "zipfile.ZipFile"):
+            return self._open_kind(node, 1)
+        if last == "open" and method and head != "webbrowser":
+            # gzip.open(file, mode) against Path(file).open(mode)
+            return self._open_kind(node, 1 if self.is_imported(node.func) and self._base(node.func) not in local else 0)
+        if last in FILE_WRITE_METHODS or last in EXPORTS and (node.args or node.keywords):
+            return "file-write"
+        # Path.rename(target) and Path.replace(target). Text and tables take other arguments.
+        if last in ("rename", "replace") and method and len(node.args) == 1 and not node.keywords:
             return "file-write"
         if last in ("execute", "executemany", "executescript"):
-            first = node.args[0] if node.args else None
-            # SQLAlchemy style: execute(text("..."))
-            if isinstance(first, ast.Call) and first.args:
-                first = first.args[0]
-            if isinstance(first, ast.Constant) and isinstance(first.value, str) \
-                    and first.value.lstrip().lower().startswith(SQL_READ) and last == "execute":
-                return "database-read"
+            return "database-read" if last == "execute" and self._only_reads(node, local) else "database-write"
+        if last in DOCUMENT_WRITES or last == "delete" and method or last == "add" and head.lower() in ("session", "db"):
             return "database-write"
-        if last in DOCUMENT_WRITES or last == "delete" and isinstance(node.func, ast.Attribute) \
-                or last == "add" and head.lower() in ("session", "db"):
-            return "database-write"
-        if last in MUTATORS and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) \
-                and node.func.value.id in self.globals:
+        if last in ("post", "patch") and method:  # a client that was passed in
+            return "network-write"
+        if last in MUTATORS and method and isinstance(node.func.value, ast.Name) and node.func.value.id in self.globals:
             return "state-write"
         return None
+
+    def _only_reads(self, node: ast.Call, local: dict) -> bool:
+        """execute() with SQL that is written out and only reads, directly or through a variable."""
+        first = node.args[0] if node.args else None
+        # SQLAlchemy style: execute(text("..."))
+        if isinstance(first, ast.Call) and first.args:
+            first = first.args[0]
+        texts = [first]
+        if isinstance(first, ast.Name):
+            texts = local[first.id] if first.id in local else self.values.get(first.id, [])
+        return bool(texts) and all(isinstance(t, ast.Constant) and isinstance(t.value, str) and sql_only_reads(t.value)
+                                   for t in texts)
 
     def _open_kind(self, node: ast.Call, position: int) -> str | None:
         mode = node.args[position] if len(node.args) > position else None
@@ -231,10 +514,37 @@ class _Module:
         return "file-write"
 
 
+def _named_kind(name: str) -> str | None:
+    """What a function does, when its full name alone says so."""
+    if name in DYNAMIC or name.startswith("ctypes."):
+        return "dynamic"
+    if name in PROCESS or name.startswith(("os.exec", "os.spawn")) or \
+            name.startswith("subprocess.") and name.removeprefix("subprocess.") in SUBPROCESS:
+        return "process"
+    if name in DELETE:
+        return "delete"
+    return "file-write" if name in FILE_WRITE else None
+
+
+def sql_only_reads(sql: str) -> bool:
+    """One statement that cannot change anything. When in doubt, no."""
+    sql = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.DOTALL).strip().rstrip("; \n\t").lower()
+    if ";" in sql:
+        return False
+    if sql.startswith("explain"):
+        # EXPLAIN ANALYZE really runs the statement.
+        rest = re.sub(r"^explain\s*(query\s+plan)?\s*", "", sql)
+        return not re.match(r"(\([^)]*)?\banaly[sz]e\b", rest) or bool(
+            re.search(r"\bselect\b", rest)) and not re.search(r"\b(insert|update|delete|merge|into|create)\b", rest)
+    if sql.startswith("pragma"):
+        return "=" not in sql and not PRAGMA_WRITES & set(re.findall(r"\w+", sql))
+    return bool(re.match(r"select\b", sql)) and not re.search(r"\binto\b", sql)
+
+
 def candidates(root: Path, exclude=()) -> list[dict]:
     """Public top-level functions that are not marked with @tool yet."""
     project, found = Project(root), []
-    for path in sorted(root.rglob("*.py")):
+    for path in python_files(root):
         relative = path.relative_to(root)
         module = None if excluded(relative, exclude) else project.module(relative.as_posix())
         if module is None:

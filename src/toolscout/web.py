@@ -59,7 +59,7 @@ def standalone(root: Path):
     settings = config.load(root)["server"]
     check = _access(root, settings["token_env"])
     inner = _http_app(root, "/" + settings["path"].strip("/"))
-    return _Guard(inner, check, set(settings["allowed_origins"]), _largest_request(root))
+    return _Guard(inner, check, set(settings["allowed_origins"]), _largest_request(root), health=True)
 
 
 def serve(root: Path) -> None:
@@ -183,11 +183,14 @@ def _token(variable: str) -> str:
 
 
 class _Guard:
-    def __init__(self, app, check, origins: set[str], largest: int):
-        self.app, self.check, self.origins, self.largest = app, check, origins, largest
+    def __init__(self, app, check, origins: set[str], largest: int, health: bool = False):
+        self.app, self.check, self.origins, self.largest, self.health = app, check, origins, largest, health
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http":
+            # For load balancers, which have no credentials. Says only that the process answers.
+            if self.health and scope["path"] == "/health" and scope["method"] in ("GET", "HEAD"):
+                return await PlainTextResponse("ok")(scope, receive, send)
             headers = dict(scope["headers"])
             origin = headers.get(b"origin")
             # Blocks web pages from reaching the server through the browser.

@@ -16,7 +16,7 @@ OPENAI_URL = "https://api.openai.com/v1"
 # "module:function": your own login, see docs/guides/own-login.md.
 AUTH_MODES = ("none", "shared", "signed")
 EFFECTS = ["database-write", "database-read", "file-write", "delete", "process", "network-write",
-           "network-read", "state-write", "dynamic"]
+           "network-read", "library-write", "library-call", "state-write", "dynamic"]
 
 DEFAULTS = {
     "embeddings": {"provider": "none", "model": "", "base_url": OPENAI_URL, "api_key_env": "",
@@ -27,7 +27,7 @@ DEFAULTS = {
                  "timeout": 30, "count": 5, "workers": 8},
     "search": {"provider": "builtin", "limit": 5, "max_limit": 20, "query_cache": 256},
     "approval": {"effects": ["database-write", "file-write", "delete", "process", "network-write",
-                             "state-write", "dynamic"], "trusted": [],
+                             "library-write", "state-write", "dynamic"], "trusted": [],
                  "dangerous": ["delete", "process", "dynamic"], "remote_dangerous": [],
                  "approver_must_differ": False},
     "run": {"python": "", "timeout": 30, "max_result_chars": 100_000, "approval_expiry": 3600,

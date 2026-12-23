@@ -25,34 +25,47 @@ def refund_order(order_id: str, caller: Caller) -> dict:
 lets you approve which functions agents may use, and gives the agent a search tool to find the right one when it
 needs it. Anything that changes data waits for a human, and your app's own login decides who may do what."
 
-Measured with `gpt-4o-mini` on real function descriptions ([details](benchmarks/)): at 100 tools, 84% fewer
+Measured with `gpt-4o-mini` on real function descriptions ([details](https://github.com/RaghavOG/Toolscout/tree/main/benchmarks/)): at 100 tools, 84% fewer
 tokens per task than loading every tool (1,219 against 7,839), and the right tool picked 89% of the time against
 76%. At 1,000 tools, with example requests on, the right tool is in the top 5 search results for 98.5% of plainly
-worded requests and 66% of vaguely worded ones ([search](docs/concepts/search.md)).
+worded requests and 66% of vaguely worded ones ([search](https://raghavog.github.io/Toolscout/concepts/search/)).
 
-## Try it (PowerShell, from this folder)
+## Try it
+
+Needs Python 3.12 or newer.
 
 ```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop sync
-.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop allow orders:get_order orders:list_orders
-.\.venv\Scripts\python.exe -m toolscout.cli --root examples\shop search "look up an order"
-.\.venv\Scripts\python.exe -m pytest -q
+pip install toolscout
+toolscout init --sample
+toolscout sync
+toolscout review
+toolscout connect
 ```
+
+That writes two sample tools, finds them, opens a page where you approve them, and prints the settings that connect
+Claude Code, Claude Desktop or Cursor. Ask the agent to save a note: the call appears on the review page, waiting
+for you.
+
+If your computer blocks new `.exe` files, use `python -m toolscout.cli` instead of `toolscout`.
+
+> Not on PyPI yet. Until the first release: `pip install git+https://github.com/RaghavOG/Toolscout.git`
 
 ## Documentation
 
-**Full documentation: https://raghavog.github.io/Toolscout/** (source in [`docs/`](docs/index.md); build it locally
+**Full documentation: https://raghavog.github.io/Toolscout/** (source in [`docs/`](https://github.com/RaghavOG/Toolscout/tree/main/docs); build it locally
 with `mkdocs serve`).
 
 | Start here | For |
 |---|---|
-| [Quickstart](docs/getting-started/quickstart.md) | Mark, approve, search and call a tool in five minutes |
-| [Add it to a FastAPI app](docs/getting-started/fastapi-app.md) | A real app with its own login ([starter project](examples/starter/README.md)) |
-| [Architecture](docs/concepts/architecture.md) | The components and the request pipeline |
-| [Who may connect](docs/guides/authentication.md) | Your own login, API keys, signed tokens, roles |
-| [Configuration](docs/reference/configuration.md) | Every setting |
-| [Going to production](docs/guides/production.md) | HTTPS, secrets, processes, monitoring, CI |
-| [Security model](SECURITY.md) | What it protects against, and what it does not |
+| [Quickstart](https://raghavog.github.io/Toolscout/getting-started/quickstart/) | Mark, approve, search and call a tool in five minutes |
+| [Add it to a FastAPI app](https://raghavog.github.io/Toolscout/getting-started/fastapi-app/) | A real app with its own login ([starter project](https://github.com/RaghavOG/Toolscout/blob/main/examples/starter/README.md)) |
+| [Use cases](https://raghavog.github.io/Toolscout/use-cases/) | Six use cases with tested code, and when not to use it |
+| [System design](https://raghavog.github.io/Toolscout/concepts/system-design/) | Every feature: how it was built, and why |
+| [Architecture](https://raghavog.github.io/Toolscout/concepts/architecture/) | The components and the request pipeline |
+| [Who may connect](https://raghavog.github.io/Toolscout/guides/authentication/) | Your own login, API keys, signed tokens, roles |
+| [Configuration](https://raghavog.github.io/Toolscout/reference/configuration/) | Every setting |
+| [Going to production](https://raghavog.github.io/Toolscout/guides/production/) | HTTPS, secrets, processes, monitoring, CI |
+| [Security model](https://github.com/RaghavOG/Toolscout/blob/main/SECURITY.md) | What it protects against, and what it does not |
 
 ## Three ways to serve it
 
@@ -67,8 +80,8 @@ toolscout.register(mcp, root=".", prefix="shop_")
 
 ```powershell
 # 3. On its own: stdio for a local agent, or HTTP
-.\.venv\Scripts\python.exe -m toolscout.cli mcp
-.\.venv\Scripts\python.exe -m toolscout.cli mcp --transport http
+toolscout mcp
+toolscout mcp --transport http
 ```
 
 Clients of a mounted route connect to `http://host:port/mcp/` (with the trailing slash).
@@ -98,13 +111,15 @@ Clients of a mounted route connect to `http://host:port/mcp/` (with the trailing
 
 ## Tools that change data
 
+Approve them on the review page (`toolscout review`) or from the command line:
+
 ```powershell
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> pending
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> approve <call_id> --by <your name>
-.\.venv\Scripts\python.exe -m toolscout.cli --root <project> log
+toolscout --root <project> pending
+toolscout --root <project> approve <call_id> --by <your name>
+toolscout --root <project> log
 ```
 
-A tool with a detected change (database or file write, delete, process, network write, shared state, `eval`) waits
+A tool with a detected change (database or file write, delete, process, network write, a library call that sounds like a write, shared state, `eval`) waits
 for approval even without `writes=True`. The detection reads source code only and errs towards false alarms; list
 a false alarm under `[approval] trusted`. `scan` lists functions that could become tools, and `show` prints one's
 call tree with what it touches.
@@ -123,4 +138,4 @@ call tree with what it touches.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/RaghavOG/Toolscout/blob/main/LICENSE).

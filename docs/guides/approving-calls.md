@@ -21,6 +21,11 @@ sequenceDiagram
     T-->>A: done, result
 ```
 
+## In your browser
+
+`toolscout review` lists waiting calls above the tools, with the arguments and who asked. Type your name and press
+**Approve and run** or **Deny**. Reload the page to see new calls. It is reachable only from the computer it runs on.
+
 ## Commands
 
 ```console
@@ -40,7 +45,7 @@ Rules:
 
 ## Who may approve
 
-Calls that change data wait until someone runs `toolscout approve <call_id>` (or `deny`). To stop people approving
+Anyone who can open the review page or run `toolscout approve` on the server. To stop people approving
 their own requests:
 
 ```toml
@@ -62,7 +67,7 @@ its database.
 
 A call waits when the tool's `writes` is true: you wrote `writes=True`, or [sync](../concepts/tool-lifecycle.md)
 detected an effect in `[approval] effects` (by default every change: database, file, delete, process, network
-write, module state, dynamic code), or the tool is [dangerous](dangerous-tools.md).
+write, a library function that sounds like a write, module state, dynamic code), or the tool is [dangerous](dangerous-tools.md).
 
 To let a tool you have checked run without waiting, list it as trusted. Dangerous tools wait anyway.
 

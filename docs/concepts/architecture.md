@@ -1,5 +1,8 @@
 # Architecture
 
+The parts and how a request moves through them. For how and why each feature was built, see
+[system design](system-design.md).
+
 ## Components
 
 ```mermaid
@@ -80,7 +83,7 @@ sequenceDiagram
     S->>S: approved? code hash unchanged? role? arguments match schema?
     alt tool changes data
         S->>S: store pending call (expires in 1 h)
-        Note over S: a person runs `toolscout approve`
+        Note over S: a person approves it
     end
     S->>W: start python -m toolscout.worker (timeout, your env minus secrets)
     W->>W: read the file, check its hash again, run the same bytes
@@ -125,7 +128,7 @@ server user's full access. See the [security model](security-model.md).
 | `limits.py`, `middleware.py` | Limits; your checks |
 | `runner.py`, `worker.py` | Checking and running calls |
 | `state.py` | Calls, audit log, revocations |
-| `review.py`, `readiness.py`, `cli.py` | Review page, `toolscout check`, command line |
+| `review.py`, `readiness.py`, `cli.py` | Review page and waiting calls, `toolscout check`, command line |
 
 ## Design choices
 

@@ -84,8 +84,9 @@ A model writes requests a user might type for each approved tool; search also ma
 | `remote_dangerous` | `[]` | Dangerous tool ids you do want offered over HTTP |
 | `approver_must_differ` | `false` | `approve` needs `--by`, and not the person who asked |
 
-[^1]: `database-write`, `file-write`, `delete`, `process`, `network-write`, `state-write`, `dynamic`. Also
-    available: `database-read`, `network-read`.
+[^1]: `database-write`, `file-write`, `delete`, `process`, `network-write`, `library-write`, `state-write`, `dynamic`.
+    Also available: `database-read`, `network-read`, `library-call`. Add `library-call` to be asked about every function
+    whose code ToolScout cannot read.
 
 `trusted` never overrides `@tool(writes=True)` or a dangerous tool. Run `sync` after changing these; affected tools
 go back to review.

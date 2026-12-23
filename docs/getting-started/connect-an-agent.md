@@ -11,6 +11,8 @@ ways to connect.
 | Limits | None | Per caller |
 | Use for | Your own agent on your own machine | Everyone else |
 
+`toolscout connect` prints the stdio settings below with your own paths filled in.
+
 ## Claude Code
 
 === "HTTP"

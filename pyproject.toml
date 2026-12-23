@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "toolscout"
-version = "0.2.0"
+version = "0.3.0"
 description = "Turn approved Python functions into agent tools, found by search over MCP."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -23,7 +23,7 @@ dependencies = ["fastmcp>=3,<4", "pyjwt>=2.8", "starlette"]
 [project.optional-dependencies]
 fast = ["numpy>=1.26"]
 local = ["fastembed"]
-dev = ["pytest", "fastapi", "ruff", "numpy>=1.26"]
+dev = ["pytest", "pytest-xdist", "fastapi", "ruff", "numpy>=1.26"]
 docs = ["mkdocs-material>=9.6,<10"]
 
 [project.urls]
@@ -33,6 +33,10 @@ Documentation = "https://raghavog.github.io/Toolscout/"
 
 [project.scripts]
 toolscout = "toolscout.cli:main"
+
+# Only what is listed: a folder may hold private notes that git ignores.
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "examples", "README.md", "CHANGELOG.md", "SECURITY.md", "LICENSE", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/toolscout"]

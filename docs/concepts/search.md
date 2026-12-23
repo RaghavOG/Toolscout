@@ -18,7 +18,7 @@ flowchart LR
     R -->|yes| M["A model reorders<br>the top 20"] --> T
 ```
 
-1. **Filter.** Only approved tools whose code still matches, that this caller [may use](../guides/roles.md), and
+1. **Filter.** Only approved tools that this caller [may use](../guides/roles.md), and
    that are [reachable](../guides/dangerous-tools.md) over this connection. A hidden tool never appears, whatever
    the search engine returns.
 2. **Score.** Without an embedding model: [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) keyword ranking over
@@ -30,7 +30,8 @@ flowchart LR
 4. **Rerank** (optional). A chat model sees the request and the top 20 tools' ids and first lines, and returns them
    in a better order.
 5. **Return** the top `limit` (default 5, at most `max_limit`), each with `id`, `description`, `parameters`,
-   `required`, and `needs_approval` when the tool changes data.
+   `required`, and `needs_approval` when the tool changes data. If the caller has no more tools than `limit`, all of them
+   are returned, best first.
 
 ## Why example requests
 

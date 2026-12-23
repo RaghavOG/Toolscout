@@ -23,8 +23,8 @@ def refund_duplicate(payment_id: str, reason: str | None = None, *, caller: Call
 | Top-level function in a `.py` file under the project root | Methods, nested and lambda functions are not found |
 | A type hint on every parameter | The schema is built from them; see [allowed types](../concepts/static-analysis.md#parameter-schemas-from-type-hints) |
 | A docstring | It is what search reads and what the agent sees |
-| Returns JSON-serialisable data | `dict`, `list`, `str`, numbers, `bool`, `None` |
-| `from toolscout import Caller, tool`, exactly | Settings are read from source code |
+| Returns data | Text, numbers, `bool`, `None`, lists and dicts. Dates, `Decimal`, `UUID`, enums, sets, dataclasses and Pydantic models inside them are converted. Other objects are refused |
+| One function per name in a file | A second `def` with the same name would run instead of the one you approved |
 
 The tool's id is `module.path:function`, from its file: `tools/billing.py` gives `tools.billing:refund_duplicate`.
 
@@ -91,8 +91,8 @@ should treat it as an answer.
 
 ## Printing and logging
 
-Each call runs in its own process; anything printed is ignored and cannot be mistaken for the result. Use `logging`
-for diagnostics.
+Each call runs in its own process; anything it prints or logs is discarded and cannot be mistaken for the result. When a
+tool raises, the traceback goes to the server's log under `toolscout.runner`. To keep more, log to a file or service.
 
 ## Database connections and settings
 
@@ -106,14 +106,14 @@ env_file = "tools.env"      # DATABASE_URL=..., one per line
 
 ## Changes it makes
 
-ToolScout [detects](../concepts/static-analysis.md) most writes. When it cannot see them, for example inside a
-library like `stripe` or `boto3`, say so:
+ToolScout [detects](../concepts/static-analysis.md) most writes. Inside a library it
+goes by the function's name (`stripe.Refund.create`). When the name gives nothing away, say so:
 
 ```python
 @tool(writes=True)
-def create_invoice(customer_id: str, amount: float) -> dict:
-    """Create and send an invoice."""
-    return stripe.Invoice.create(customer=customer_id, ...)
+def close_books(month: str) -> dict:
+    """Close the accounts for one month."""
+    return ledger.process(month)
 ```
 
 Mark irreversible actions `dangerous=True` to keep them [off HTTP](dangerous-tools.md).

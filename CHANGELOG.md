@@ -1,5 +1,36 @@
 # Changes
 
+## 0.3.0
+
+**Run `toolscout sync` and approve your tools again after upgrading.** Code is hashed in a new way, and more changes are
+detected, so every tool goes back to review once.
+
+### Fixed: changes that ran without asking
+These were not detected, so a tool doing them could run without a person:
+- HTTP clients kept in a variable (`httpx.Client()`, `requests.Session()`), `httpx.stream`, `http.client`.
+- Functions re-exported by a package, called through a class's `__init__`, handed on (`map(os.remove, ...)`), or kept in a
+  dictionary. Helpers in `src/` layouts and in folders named `build`, `dist` or `tests`.
+- SQL with a second statement after `;`, `EXPLAIN ANALYZE` of a write, `SELECT ... INTO`, `PRAGMA name = value`.
+- `Path.rename`, `gzip.open(..., "w")`, `asyncio` and `multiprocessing` processes, `pickle.loads`.
+- A function defined twice in a file: the first was reviewed, the second ran. Now refused.
+
+### Fixed: reliability
+- Tools approved on Python 3.12 were refused as changed on 3.13.
+- `sync` could take minutes on code with many layers of helpers, and read virtual environments not named `venv`.
+- A tool that died while writing its result left the call "running" for ever.
+- Keyword search ignored words outside the Latin alphabet.
+- `@toolscout.tool` was silently ignored.
+
+### New
+- `library-write`: a function of an installed library that sounds like a change (`stripe.Refund.create`) waits for a
+  person. `library-call` shows the rest.
+- Waiting calls on the review page, with buttons to approve or deny.
+- `toolscout connect`, `toolscout init --sample`, `toolscout --version`, and `GET /health`.
+- Tools may return dates, `Decimal`, `UUID`, enums, sets, dataclasses and Pydantic models.
+- When a tool fails, its traceback is written to the server's log.
+- With five tools or fewer, search returns all of them, best first.
+- Docs: use cases with tested code, and a full system design.
+
 ## 0.2.0
 
 ### Who may connect

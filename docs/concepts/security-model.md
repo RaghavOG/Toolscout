@@ -39,10 +39,8 @@ flowchart LR
 | Secrets leak into tool code | Token and secret variables removed from the tool's environment |
 
 ## What ToolScout does
-
-## What ToolScout does
 - A function is callable only after you approve it, and only while its code matches.
-- Tools that change data wait for `toolscout approve <id>`. Each request runs at most once and expires after an hour.
+- Tools that change data wait for a person, on the command line or the review page. Each request runs at most once and expires after an hour.
 - Approval is not available through MCP. With `approver_must_differ`, nobody can approve their own call, and the
   approver is recorded.
 - **Dangerous tools** (detected deletes, processes, `eval`, or marked `dangerous=True`) are not offered over HTTP
@@ -71,8 +69,8 @@ flowchart LR
   are trusted completely. They must not print, or the stdio MCP connection breaks.
 - **It is not a sandbox.** Tool code has the server user's full access, including other environment variables and
   files such as the call database.
-- **Write and danger detection are incomplete.** Effects inside installed libraries or decided at run time are
-  missed, so a function that changes data can still run without approval. Label such functions `writes=True` or
+- **Write and danger detection are incomplete.** Installed libraries are judged by function name only, and effects
+  decided at run time are missed, so a function that changes data can still run without approval. Label such functions `writes=True` or
   `dangerous=True`.
 - **A tool must check record ownership itself.** A role says who may call it, not which records they may ask for.
 - An agent with shell or file access to the project can run `approve` or edit the tool list. `--by` records a name;

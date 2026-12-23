@@ -1,7 +1,7 @@
 # Publishing. Nothing is published by an ordinary push.
 #   Try it first:  Actions > Release > Run workflow   -> TestPyPI
-#   For real:      git tag v0.1.0 && git push origin v0.1.0   -> PyPI
-# Needs a "trusted publisher" set up on PyPI/TestPyPI (see docs/RELEASING.md). No token is stored.
+#   For real:      git tag v0.3.0 && git push origin v0.3.0   -> PyPI
+# Needs a "trusted publisher" set up on PyPI/TestPyPI (see docs/project/releasing.md). No token is stored.
 name: Release
 
 on:

@@ -13,6 +13,11 @@ MCP server. Everything after that is an [MCP tool result or error](mcp-tools.md)
 
 Checks run in that order: origin, login, size.
 
+## Health check
+
+`toolscout mcp --transport http` answers `GET /health` with `ok` and no login, for load balancers. It says only that the
+process is running. A route added with `mount()` has none: use your app's own.
+
 ## Sending credentials
 
 | `[auth] mode` | Client sends |

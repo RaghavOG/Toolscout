@@ -1,7 +1,7 @@
 # Command line
 
 Form: `toolscout [--root <project>] <command>`, or `python -m toolscout.cli ...` where the `toolscout` command
-is blocked. `--root` goes before the command and defaults to the current folder.
+is blocked. `toolscout --version` prints the version. `--root` goes before the command and defaults to the current folder.
 
 Two different approvals:
 - `allow` approves a **tool** (this function may be offered to agents).
@@ -11,11 +11,12 @@ Two different approvals:
 
 | Command | What it does | Changes |
 |---|---|---|
-| `init` | Writes `toolscout.toml` with every setting commented out. Never overwrites. | New file |
+| `init [--sample]` | Writes `toolscout.toml` with every setting commented out. `--sample` adds `sample_tools.py`, two tools to try. Never overwrites. | New files |
+| `connect [--name NAME]` | Prints the command for Claude Code and the JSON for Claude Desktop, Cursor and others, with full paths. | Nothing |
 | `config` | Prints the settings in use and whether each needed key variable is set. Never prints a key. | Nothing |
 | `check` | Lists what to fix before production: how callers are identified, missing secrets, limits that are off, dangerous tools, tools that take a person's id without the caller, an out-of-date tool list. Exits with 1 on a problem. | Nothing |
 | `scan` | Lists public top-level functions **not** yet marked `@tool`, what each was detected to touch, and whether it needs type hints or a docstring. Reads source only. | Nothing |
-| `show module:function` | Prints the call tree of one function with each detected effect and its line. Reads source only. | Nothing |
+| `show module:function` | Prints the call tree of one function with each detected effect and its line, and any change made by code outside functions. Reads source only. | Nothing |
 
 ## Choosing tools
 
@@ -26,7 +27,7 @@ Two different approvals:
 | `list` | Each tool: status (pending, approved, blocked), reads or writes, id, effects, roles, and `DANGEROUS` where it applies. | Nothing |
 | `allow ID...` | Approves tools. With embeddings or examples on, prepares their search now. | Tool list, search cache |
 | `block ID...` | Blocks tools. A blocked tool stays blocked when its code changes. | Tool list |
-| `review [--port N] [--no-browser]` | Runs `sync`, then a local page with call trees and Approve/Block buttons. Stop with Ctrl+C. | Tool list |
+| `review [--port N] [--no-browser]` | Runs `sync`, then a local page with waiting calls and every tool's call tree, with buttons to approve or refuse. Stop with Ctrl+C. | Tool list; runs calls you approve |
 | `search "text"` | What an agent would get from `search_tools`: approved tools only. | Search cache |
 
 ## Running

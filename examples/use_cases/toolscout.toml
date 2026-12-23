@@ -1,0 +1,4 @@
+# query() runs whatever SQL it is given, so ToolScout cannot tell that it only reads.
+# You can: the connection is opened read-only. Trusted tools run without asking.
+[approval]
+trusted = ["reports:monthly_sales", "reports:top_customers"]

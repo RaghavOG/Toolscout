@@ -37,8 +37,8 @@ they touch, to help you choose. See [writing tools](../guides/writing-tools.md).
 
 ## 2. Sync
 
-`toolscout sync` reads every `.py` file under the project root (skipping `.venv`, `venv`, `.git`, `__pycache__`,
-`node_modules`, `.toolscout`, `tests`, `build`, `dist` and anything in `[scan] exclude`) and records, for each
+`toolscout sync` reads every `.py` file under the project root (skipping virtual environments of any name, `.git`,
+`node_modules`, `tests`, `build`, `dist` and anything in `[scan] exclude`) and records, for each
 tool:
 
 | Field | From |

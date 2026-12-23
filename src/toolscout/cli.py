@@ -1,20 +1,57 @@
 """Command line: init, config, sync, list, allow, block, search, scan, show, review, pending, approve, deny, log,
-check, token, mcp."""
+check, connect, token, mcp."""
 
 import argparse
+import json
 import os
+import subprocess
 import sys
 from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 
 from toolscout import auth, config, effects, index, registry, runner, state
 
+SAMPLE_FILE = "sample_tools.py"
+SAMPLE = '''"""Two tools to try ToolScout with. Replace them with your own functions."""
+
+import json
+from pathlib import Path
+
+from toolscout import tool
+
+NOTES = Path(__file__).with_name("notes.json")
+
+
+def read() -> list[str]:
+    return json.loads(NOTES.read_text(encoding="utf-8")) if NOTES.exists() else []
+
+
+@tool
+def find_notes(word: str) -> list:
+    """Find saved notes that contain a word."""
+    return [note for note in read() if word.lower() in note.lower()]
+
+
+@tool
+def add_note(text: str) -> dict:
+    """Save a new note."""
+    notes = [*read(), text]
+    NOTES.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
+    return {"saved": text, "total": len(notes)}
+'''
+
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # a Windows console may not know every character
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(prog="toolscout")
+    parser.add_argument("--version", action="version", version=f"toolscout {version('toolscout')}")
     parser.add_argument("--root", default=".", help="project folder (default: current)")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("init", help="write a commented toolscout.toml")
+    start = commands.add_parser("init", help="write a commented toolscout.toml")
+    start.add_argument("--sample", action="store_true", help=f"also write {SAMPLE_FILE}, two tools to try")
     commands.add_parser("config", help="show the settings in use")
     sync = commands.add_parser("sync", help="find @tool functions")
     sync.add_argument("--check", action="store_true", help="write nothing, fail if the list is out of date")
@@ -34,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         decision.add_argument("--by", default="", help="who is deciding (required with approver_must_differ)")
     commands.add_parser("check", help="list what to fix before going to production")
     commands.add_parser("log", help="show recent activity")
+    link = commands.add_parser("connect", help="print the settings that connect an agent on this computer")
+    link.add_argument("--name", default="", help="what the agent calls this server (default: server.name)")
     token = commands.add_parser("token", help="signed tokens for individual users").add_subparsers(
         dest="action", required=True)
     token.add_parser("secret", help="print a new random signing secret")
@@ -51,11 +90,14 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command == "init":
-            path = root / config.FILE
-            if path.exists():
-                raise registry.ToolError(f"{path} already exists, nothing changed.")
-            path.write_text(config.template(), encoding="utf-8")
-            print(f"Wrote {path}")
+            files = {root / config.FILE: config.template(), **({root / SAMPLE_FILE: SAMPLE} if args.sample else {})}
+            for path in files:
+                if path.exists():
+                    raise registry.ToolError(f"{path} already exists, nothing changed.")
+            for path, text in files.items():
+                path.write_text(text, encoding="utf-8")
+                print(f"Wrote {path}")
+            print("Next: " + ("" if args.sample else "mark a function with @tool, then ") + "toolscout sync, toolscout review")
         elif args.command == "config":
             _show_config(root)
         elif args.command == "sync":
@@ -97,10 +139,13 @@ def main(argv: list[str] | None = None) -> int:
             module, _, function = args.id.partition(":")
             base = Path(*module.split("."))
             file = f"{base.as_posix()}.py"
-            loaded = effects.Project(root).module(file)
+            project = effects.Project(root)
+            loaded = project.module(file)
             if loaded is None or function not in loaded.functions:
                 raise registry.ToolError(f"No function {args.id}")
-            print("\n".join(effects.render(effects.Project(root).tree(file, function))))
+            print("\n".join(effects.render(project.tree(file, function))))
+            for line in project.startup(file):
+                print(f"Before every call, outside functions: {line}")
             print("Detected effects only; absence is not proof of safety.")
         elif args.command == "review":
             from toolscout import review
@@ -129,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{level:<7} {message}")
             print("no problems found" if not found else f"{len(found)} item(s)")
             return 1 if any(level == "problem" for level, _ in found) else 0
+        elif args.command == "connect":
+            _connect(root, args.name or config.load(root)["server"]["name"])
         elif args.command == "token":
             _token(root, args)
         else:
@@ -146,6 +193,17 @@ def main(argv: list[str] | None = None) -> int:
         print(error, file=sys.stderr)
         return 1
     return 0
+
+
+def _connect(root: Path, name: str) -> None:
+    """Full paths, because an agent does not start in your project or your virtual environment."""
+    command = [sys.executable, "-m", "toolscout.cli", "--root", str(root), "mcp", "--transport", "stdio"]
+    print("Claude Code:\n")
+    print(f"  {subprocess.list2cmdline(['claude', 'mcp', 'add', name, '--', *command])}")
+    print("\nClaude Desktop, Cursor and other clients with an mcpServers setting:\n")
+    print(json.dumps({"mcpServers": {name: {"command": command[0], "args": command[1:]}}}, indent=2, ensure_ascii=False))
+    approved = sum(entry["status"] == "approved" for entry in registry.load(root).values())
+    print(f"\n{approved} approved tool(s) would be offered." + ("" if approved else " Run toolscout review first."))
 
 
 def _token(root: Path, args) -> None:

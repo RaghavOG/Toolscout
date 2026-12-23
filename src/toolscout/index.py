@@ -183,6 +183,10 @@ def search(root: Path, query: str, limit: int = 0, allow=None, parameters: bool 
         ranking = rerank.apply(root, query, ranking, catalog.tools)
     except rerank.RerankError as error:
         log.warning("keeping the original order: %s", error)
+    # When everything fits in one answer, leave nothing out: the agent can judge a handful of tools itself.
+    usable = [i for i in catalog.tools if allowed is None or i in allowed]
+    if settings["provider"] == "builtin" and len(usable) <= limit:
+        ranking = [*ranking, *(i for i in usable if i not in ranking)]
     found = [{"id": i, "description": catalog.tools[i]["description"].split("\n")[0]} for i in ranking[:limit]]
     if parameters:
         for match in found:
@@ -303,7 +307,8 @@ def _refresh_keywords(db, tools: dict, extra: dict | None = None) -> None:
 
 
 def _keyword_ranking(db, query: str, allowed: set | None = None) -> list[str]:
-    terms = re.findall(r"[A-Za-z0-9]+", query)
+    # Runs of ASCII letters and digits, and of anything outside ASCII, so every language can be searched.
+    terms = re.findall(r"[A-Za-z0-9\u0080-\U0010ffff]+", query)
     if not terms:
         return []
     match = " OR ".join(f'"{term}"' for term in terms)

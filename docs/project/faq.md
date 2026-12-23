@@ -27,12 +27,13 @@ No. Each call runs in its own process for isolation and a time limit, with the s
 No. There is no approve tool over MCP; approval is a command a person runs.
 
 **How do I approve from Slack or a web page?**
-Not built in yet. Approval is the command line (`toolscout pending`, `approve`, `deny`); you can call
-`toolscout.runner.approve` from your own admin page.
+There is a local page (`toolscout review`) and the command line. For Slack or your own admin page, call
+`toolscout.runner.approve(root, call_id, by)` from your code.
 
 **Does it scale to several servers?**
 Yes, with a shared [call store and limit counter](../guides/custom-backends.md). The HTTP route is stateless when
 callers are identified. Only SQLite and in-memory counting are included.
 
 **Is it on PyPI?**
-Not yet; install from the repository. See [installation](../getting-started/installation.md).
+Not yet. The package is built and tested on every push; the first release is waiting for its author. Until then see
+[installation](../getting-started/installation.md).
