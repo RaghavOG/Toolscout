@@ -18,3 +18,11 @@ examples/use_cases/sales.db
 examples/use_cases/flags.json
 examples/use_cases/toolscout.tools.json
 site/
+
+# wayrune:begin hash=eadeaecd7af72eb3
+.wayrune/.write-lock
+.wayrune/tmp/
+.wayrune/run/
+.wayrune/site/
+.wayrune/proposals/
+# wayrune:end

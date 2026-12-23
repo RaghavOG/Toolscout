@@ -139,3 +139,11 @@ call tree with what it touches.
 ## Licence
 
 MIT. See [LICENSE](https://github.com/RaghavOG/Toolscout/blob/main/LICENSE).
+
+<!-- wayrune:begin hash=9353b29d585ec02c -->
+## How this codebase works
+
+[docs/wayrune/INDEX.md](docs/wayrune/INDEX.md) lists the areas, runtime
+flows and data stores, with links to the source behind each.
+[UNKNOWNS.md](docs/wayrune/UNKNOWNS.md) lists what is not understood yet.
+<!-- wayrune:end -->

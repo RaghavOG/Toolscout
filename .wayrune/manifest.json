@@ -1,0 +1,22 @@
+{
+  "DEVELOPMENT.md": "0cc073ab9b2240b7",
+  "INDEX.md": "f1753fcc81e21829",
+  "SYSTEM.md": "e8ad205a7e1081cd",
+  "UNKNOWNS.md": "fb2e9853785955aa",
+  "areas/approvals.md": "fe0bd69db0aeac0d",
+  "areas/benchmarks.md": "925997271c3d1d43",
+  "areas/config-cli.md": "70196d6d1f3b3b26",
+  "areas/docs-delivery.md": "aa2ff035440fa43c",
+  "areas/examples.md": "919f4ed3d280f1d9",
+  "areas/execution.md": "39752066178590c5",
+  "areas/scanning.md": "7e14b32205febba4",
+  "areas/search.md": "b3198141cb856230",
+  "areas/server.md": "c69e03d695f3ada2",
+  "data/search-index.md": "9157e7edd8d5c48f",
+  "data/state.md": "197e7faad68adb61",
+  "data/tool-list.md": "4b805eb0a0517d22",
+  "flows/call-approval.md": "4f55d34a65a8cb74",
+  "flows/tool-approval.md": "cdad78c2883b83f7",
+  "flows/tool-call.md": "199a71a76c1e920c",
+  "flows/tool-search.md": "fbd9d33d286c544e"
+}

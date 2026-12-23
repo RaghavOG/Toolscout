@@ -1,0 +1,114 @@
+{
+  "units": [
+    {
+      "id": "scan-review",
+      "title": "Scanning, effect detection and review",
+      "globs": [
+        "src/toolscout/scanner.py",
+        "src/toolscout/effects.py",
+        "src/toolscout/sdk.py",
+        "src/toolscout/registry.py",
+        "src/toolscout/review.py",
+        "tests/test_effects.py"
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Tool search",
+      "globs": [
+        "src/toolscout/index.py",
+        "src/toolscout/embeddings.py",
+        "src/toolscout/examples.py",
+        "src/toolscout/rerank.py",
+        "tests/test_cache.py",
+        "tests/test_examples.py",
+        "tests/test_numpy.py"
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Running calls, state and limits",
+      "globs": [
+        "src/toolscout/runner.py",
+        "src/toolscout/worker.py",
+        "src/toolscout/state.py",
+        "src/toolscout/limits.py",
+        "src/toolscout/middleware.py",
+        "tests/test_limits.py",
+        "tests/test_reliability.py"
+      ]
+    },
+    {
+      "id": "gateway",
+      "title": "MCP server, web app, login, config and CLI",
+      "globs": [
+        "src/toolscout/__init__.py",
+        "src/toolscout/py.typed",
+        "src/toolscout/server.py",
+        "src/toolscout/web.py",
+        "src/toolscout/auth.py",
+        "src/toolscout/logins.py",
+        "src/toolscout/cli.py",
+        "src/toolscout/config.py",
+        "src/toolscout/readiness.py",
+        "tests/test_auth.py",
+        "tests/test_login.py",
+        "tests/test_config.py",
+        "tests/test_toolscout.py"
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Example projects",
+      "globs": [
+        "examples/**",
+        "tests/test_use_cases.py"
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "Benchmarks",
+      "globs": [
+        "benchmarks/*.py",
+        "benchmarks/*.md",
+        "benchmarks/real/*.py"
+      ]
+    },
+    {
+      "id": "docs-delivery",
+      "title": "Docs site, packaging and CI",
+      "globs": [
+        "docs/**",
+        "mkdocs.yml",
+        "README.md",
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "pyproject.toml",
+        "Dockerfile.test",
+        ".dockerignore",
+        ".github/workflows/*"
+      ]
+    }
+  ],
+  "accounted": [
+    {
+      "globs": [
+        "benchmarks/examples_v1.json",
+        "benchmarks/real/queries.json",
+        "benchmarks/real/queries_hard.json",
+        "benchmarks/real/results/**"
+      ],
+      "reason": "generated",
+      "note": "Requests written by a model and results saved by the benchmark scripts"
+    },
+    {
+      "globs": [
+        ".gitignore",
+        ".env.example",
+        "LICENSE"
+      ],
+      "reason": "shared",
+      "note": "Root files used by the whole repository"
+    }
+  ]
+}

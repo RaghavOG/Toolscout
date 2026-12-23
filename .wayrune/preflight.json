@@ -1,0 +1,25 @@
+{
+  "commit": "f3ef30c2c2ec63a14fa8b0f4eb35c18bb870888a",
+  "files": 174,
+  "excluded": {},
+  "secret_files": [],
+  "languages": {
+    "Python": 62,
+    "CSS": 1
+  },
+  "manifests": [
+    {
+      "file": "pyproject.toml",
+      "manager": "python",
+      "commands": {
+        "test": "python -m pytest"
+      }
+    }
+  ],
+  "commands": {
+    "test": {
+      "command": "python -m pytest",
+      "from": "pyproject.toml"
+    }
+  }
+}
