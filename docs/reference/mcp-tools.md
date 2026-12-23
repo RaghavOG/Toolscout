@@ -78,6 +78,7 @@ get_call(call_id: str) -> dict
 | `status` | Meaning |
 |---|---|
 | `pending` | Waiting for a person |
+| `running` | Approved and being run now |
 | `done` | Approved and run; `result` holds the answer |
 | `failed` | Approved but failed; `result` holds the reason |
 | `denied` | A person refused it |

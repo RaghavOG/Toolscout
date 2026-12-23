@@ -105,7 +105,7 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
         if not marked:
             continue
         try:
-            dependencies = _dependencies(root, path)
+            dependencies = dependency_hashes(root, path)
         except (OSError, SyntaxError, ValueError) as error:
             problems[name] = f"a file it imports cannot be parsed ({error})"
             continue
@@ -138,7 +138,7 @@ def scan(root: Path, exclude=()) -> tuple[dict, dict]:
     return tools, problems
 
 
-def _dependencies(root: Path, start: Path) -> dict:
+def dependency_hashes(root: Path, start: Path) -> dict:
     """Hashes of the project files this file imports, directly or indirectly."""
     seen: dict = {}
     queue = [start]

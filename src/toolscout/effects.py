@@ -57,10 +57,17 @@ PLAIN_LIBRARIES = {"toolscout", "fastapi", "starlette", "pydantic", "typing_exte
 # What runs when an object is made or used in a with statement.
 CONSTRUCTORS = ("__new__", "__init__", "__post_init__", "__enter__", "__exit__", "__aenter__", "__aexit__")
 PRAGMA_WRITES = {"optimize", "incremental_vacuum", "wal_checkpoint"}
+# With a value in brackets most pragmas set something: user_version(5). These only look something up.
+PRAGMA_LOOKUPS = {"table_info", "table_xinfo", "table_list", "index_list", "index_info", "index_xinfo",
+                  "foreign_key_list", "foreign_key_check", "integrity_check", "quick_check"}
+# These only mark their text as SQL: execute(text("SELECT 1")).
+SQL_WRAPPERS = {"sqlalchemy": "text", "sqlmodel": "text", "psycopg": "SQL", "psycopg2": "SQL"}
 
-# Too common on built-in types to match against project methods by name.
+# Methods built-in types have too. Not matched against project methods when the object is plainly not the project's.
 BUILTIN_NAMES = {"get", "items", "keys", "values", "join", "split", "format", "strip", "lower", "upper",
                  "append", "extend", "encode", "decode", "replace", "startswith", "endswith"}
+BUILTIN_MAKERS = {"str", "bytes", "dict", "list", "set", "frozenset", "tuple", "sorted", "repr", "format", "input"}
+LITERALS = (ast.Constant, ast.JoinedStr, ast.Dict, ast.List, ast.Set, ast.Tuple, ast.DictComp, ast.ListComp, ast.SetComp)
 
 
 class Project:
@@ -83,7 +90,7 @@ class Project:
                 for key in module.functions if module else []:
                     if "." in key:
                         self._methods.setdefault(key.split(".")[1], []).append((relative, key))
-        return [] if name in BUILTIN_NAMES else self._methods.get(name, [])
+        return self._methods.get(name, [])
 
     def module(self, file: str):
         if file not in self._modules:
@@ -169,6 +176,9 @@ class Project:
                 if not matches and receiver is not None and not (
                         isinstance(receiver, ast.Name) and receiver.id in library):
                     matches = self.methods(item.func.attr)
+                    if matches and item.func.attr in BUILTIN_NAMES:
+                        matches = [] if module.not_ours(receiver, local) else [
+                            (file, name) for file, name in matches if _fits(self.module(file).functions[name], item)]
                 targets += matches
             elif id(item) not in called:
                 passed, kinds = module.reference(item, local)
@@ -255,10 +265,26 @@ def _assigned(items, definition=None) -> dict[str, list]:
     return found
 
 
+def _fits(method, call: ast.Call) -> bool:
+    """Could this call be to this method, going by its arguments? d.get("a", 0) is not a get(self, key)."""
+    given, names = method.args, {keyword.arg for keyword in call.keywords}
+    if method.decorator_list or None in names or any(isinstance(a, ast.Starred) for a in call.args):
+        return True
+    listed = [a.arg for a in [*given.posonlyargs, *given.args]][1:]  # without self
+    required = {*listed[:max(len(listed) - len(given.defaults), 0)],
+                *(a.arg for a, default in zip(given.kwonlyargs, given.kw_defaults, strict=True) if default is None)}
+    known = {*listed, *(a.arg for a in given.kwonlyargs)}
+    return (given.vararg is not None or len(call.args) <= len(listed)) and (given.kwarg is not None or names <= known) \
+        and required <= names | set(listed[:len(call.args)])
+
+
 def _of_type(annotation):
     """"client: httpx.Client" says as much as "client = httpx.Client()"."""
     if isinstance(annotation, ast.BinOp):  # X | None
         annotation = annotation.left
+    if isinstance(annotation, ast.Subscript) and isinstance(annotation.value, ast.Name) \
+            and annotation.value.id in BUILTIN_MAKERS:  # dict[str, int]
+        annotation = annotation.value
     return ast.Call(annotation, [], []) if isinstance(annotation, (ast.Name, ast.Attribute)) else None
 
 
@@ -417,6 +443,46 @@ class _Module:
                     (library if self._from_standard_library(value) else other).add(target.id)
         return library - other
 
+    def not_ours(self, node, local: dict, seen: frozenset = frozenset()) -> bool:
+        """Is this plainly a built-in value or something from a library? Then x.get() is not a project's get()."""
+        if isinstance(node, LITERALS):
+            return True
+        if isinstance(node, ast.Await):
+            return self.not_ours(node.value, local, seen)
+        if isinstance(node, (ast.BoolOp, ast.BinOp, ast.IfExp)):  # x or {}, a + b, a if x else b
+            sides = node.values if isinstance(node, ast.BoolOp) else (
+                [node.left, node.right] if isinstance(node, ast.BinOp) else [node.body, node.orelse])
+            return all(self.not_ours(side, local, seen) for side in sides)
+        if isinstance(node, ast.Call):
+            function = node.func
+            if isinstance(function, ast.Name) and function.id in BUILTIN_MAKERS:
+                return not (function.id in local or function.id in self.names or function.id in self.functions
+                            or function.id in self.classes or function.id in self.values)
+            if isinstance(function, ast.Attribute) and function.attr in BUILTIN_NAMES - {"get"}:  # x.strip().lower()
+                return self.not_ours(function.value, local, seen)
+            return self._from_library(function, local) or self._returns_built_in(function, local)
+        key = node.id if isinstance(node, ast.Name) else self.dotted(node) if isinstance(node, ast.Attribute) else ""
+        if key in seen:  # x = x.strip()
+            return True
+        values = local.get(key) or self.values.get(key)
+        if values:
+            scope = local if key in local else {}
+            return all(value is not None and self.not_ours(value, scope, seen | {key}) for value in values)
+        return self._from_library(node, local)
+
+    def _returns_built_in(self, function, local: dict) -> bool:
+        """A project function that says it returns one: def load() -> dict."""
+        if not isinstance(function, (ast.Name, ast.Attribute)) or isinstance(function, ast.Name) and function.id in local:
+            return False
+        found = [self.project.module(file).functions[name] for file, name in self.resolve(function)]
+        made = [_of_type(d.returns) for d in found if d.name not in CONSTRUCTORS]
+        return bool(made) and len(made) == len(found) and all(
+            m is not None and isinstance(m.func, ast.Name) and m.func.id in BUILTIN_MAKERS for m in made)
+
+    def _from_library(self, node, local: dict) -> bool:
+        return self.is_imported(node) and self._base(node) not in local \
+            and not self.project.owns(self.names[self._base(node)].split(".")[0])
+
     def _from_standard_library(self, value) -> bool:
         if not isinstance(value, ast.Call) or not self.is_imported(value.func):
             return False
@@ -495,9 +561,11 @@ class _Module:
     def _only_reads(self, node: ast.Call, local: dict) -> bool:
         """execute() with SQL that is written out and only reads, directly or through a variable."""
         first = node.args[0] if node.args else None
-        # SQLAlchemy style: execute(text("..."))
         if isinstance(first, ast.Call) and first.args:
-            first = first.args[0]
+            # Only a known wrapper. A function of the project could return any SQL.
+            head, _, rest = self.expand(first.func, local).partition(".")
+            if head in SQL_WRAPPERS and rest.split(".")[-1] == SQL_WRAPPERS[head] and not self.project.owns(head):
+                first = first.args[0]
         texts = [first]
         if isinstance(first, ast.Name):
             texts = local[first.id] if first.id in local else self.values.get(first.id, [])
@@ -528,17 +596,20 @@ def _named_kind(name: str) -> str | None:
 
 def sql_only_reads(sql: str) -> bool:
     """One statement that cannot change anything. When in doubt, no."""
-    sql = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.DOTALL).strip().rstrip("; \n\t").lower()
-    if ";" in sql:
+    raw = sql.strip().rstrip("; \n\t").lower()
+    # Databases disagree on what is a comment and what is quoted, so a ; counts wherever it is.
+    if ";" in raw:
         return False
+    sql = re.sub(r"--[^\n]*|/\*.*?\*/", " ", raw, flags=re.DOTALL).strip()
     if sql.startswith("explain"):
         # EXPLAIN ANALYZE really runs the statement.
         rest = re.sub(r"^explain\s*(query\s+plan)?\s*", "", sql)
         return not re.match(r"(\([^)]*)?\banaly[sz]e\b", rest) or bool(
-            re.search(r"\bselect\b", rest)) and not re.search(r"\b(insert|update|delete|merge|into|create)\b", rest)
+            re.search(r"\bselect\b", rest)) and not re.search(r"\b(insert|update|delete|merge|into|create)\b", raw)
     if sql.startswith("pragma"):
-        return "=" not in sql and not PRAGMA_WRITES & set(re.findall(r"\w+", sql))
-    return bool(re.match(r"select\b", sql)) and not re.search(r"\binto\b", sql)
+        words = re.findall(r"\w+", sql.partition("(")[0])
+        return "=" not in raw and not PRAGMA_WRITES & set(words) and ("(" not in raw or words[-1] in PRAGMA_LOOKUPS)
+    return bool(re.match(r"select\b", sql)) and not re.search(r"\binto\b", raw)
 
 
 def candidates(root: Path, exclude=()) -> list[dict]:

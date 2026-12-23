@@ -88,7 +88,8 @@ flowchart LR
 - Example requests written by a model (`[examples]`) change only the order of search results. The model sees each
   approved tool's id, description and parameter names.
 - Child processes started by a tool may outlive the time limit.
-- Change detection follows static imports of project files only.
+- Change detection follows static imports of project files only. A new project file with the name of an installed library
+  counts as a change when the tool imports that name. If only a library imports it, the library's own copy is used.
 - Pending call arguments and results are stored unencrypted in `.toolscout/state.db`.
 - Tool results are passed to the model as they are, including any prompt injection in them.
 

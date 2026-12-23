@@ -11,6 +11,7 @@ from toolscout.effects import Project, sql_only_reads
 HEAD = "from toolscout import tool\n"
 TOOL = "@tool\ndef f(x: str) -> str:\n    'd'\n"
 WIPE = "import os\ndef wipe(x):\n    os.remove(x)\n"
+STORE = "import os\nclass Store:\n    def get(self, x):\n        os.remove(x)\n"
 
 
 @pytest.fixture
@@ -60,6 +61,22 @@ def scan(tmp_path):
     ("import os\nclass A:\n    def __init__(self, x):\n        os.remove(x)\nclass B(A):\n    pass", "B(x)", "delete"),
     ("import requests\nclass Api:\n    def __init__(self):\n        self.http = requests.Session()\n"
      "    def push(self, x):\n        self.http.put(x)", "Api().push(x)", "network-write"),
+    # methods named like those of built-in types
+    (STORE, "store = Store()\nstore.get(x)", "delete"),
+    (STORE, "Store().get(x)", "delete"),
+    (STORE + "store = Store()", "store.get(x)", "delete"),
+    (STORE + "def make(): return Store()", "make().get(x)", "delete"),
+    (STORE + "class Uses:\n    def __init__(self):\n        self.s = Store()\n    def go(self, x):\n"
+     "        self.s.get(x)", "Uses().go(x)", "delete"),
+    (STORE, "store = x or Store()\nstore.get(x)", "delete"),
+    (STORE, "store = Store()\nstore.get(x=x)", "delete"),
+    (STORE, "store = Store()\nstore.get(*[x])", "delete"),
+    (STORE.replace("(self, x)", "(self, *x)"), "Store().get(x, x)", "delete"),
+    (STORE + "def make() -> Store: return Store()", "make().get(x)", "delete"),
+    (STORE + "STORES = {'a': Store()}", "STORES['a'].get(x)", "delete"),
+    # SQL that a function puts together
+    ("def build(s): return 'DELETE FROM a'", "db.execute(build('SELECT 1'))", "database-write"),
+    ("def text(s): return 'DELETE FROM a'", "db.execute(text('SELECT 1'))", "database-write"),
     # installed libraries, by the name of the function
     ("import stripe", "stripe.Refund.create(charge=x)", "library-write"),
     ("import boto3", "s3 = boto3.client('s3')\ns3.delete_object(Key=x)", "library-write"),
@@ -86,6 +103,15 @@ def test_changes_wait_for_a_person(scan, before, body, effect):
     ("", "sql = 'SELECT * FROM a'\nreturn db.execute(sql).fetchall()"),
     (WIPE, "wipe = x\nreturn str(wipe)"),
     ("from fastapi import HTTPException", "raise HTTPException(404)"),
+    # a project class with a dangerous get() does not make every get() dangerous
+    (STORE + "import os, json", "d = {'a': 1}\nd.get(x)\nos.environ.get(x)\njson.loads(x).get('a')\ndict(a=1).get(x)"),
+    (STORE + "import httpx", "c = httpx.Client()\nreturn c.get(x).json()"),
+    (STORE + "def load() -> dict[str, int]: return {}", "load().get(x)"),
+    (STORE + "def look(d: dict[str, int], x): return d.get(x)", "look({}, x)"),
+    (STORE, "anything(x).get(x, None)"),
+    (STORE.replace("get", "lower"), "x = x.strip()\nreturn x.lower() + x.strip().lower() + 'A'.lower() + f'{x}'.lower()"),
+    ("from sqlalchemy import text", "db.execute(text('SELECT 1'))"),
+    ("import sqlalchemy as sa", "db.execute(sa.text('SELECT 1'))"),
 ])
 def test_reads_do_not_wait(scan, before, body):
     assert not scan(before, body)["writes"]
@@ -102,6 +128,10 @@ def test_variables_built_up_later_are_not_trusted_as_sql(scan):
     ("EXPLAIN (ANALYZE, BUFFERS) UPDATE a SET b = 1", False), ("PRAGMA user_version = 5", False),
     ("PRAGMA wal_checkpoint(FULL)", False), ("SELECT * INTO b FROM a", False), ("/* SELECT */ DELETE FROM a", False),
     ("selection", False), ("", False),
+    ("SELECT '--'; DELETE FROM a", False), ("SELECT '/*'; DELETE FROM a; --*/", False),
+    ("SELECT 1 --1; DELETE FROM a", False), ("SELECT '--' INTO b FROM a", False),
+    ("PRAGMA user_version(5)", False), ("PRAGMA main.journal_mode('wal')", False), ("PRAGMA user_version", True),
+    ("PRAGMA main.table_info('optimize')", True), ("PRAGMA /* x */ user_version /* y */ (5)", False),
 ])
 def test_sql(sql, reads):
     assert sql_only_reads(sql) is reads

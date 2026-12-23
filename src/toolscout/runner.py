@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from toolscout import auth, config, registry, state
@@ -58,9 +59,9 @@ def approve(root: Path, call_id: str, by: str = ""):
     if not state.claim(root, call_id, "running"):
         raise ToolError(f"No pending call: {call_id} (unknown, expired or already handled)")
     tool_id = waiting["tool_id"]
-    state.audit(root, "approved", tool_id, call_id, by.strip())
-    caller = Caller(asked_by["user_id"], tuple(asked_by["roles"])) if asked_by else None
     try:
+        state.audit(root, "approved", tool_id, call_id, by.strip())
+        caller = Caller(asked_by["user_id"], tuple(asked_by["roles"])) if asked_by else None
         if asked_by and auth.is_revoked(root, asked_by["token_id"], asked_by["user_id"], asked_by["issued"]):
             raise ToolError("The access of whoever asked for this was revoked.")
         entry = registry.usable(root, tool_id, caller)
@@ -68,13 +69,24 @@ def approve(root: Path, call_id: str, by: str = ""):
             raise ToolError("The code changed after this call was requested.")
         result = _execute(root, tool_id, entry, json.loads(waiting["arguments"]), call_id, caller)
     except ToolError as error:
-        state.finish(root, call_id, "failed", str(error))
+        _finish(root, call_id, "failed", str(error))
         raise
     except BaseException:  # Ctrl+C or a fault here must not leave the call "running" for ever
-        state.finish(root, call_id, "failed", "Stopped before it finished. It may have done part of its work.")
+        _finish(root, call_id, "failed", state.STOPPED)
         raise
-    state.finish(root, call_id, "done", result)
+    _finish(root, call_id, "done", result)
     return result
+
+
+def _finish(root: Path, call_id: str, status: str, answer) -> None:
+    """The tool has already run, so a busy database gets more than one chance to store how it ended."""
+    for attempts_left in (2, 1, 0):
+        try:
+            return state.finish(root, call_id, status, answer)
+        except Exception:
+            if not attempts_left:
+                raise
+            time.sleep(0.2)
 
 
 def deny(root: Path, call_id: str, by: str = "") -> None:
@@ -100,7 +112,7 @@ def _fingerprint(entry: dict) -> str:
 
 def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: str = "", caller: Caller | None = None):
     request = {"root": str(root), "file": entry["file"], "function": entry["function"],
-               "hash": entry["hash"], "arguments": arguments}
+               "hash": entry["hash"], "dependencies": list(entry.get("dependencies", {})), "arguments": arguments}
     user = caller.user_id if caller else ""
     if parameter := entry.get("caller"):
         if caller is None:
@@ -116,7 +128,8 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
             output = Path(folder) / "result.json"
             try:
                 subprocess.run(
-                    [interpreter, "-m", "toolscout.worker", str(output)],
+                    # -P: the project folder must not take the place of modules the worker itself needs.
+                    [interpreter, "-P", "-m", "toolscout.worker", str(output)],
                     input=json.dumps(request), text=True, cwd=root, timeout=limits["timeout"],
                     env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 )
@@ -126,8 +139,9 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
                 raise ToolError(f"Cannot start the Python set in run.python: {error}") from None
             if not output.exists():
                 raise ToolError("Tool process ended without a result.")
-            # One character is at most 4 bytes, so a huge result is refused without reading it.
-            if output.stat().st_size > 4 * limits["max_result_chars"] + 1000:
+            # One character is at most 12 bytes (an emoji is written \ud83d\ude00), so a huge result is
+            # refused without reading it.
+            if output.stat().st_size > 12 * limits["max_result_chars"] + 1000:
                 raise ToolError("Tool result is too large.")
             try:
                 answer = json.loads(output.read_text(encoding="utf-8"))
@@ -143,7 +157,10 @@ def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: st
     except ToolError:
         state.audit(root, "failed", tool_id, call_id, user)
         raise
-    state.audit(root, "succeeded", tool_id, call_id, user)
+    try:
+        state.audit(root, "succeeded", tool_id, call_id, user)
+    except Exception:  # the work is done: saying it failed would invite someone to do it twice
+        log.exception("%s succeeded, but the audit log could not be written", tool_id)
     return answer["result"]
 
 

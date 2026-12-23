@@ -65,14 +65,16 @@ Variables are replaced by what made them: after `c = httpx.Client()`, `c.post()`
 kept in `self`, at the top of the file, or in another project file. A function handed on instead of called, as in
 `map(os.remove, paths)` or `ACTIONS = {"wipe": wipe}`, is assumed to be called. A method call such as
 `repo.save()` is matched **by name** to every project class with a `save` method, which can raise false alarms on
-purpose: it is better to ask about a write that is not there than to miss one that is.
+purpose: it is better to ask about a write that is not there than to miss one that is. For names that built-in types
+have too, such as `get` and `replace`, this is skipped when the object is plainly a built-in value or a library's,
+going by what made it or its type hint, or when the arguments do not fit.
 
 ## Detected effects
 
 | Effect | Detected from (examples) | Waits for a person by default |
 |---|---|---|
 | `database-write` | `.execute("INSERT ...")`, `.executemany`, `.executescript`, `.commit()`, `session.add`, `.save()`, `.delete()`, `insert_one`, `update_many`, `bulk_create` | Yes |
-| `database-read` | `.execute("SELECT ...")`, one statement (also `EXPLAIN`, and `PRAGMA` that sets nothing) | No |
+| `database-read` | `.execute("SELECT ...")`, one statement (also `EXPLAIN`, and a `PRAGMA` that only looks something up) | No |
 | `file-write` | `open(..., "w")`, `write_text`, `mkdir`, `touch`, `chmod`, `os.rename`, `Path.rename`, `shutil.copy`, `shutil.move`, `gzip.open(..., "w")`, `to_csv(path)` | Yes |
 | `delete` | `os.remove`, `os.unlink`, `shutil.rmtree`, `Path.unlink`, `Path.rmdir` | Yes, and [dangerous](../guides/dangerous-tools.md) |
 | `process` | `subprocess.*`, `os.system`, `os.popen`, `os.exec*`, `os.spawn*`, `os.kill`, `asyncio.create_subprocess_*`, `multiprocessing.Process` | Yes, and dangerous |
@@ -85,7 +87,8 @@ purpose: it is better to ask about a write that is not there than to miss one th
 
 An `.execute()` whose SQL is not written out, there or in a variable set to plain text, counts as a write: an f-string
 could be anything. So does a second statement after a `;`, `SELECT ... INTO`, and `EXPLAIN ANALYZE` of a write, which
-really runs it.
+really runs it. A `;` counts even inside quotes or a comment, because databases disagree on where those end. SQL inside a
+call counts as written out only for `text("...")` from SQLAlchemy or SQLModel and `SQL("...")` from psycopg.
 
 Code **outside** functions, such as `os.makedirs("data")` at the top of a file, runs before every call, because each call
 is a new process. The review page and `show` list what it changes. It does not make reads wait.

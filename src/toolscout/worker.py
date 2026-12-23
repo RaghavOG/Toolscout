@@ -9,6 +9,7 @@ import dataclasses
 import datetime
 import decimal
 import enum
+import importlib.machinery
 import inspect
 import json
 import sys
@@ -19,6 +20,26 @@ from pathlib import Path, PurePath
 
 from toolscout.scanner import code_hash, source_roots
 from toolscout.sdk import Caller
+
+
+class LibrariesFirst:
+    """When a project file nobody reviewed has the name of an installed library, import the library.
+
+    A reviewed file still wins, as it did when it was read. This matters for what libraries import
+    themselves, which the scanner does not follow.
+    """
+
+    def __init__(self, sources: list[str], installed: list[str], reviewed: set[Path]):
+        self.sources, self.installed, self.reviewed = sources, installed, reviewed
+
+    def find_spec(self, name, path=None, target=None):
+        if path is not None:
+            return None
+        find = importlib.machinery.PathFinder.find_spec
+        ours = find(name, self.sources)
+        if ours is None or not ours.has_location or Path(ours.origin) in self.reviewed:
+            return None
+        return find(name, self.installed)
 
 
 def run(request: dict):
@@ -35,7 +56,10 @@ def run(request: dict):
     module = types.ModuleType(name)
     module.__file__ = str(path)
     module.__package__ = name.rpartition(".")[0]
-    sys.path[:0] = [str(folder) for folder in sources]
+    folders = [str(folder) for folder in sources]
+    reviewed = {root / file for file in [request["file"], *request["dependencies"]]}
+    sys.meta_path.insert(0, LibrariesFirst(folders, list(sys.path), reviewed))
+    sys.path[:0] = folders
     sys.modules[name] = module
     exec(compile(data, str(path), "exec"), module.__dict__)
     arguments = dict(request["arguments"])

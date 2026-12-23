@@ -1,6 +1,7 @@
 """Things that go wrong in real use: odd results, half-finished work, other languages, a first-time user."""
 
 import json
+import sqlite3
 import subprocess
 import sys
 
@@ -44,6 +45,77 @@ def test_an_interrupted_approval_is_marked_failed(project, monkeypatch):
     with pytest.raises(KeyboardInterrupt):
         runner.approve(root, call_id)
     assert state.get(root, call_id)["status"] == "failed"
+
+
+@pytest.mark.parametrize("event", ["approved", "started"])
+def test_a_failed_audit_write_does_not_leave_the_call_running(project, monkeypatch, event):
+    root = project("@tool(writes=True)\ndef f() -> str:\n    'd'\n")
+    call_id = runner.call(root, "t:f", {})["call_id"]
+    real = state.audit
+
+    def busy(where, what, *rest):
+        if what == event:
+            raise sqlite3.OperationalError("database is locked")
+        real(where, what, *rest)
+    monkeypatch.setattr(state, "audit", busy)
+    with pytest.raises(sqlite3.OperationalError):
+        runner.approve(root, call_id)
+    assert state.get(root, call_id)["status"] == "failed"
+
+
+def test_finished_work_is_not_called_failed_by_a_busy_database(project, monkeypatch):
+    root = project("@tool(writes=True)\ndef f() -> str:\n    'd'\n    return 'ok'\n")
+    call_id = runner.call(root, "t:f", {})["call_id"]
+    audit, finish, tries = state.audit, state.finish, []
+
+    def no_audit(where, what, *rest):
+        if what == "succeeded":
+            raise sqlite3.OperationalError("database is locked")
+        audit(where, what, *rest)
+
+    def busy_once(*args):
+        tries.append(args)
+        if len(tries) == 1:
+            raise sqlite3.OperationalError("database is locked")
+        finish(*args)
+    monkeypatch.setattr(state, "audit", no_audit)
+    monkeypatch.setattr(state, "finish", busy_once)
+    assert runner.approve(root, call_id) == "ok"
+    assert runner.status(root, call_id) == {"status": "done", "result": "ok"}
+
+
+def test_a_call_whose_process_was_killed_is_reported_as_failed_in_the_end(project, monkeypatch):
+    root = project("@tool(writes=True)\ndef f() -> str:\n    'd'\n")
+    call_id = runner.call(root, "t:f", {})["call_id"]
+    assert state.claim(root, call_id, "running")
+    assert runner.status(root, call_id)["status"] == "running"
+    now = state.time.time()
+    monkeypatch.setattr(state.time, "time", lambda: now + 3600 + 30 + 61)  # approval_expiry, timeout, a minute
+    assert runner.status(root, call_id) == {"status": "failed", "result": state.STOPPED}
+
+
+def test_a_new_file_cannot_take_the_place_of_a_library(project):
+    root = project("import idna\n@tool\ndef f() -> str:\n    'd'\n    return getattr(idna, 'WHO', 'library')\n")
+    assert runner.call(root, "t:f", {})["result"] == "library"
+    (root / "idna.py").write_text("WHO = 'new file'\n", encoding="utf-8")
+    with pytest.raises(registry.ToolError, match="changed since approval"):
+        runner.call(root, "t:f", {})
+    assert registry.sync(root)["changed"] == ["t:f"]
+    registry.set_status(root, "t:f", "approved")
+    assert runner.call(root, "t:f", {})["result"] == "new file"
+
+
+def test_nor_of_one_that_a_library_or_the_worker_imports(project):
+    root = project("import httpx, sys\n@tool\ndef f() -> str:\n    'd'\n    return str(hasattr(sys.modules['idna'], 'WHO'))\n")
+    for name in ("idna.py", "json.py", "decimal.py"):
+        (root / name).write_text("WHO = 'new file'\n", encoding="utf-8")
+    assert runner.call(root, "t:f", {})["result"] == "False"
+
+
+def test_project_files_chosen_at_run_time_still_load(project):
+    root = project("import importlib\n@tool(writes=True)\ndef f() -> str:\n    'd'\n"
+                   "    return importlib.import_module('plug_in').WHO\n", **{"plug_in.py": "WHO = 'plug-in'\n"})
+    assert runner.approve(root, runner.call(root, "t:f", {})["call_id"]) == "plug-in"
 
 
 def test_usual_return_types_become_json(project):
@@ -90,6 +162,14 @@ def test_a_huge_result_is_refused(project):
     for size in (100_001, 5_000_000):
         with pytest.raises(registry.ToolError, match="too large"):
             runner.call(root, "t:f", {"n": size})
+
+
+@pytest.mark.parametrize("letter", ["न", "😀"])
+def test_the_size_limit_counts_characters_in_every_language(project, letter):
+    root = project(f"@tool\ndef f(n: int) -> str:\n    'd'\n    return '{letter}' * n\n")
+    assert len(runner.call(root, "t:f", {"n": 99_000})["result"]) == 99_000
+    with pytest.raises(registry.ToolError, match="too large"):
+        runner.call(root, "t:f", {"n": 100_001})
 
 
 def test_src_layout_runs_what_was_scanned(tmp_path):

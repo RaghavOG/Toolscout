@@ -296,7 +296,7 @@ The audit log has no arguments or results, so it can be kept longer and shown to
 | Embedding or reranking service | Keyword search, or the order before reranking; a warning in the log |
 | Your login, limits or middleware function | The request is refused |
 | A tool crashes, hangs or returns too much | That call fails; the server carries on |
-| Approval is interrupted | The call is marked failed, not left running |
+| Approval is interrupted | The call is marked failed. If the process was killed outright, it shows as failed once `[run] approval_expiry` and `timeout` have passed |
 | A source file no longer parses | Its tools are switched off, not forgotten |
 | `toolscout.tools.json` is damaged | Every request is refused until it is restored from git |
 | Two people approve at once | One wins; the other is told it is already handled |

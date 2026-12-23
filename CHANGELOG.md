@@ -13,11 +13,16 @@ These were not detected, so a tool doing them could run without a person:
 - SQL with a second statement after `;`, `EXPLAIN ANALYZE` of a write, `SELECT ... INTO`, `PRAGMA name = value`.
 - `Path.rename`, `gzip.open(..., "w")`, `asyncio` and `multiprocessing` processes, `pickle.loads`.
 - A function defined twice in a file: the first was reviewed, the second ran. Now refused.
+- Project methods named like those of built-in types: a `get()` that deletes a file.
+- SQL with a second statement after a quoted `--`, `PRAGMA name(value)`, and SQL returned by a function of your own.
+- A new project file with the name of an installed library ran in its place without a review.
 
 ### Fixed: reliability
 - Tools approved on Python 3.12 were refused as changed on 3.13.
 - `sync` could take minutes on code with many layers of helpers, and read virtual environments not named `venv`.
-- A tool that died while writing its result left the call "running" for ever.
+- A tool that died while writing its result, a busy database or a killed process left the call "running" for ever.
+- A call that had finished was marked failed when the audit log could not be written.
+- Long results in Hindi, Chinese and other languages were refused below `max_result_chars`.
 - Keyword search ignored words outside the Latin alphabet.
 - `@toolscout.tool` was silently ignored.
 

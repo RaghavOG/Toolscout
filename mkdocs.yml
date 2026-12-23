@@ -7,6 +7,9 @@ edit_uri: edit/main/docs/
 copyright: MIT licence. Copyright 2026 Raghav Singla.
 docs_dir: docs
 strict: true
+# Notes for people working on the code, not for the website.
+exclude_docs: |
+  /wayrune/
 validation:
   omitted_files: warn
   absolute_links: warn

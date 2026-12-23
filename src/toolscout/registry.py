@@ -7,7 +7,7 @@ from pathlib import Path
 from toolscout import config
 from toolscout.config import ToolError
 from toolscout.effects import Project
-from toolscout.scanner import code_hash, scan
+from toolscout.scanner import code_hash, dependency_hashes, scan
 
 MANIFEST = "toolscout.tools.json"
 
@@ -95,13 +95,15 @@ def approved(root: Path, tool_id: str) -> dict:
     entry = load(root).get(tool_id)
     if entry is None or entry["status"] != "approved":
         raise ToolError(f"Tool not available: {tool_id}")
-    for file, expected in {entry["file"]: entry["hash"], **entry.get("dependencies", {})}.items():
-        try:
-            current = code_hash((root / file).read_bytes())
-        except (OSError, SyntaxError, ValueError):
-            current = None
-        if current != expected:
-            raise ToolError(f"Tool code changed since approval, run sync: {tool_id}")
+    path = root / entry["file"]
+    try:
+        # Imports are followed again, so a new file that takes a library's place counts as a change.
+        same = code_hash(path.read_bytes()) == entry["hash"] \
+            and dependency_hashes(root, path) == entry.get("dependencies", {})
+    except (OSError, SyntaxError, ValueError):
+        same = False
+    if not same:
+        raise ToolError(f"Tool code changed since approval, run sync: {tool_id}")
     return entry
 
 

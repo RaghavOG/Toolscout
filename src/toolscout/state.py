@@ -13,6 +13,8 @@ from pathlib import Path
 
 from toolscout import config
 
+STOPPED = "Stopped before it finished. It may have done part of its work."
+
 
 class SqliteStore:
     def __init__(self, root: Path):
@@ -138,6 +140,10 @@ def get(root: Path, call_id: str) -> dict | None:
     call = _store(root).get(call_id)
     if call and call["status"] == "pending" and call["created"] <= _oldest_allowed(root):
         call["status"] = "expired"
+    # Nothing can still be running this long after it was asked for: whatever ran it was killed.
+    if call and call["status"] == "running" and call["created"] <= (
+            _oldest_allowed(root) - config.load(root)["run"]["timeout"] - 60):
+        call.update(status="failed", answer=json.dumps(STOPPED))
     return call
 
 
