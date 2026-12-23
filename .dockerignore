@@ -16,3 +16,8 @@ PRODUCTION_CHECKLIST.md
 benchmarks/real/projects/
 benchmarks/real/results/
 site/
+# Wayrune: notes for people and agents working on the code
+.wayrune
+docs/wayrune
+CLAUDE.md
+AGENTS.md
