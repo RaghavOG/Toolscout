@@ -179,6 +179,13 @@ def test_api_keys(library):
         logins.api_keys({"short": "asha"})
 
 
+def test_api_keys_accepts_a_capitalized_authorization_header(library):
+    key = "k" * 30
+    login = logins.api_keys({key: Caller("ravi", ("librarian",))}, header="Authorization")
+    with mounted(library, authenticate=login) as url:
+        assert call(url + "/", ALL, {"Authorization": f"Bearer {key}"})[1]["result"] == "everything, for ravi"
+
+
 def test_a_trusted_header_is_only_believed_from_the_gateway(library):
     gateway = logins.trusted_header("x-user", roles="x-roles")
     with mounted(library, authenticate=gateway) as url:
