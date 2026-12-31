@@ -1,5 +1,18 @@
 # Changes
 
+## 0.3.1
+
+### Fixed: security
+- `register()` on your own MCP server offered dangerous tools over HTTP. They are now hidden there too, unless
+  `[approval] remote_dangerous` names them.
+- A token variable named only in `mount(token_env=...)` was passed on to tool code.
+- Model requests followed redirects and sent the API key to the new address. Redirects are now refused.
+- A project file imported by a tool was checked before the call but not on the bytes that ran.
+
+### New
+- `toolscout purge --days N` deletes old calls, their arguments and results, and old log entries.
+  A custom store needs a `purge(before)` method for it.
+
 ## 0.3.0
 
 **Run `toolscout sync` and approve your tools again after upgrading.** Code is hashed in a new way, and more changes are

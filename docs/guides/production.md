@@ -85,6 +85,8 @@ See [search](search-tuning.md) for measured results.
 - ToolScout logs through Python's `logging` under the `toolscout` name: refused limits, broken logins, failed
   middleware, search falling back to keywords. Send those to your log system.
 - For your own records or alerts, add a [middleware](middleware.md) function.
+- Calls, with their arguments and results, are kept until you delete them. To keep 90 days, run this on a schedule:
+  `toolscout purge --days 90`. It never deletes a call that can still be approved or is running.
 
 ## 9. Back up and upgrade
 

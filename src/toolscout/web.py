@@ -12,7 +12,7 @@ from anyio import to_thread
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse
 
-from toolscout import auth, config, state
+from toolscout import auth, config, runner, state
 from toolscout.sdk import Caller, Refused
 from toolscout.server import build
 
@@ -35,6 +35,8 @@ def mount(app, root: str | Path = ".", path: str | None = None, token_env: str |
     root = Path(root).resolve()
     settings = config.load(root)["server"]
     check = _access(root, token_env or settings["token_env"], authenticate)
+    if token_env:
+        runner.PRIVATE_VARIABLES.add(token_env)  # named only here, so the settings cannot hide it
     path = "/" + (settings["path"] if path is None else path).strip("/")
     if path == "/":
         raise ValueError("path cannot be the site root")

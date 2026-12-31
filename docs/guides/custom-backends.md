@@ -110,7 +110,7 @@ state = "my_plugins:PostgresStore"
 ```
 
 The value is called with the project path and must return an object with these methods, as on
-`toolscout.state.SqliteStore`: `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`, and for
+`toolscout.state.SqliteStore`: `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`, `purge(before)` for `toolscout purge`, and for
 [signed tokens](signed-tokens.md) `revoke` and `revoked_at`. `add` must keep every field it is given, including `caller`,
 and `audit` is passed a fifth argument, the user, when one is known.
 `claim` must be atomic, for example `UPDATE ... WHERE id = ? AND status = 'pending'` and check one row

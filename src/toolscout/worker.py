@@ -22,6 +22,20 @@ from toolscout.scanner import code_hash, source_roots
 from toolscout.sdk import Caller
 
 
+class Reviewed(importlib.machinery.SourceFileLoader):
+    """Import a reviewed project file only if the bytes about to run are the ones that were approved."""
+
+    def __init__(self, name: str, path: str, digest: str):
+        super().__init__(name, path)
+        self.digest = digest
+
+    def get_code(self, fullname):
+        data = self.get_data(self.path)  # never a cached .pyc
+        if code_hash(data) != self.digest:
+            raise RuntimeError("code changed since approval")
+        return compile(data, self.path, "exec", dont_inherit=True)
+
+
 class LibrariesFirst:
     """When a project file nobody reviewed has the name of an installed library, import the library.
 
@@ -29,17 +43,18 @@ class LibrariesFirst:
     themselves, which the scanner does not follow.
     """
 
-    def __init__(self, sources: list[str], installed: list[str], reviewed: set[Path]):
+    def __init__(self, sources: list[str], installed: list[str], reviewed: dict[Path, str]):
         self.sources, self.installed, self.reviewed = sources, installed, reviewed
 
     def find_spec(self, name, path=None, target=None):
-        if path is not None:
-            return None
         find = importlib.machinery.PathFinder.find_spec
-        ours = find(name, self.sources)
-        if ours is None or not ours.has_location or Path(ours.origin) in self.reviewed:
+        ours = find(name, self.sources if path is None else path)
+        if ours is None or not ours.has_location:
             return None
-        return find(name, self.installed)
+        if digest := self.reviewed.get(Path(ours.origin)):
+            ours.loader = Reviewed(ours.name, ours.origin, digest)
+            return ours
+        return None if path is not None else find(name, self.installed)
 
 
 def run(request: dict):
@@ -57,7 +72,8 @@ def run(request: dict):
     module.__file__ = str(path)
     module.__package__ = name.rpartition(".")[0]
     folders = [str(folder) for folder in sources]
-    reviewed = {root / file for file in [request["file"], *request["dependencies"]]}
+    reviewed = {root / file: digest for file, digest in
+                {**request["dependencies"], request["file"]: request["hash"]}.items()}
     sys.meta_path.insert(0, LibrariesFirst(folders, list(sys.path), reviewed))
     sys.path[:0] = folders
     sys.modules[name] = module

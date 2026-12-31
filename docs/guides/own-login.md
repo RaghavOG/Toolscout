@@ -69,6 +69,9 @@ toolscout.mount(app, authenticate=logins.trusted_header("x-user-id", roles="x-us
 header **only** from the addresses you list, because anyone else could send it themselves. Use it only when nothing
 but the gateway can reach the server.
 
+The address is the one your web server reports. Do not let it take that from `X-Forwarded-For` sent by anyone
+(uvicorn `--forwarded-allow-ips "*"`), or a stranger can claim to be the gateway.
+
 ### Tokens from an identity provider (OAuth, OpenID Connect)
 
 If your users log in with Google, Microsoft Entra, Auth0, Okta or Keycloak, check their access token in your

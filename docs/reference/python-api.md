@@ -154,7 +154,7 @@ Believes a user id (and comma-separated roles) set by your gateway, **only** fro
 | Rerank | `rerank(query: str, candidates: list[tuple[str, str]]) -> list[str]` | `(id, description)` in, ids out |
 | Examples | `write_examples(tool_id: str, description: str) -> list[str]` | |
 | Search | `search(query: str, tools: dict[str, str], limit: int) -> list[str]` | Ids, best first |
-| Call store | `Store(root)` with `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`, `revoke`, `revoked_at` | `claim` must be atomic |
+| Call store | `Store(root)` with `add`, `get`, `pending`, `claim`, `finish`, `audit`, `history`, `revoke`, `revoked_at`, `purge` | `claim` must be atomic |
 | Limit counter | `factory(root)` returning an object with `take(key, rules) -> float` | Atomic; returns seconds to wait or 0 |
 
 All of these run inside the ToolScout process and are trusted completely. They must not print to standard output,

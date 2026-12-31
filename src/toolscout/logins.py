@@ -47,6 +47,9 @@ def trusted_header(user: str = "x-user-id", roles: str = "", from_addresses: tup
 
     Only safe when nothing but that gateway can reach this server: anyone else could send the header
     themselves. Requests from any address not in from_addresses are refused.
+
+    The address is what your web server reports. Never let it take that from X-Forwarded-For sent by anyone
+    (uvicorn --forwarded-allow-ips "*"), or a stranger can claim to be the gateway.
     """
     allowed = set(from_addresses)
 

@@ -44,7 +44,8 @@ flowchart LR
 - Approval is not available through MCP. With `approver_must_differ`, nobody can approve their own call, and the
   approver is recorded.
 - **Dangerous tools** (detected deletes, processes, `eval`, or marked `dangerous=True`) are not offered over HTTP
-  unless you name them, and always wait for a person, even if listed as trusted.
+  unless you name them (this includes a server of your own using `register()`), and always wait for a person,
+  even if listed as trusted.
 - The review page listens on 127.0.0.1 only, needs a secret that changes on every start, checks the Host header,
   runs no JavaScript, and approves a tool only if it is unchanged since the page was shown.
 - Arguments are checked against the function's type hints.

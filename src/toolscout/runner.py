@@ -112,7 +112,7 @@ def _fingerprint(entry: dict) -> str:
 
 def _execute(root: Path, tool_id: str, entry: dict, arguments: dict, call_id: str = "", caller: Caller | None = None):
     request = {"root": str(root), "file": entry["file"], "function": entry["function"],
-               "hash": entry["hash"], "dependencies": list(entry.get("dependencies", {})), "arguments": arguments}
+               "hash": entry["hash"], "dependencies": entry.get("dependencies", {}), "arguments": arguments}
     user = caller.user_id if caller else ""
     if parameter := entry.get("caller"):
         if caller is None:

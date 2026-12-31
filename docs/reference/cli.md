@@ -39,6 +39,7 @@ Two different approvals:
 | `approve CALL_ID [--by NAME]` | Runs that call once, if the code is unchanged and the asker's access was not revoked, and prints the result. `--by` records who approved; with `approver_must_differ` it is required and cannot be the asker. | Runs your function |
 | `deny CALL_ID [--by NAME]` | Refuses that call. It can never run. | Call database |
 | `log` | Last 50 events: requested, approved, started, succeeded, failed, denied, refused (not allowed), with the user (or approver) when known. No arguments or results. | Nothing |
+| `purge --days N` | Deletes calls (with arguments and results) and log entries older than N days, and rewrites the database file. Calls that can still be approved or are running are kept. | Call database |
 
 ## Users ([details](../guides/signed-tokens.md))
 

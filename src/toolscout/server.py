@@ -30,8 +30,8 @@ INSTRUCTIONS = (
     "exists. Calls that change data wait for a person to approve them; tell the user the call_id.")
 
 
-def _guarded() -> tuple[bool, auth.Identity | None]:
-    """(did this request come through ToolScout's web guard?, who the guard found it to be)
+def _request() -> tuple[bool, auth.Identity | None, bool]:
+    """(did it pass ToolScout's web guard?, who the guard found it to be, did it come over HTTP?)
 
     The identity is None over stdio, with a shared token, and on a server of your own: tools that
     need a caller or a role are then neither shown nor run.
@@ -39,8 +39,8 @@ def _guarded() -> tuple[bool, auth.Identity | None]:
     try:
         scope = get_http_request().scope
     except RuntimeError:  # not an HTTP request
-        return False, None
-    return auth.SCOPE_KEY in scope, scope.get(auth.SCOPE_KEY)
+        return False, None, False
+    return auth.SCOPE_KEY in scope, scope.get(auth.SCOPE_KEY), True
 
 
 def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "", *, middleware=(), limits_for=None) -> None:
@@ -56,7 +56,7 @@ def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "", *, middlewa
 
     def handle(action: str, run, **details):
         """Every request: who is it, is it within the limits, your checks, then the request."""
-        guarded, who = _guarded()
+        guarded, who, remote = _request()
         caller = who.caller if who else None
         try:
             # Limits belong to ToolScout's HTTP route; a local connection is not limited.
@@ -64,7 +64,7 @@ def register(mcp: FastMCP, root: str | Path = ".", prefix: str = "", *, middlewa
                 limiter.count(caller)
             place = limiter.one_call(caller) if guarded and action == "call" else nullcontext()
             with place:
-                return _middleware.run(checks, ToolRequest(action, caller, **details), lambda: run(who, caller, guarded))
+                return _middleware.run(checks, ToolRequest(action, caller, **details), lambda: run(who, caller, remote))
         except ToolError as error:
             raise McpToolError(str(error)) from None
 

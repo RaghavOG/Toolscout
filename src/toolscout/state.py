@@ -79,6 +79,15 @@ class SqliteStore:
         with self._database() as db:
             db.execute("UPDATE calls SET status = ?, answer = ? WHERE id = ?", (status, answer, call_id))
 
+    def purge(self, before: float) -> tuple[int, int]:
+        """Delete calls and audit rows older than this. Returns how many of each."""
+        with self._database() as db:
+            calls = db.execute("DELETE FROM calls WHERE created < ?", (before,)).rowcount
+            events = db.execute("DELETE FROM audit WHERE at < ?", (before,)).rowcount
+            db.commit()
+            db.execute("VACUUM")  # rewrite the file, so deleted arguments do not stay readable in it
+        return calls, events
+
     def revoke(self, key: str, at: float) -> None:
         with self._database() as db:
             db.execute("INSERT OR REPLACE INTO revoked VALUES (?, ?)", (key, at))
@@ -120,6 +129,17 @@ def create(root: Path, tool_id: str, arguments: dict, code: str, caller: dict | 
 def owner(call: dict) -> dict | None:
     """Who asked for a stored call: user_id, roles, token_id, issued. None if nobody was identified."""
     return json.loads(call["caller"]) if call.get("caller") else None
+
+
+def purge(root: Path, days: int) -> tuple[int, int]:
+    """Delete history older than this many days. Calls that can still be approved or running are kept."""
+    if days < 1:
+        raise config.ToolError("--days must be 1 or more")
+    store = _store(root)
+    if not hasattr(store, "purge"):
+        raise config.ToolError("storage.state needs purge(before) to be used with `toolscout purge`.")
+    live = _oldest_allowed(root) - config.load(root)["run"]["timeout"] - 60
+    return store.purge(min(time.time() - days * 86400, live))
 
 
 def revoke(root: Path, key: str) -> None:

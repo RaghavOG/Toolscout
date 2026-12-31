@@ -66,6 +66,16 @@ def _api_key(root: Path, variable: str = "OPENAI_API_KEY") -> str:
     raise EmbeddingError(f"{variable} is not set (environment or .env)")
 
 
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib would send the API key on to wherever a redirect points."""
+
+    def redirect_request(self, *args):
+        return None
+
+
+_http = urllib.request.build_opener(_NoRedirects)
+
+
 def post(root: Path, settings: dict, route: str, body: dict) -> dict:
     """Call an OpenAI-compatible server."""
     headers = {"Content-Type": "application/json"}
@@ -73,7 +83,7 @@ def post(root: Path, settings: dict, route: str, body: dict) -> dict:
         headers["Authorization"] = f"Bearer {_api_key(root, variable)}"
     request = urllib.request.Request(
         settings["base_url"].rstrip("/") + route, data=json.dumps(body).encode(), headers=headers)
-    with urllib.request.urlopen(request, timeout=settings["timeout"]) as response:
+    with _http.open(request, timeout=settings["timeout"]) as response:
         return json.load(response)
 
 

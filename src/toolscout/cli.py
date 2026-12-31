@@ -71,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         decision.add_argument("--by", default="", help="who is deciding (required with approver_must_differ)")
     commands.add_parser("check", help="list what to fix before going to production")
     commands.add_parser("log", help="show recent activity")
+    old = commands.add_parser("purge", help="delete old calls, their arguments and results, and old log entries")
+    old.add_argument("--days", type=int, required=True, help="keep this many days")
     link = commands.add_parser("connect", help="print the settings that connect an agent on this computer")
     link.add_argument("--name", default="", help="what the agent calls this server (default: server.name)")
     token = commands.add_parser("token", help="signed tokens for individual users").add_subparsers(
@@ -166,6 +168,9 @@ def main(argv: list[str] | None = None) -> int:
                 when = datetime.fromtimestamp(row["at"]).isoformat(sep=" ", timespec="seconds")
                 line = f"{when}  {row['event']:<10} {row['tool_id']}  {row['call_id']}  {row.get('user') or ''}"
                 print(line.rstrip())
+        elif args.command == "purge":
+            calls, events = state.purge(root, args.days)
+            print(f"deleted {calls} call(s) and {events} log entries older than {args.days} day(s)")
         elif args.command == "check":
             from toolscout import readiness
 
