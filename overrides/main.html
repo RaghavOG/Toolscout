@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{# Search and link-preview tags on every page. Canonical and description come from the theme. #}
+{% block extrahead %}
+  {% set title = (page.meta.title or page.title) ~ " - ToolScout" if page and not page.is_homepage else "ToolScout: MCP tool search for AI agents, with human approval" %}
+  {% set description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set url = page.canonical_url if page else config.site_url %}
+  {% set image = config.site_url ~ "assets/social.png" %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolScout">
+  <meta property="og:title" content="{{ title | e }}">
+  <meta property="og:description" content="{{ description | e }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title | e }}">
+  <meta name="twitter:description" content="{{ description | e }}">
+  <meta name="twitter:image" content="{{ image }}">
+  {% if page and page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ToolScout",
+    "description": {{ config.site_description | tojson }},
+    "url": {{ config.site_url | tojson }},
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "softwareVersion": {{ config.extra.version | tojson }},
+    "license": "https://opensource.org/licenses/MIT",
+    "downloadUrl": "https://pypi.org/project/toolscout/",
+    "codeRepository": "https://github.com/RaghavOG/Toolscout",
+    "author": {"@type": "Person", "name": "Raghav Singla", "url": "https://github.com/RaghavOG"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  {% endif %}
+{% endblock %}

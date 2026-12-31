@@ -55,8 +55,8 @@ Right tool in the top 5 ([raw numbers](https://github.com/RaghavOG/Toolscout/blo
 | Keywords only | 88.5% | 16% | ~20 ms |
 | Vectors (before 0.2) | 94.5% | 51.5% | ~310 ms |
 | **Vectors + example requests** | **98.5%** | **66%** | ~310 ms |
-| Vectors + reranking | 98% | 60% | ~1.5 s |
-| Vectors + example requests + reranking | 99% | 68% | ~1.5 s |
+| Vectors + reranking | 98% | 61% | ~1.5 s |
+| Vectors + example requests + reranking | 99.5% | 67.5% | ~1.5 s |
 
 The example-request rows were measured through ToolScout itself (`sync` wrote the examples, then `search`). Writing
 and embedding examples for 1,000 tools took about 5 minutes, once.

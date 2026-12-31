@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raghavog.github.io/Toolscout/sitemap.xml

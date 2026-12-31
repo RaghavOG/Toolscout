@@ -37,10 +37,43 @@ def refund_order(order_id: str, caller: Caller) -> dict:
 lets you approve which functions agents may use, and gives the agent a search tool to find the right one when it
 needs it. Anything that changes data waits for a human, and your app's own login decides who may do what."
 
-Measured with `gpt-4o-mini` on real function descriptions ([details](https://github.com/RaghavOG/Toolscout/tree/main/benchmarks/)): at 100 tools, 85% fewer
-tokens per task than loading every tool (1,215 against 7,841), and the right tool picked 91% of the time against
-76%. At 1,000 tools, with example requests on, the right tool is in the top 5 search results for 98.5% of plainly
-worded requests and 66% of vaguely worded ones ([search](https://raghavog.github.io/Toolscout/concepts/search/)).
+## Numbers
+
+Measured on ToolScout 0.3.1 with OpenAI `gpt-4o-mini` and `text-embedding-3-small`, using real function names and
+docstrings from the Python standard library. One machine, mostly one run
+([method and limits](https://raghavog.github.io/Toolscout/benchmarks/)).
+
+**Context the agent reads before you say anything**
+
+| Setup | Prompt tokens |
+|---|---|
+| ToolScout's four tools, any number behind them | **189** |
+| All 100 tools loaded | 7,742 |
+| All 128 tools loaded | 10,235 |
+| 129 tools or more | refused by the OpenAI API |
+
+**A real agent doing real requests**
+
+| Setup | Right tool called | Tokens per task | Time (p50) |
+|---|---|---|---|
+| All tools loaded, 100 tools | 75.6% | 7,841 | 1.6 s |
+| ToolScout, 100 tools | **91.1%** | **1,215** | 3.9 s |
+| ToolScout, 1,000 tools, plain requests | **81%** | 1,124 | 3.9 s |
+| ToolScout, 1,000 tools, vague requests | 28% | 1,797 | 4.2 s |
+
+**Search: right tool in the top 5, out of 1,000**
+
+| Search | Plain | Vague | Time (p50) |
+|---|---|---|---|
+| Keywords only | 88.5% | 16% | ~20 ms |
+| Vectors | 94.5% | 51.5% | ~310 ms |
+| Vectors + example requests | **98.5%** | **66%** | ~310 ms |
+| Vectors + examples + reranking | 99.5% | 67.5% | ~1.5 s |
+
+*Plain* requests reuse the documentation's words. *Vague* ones describe the problem in other words, and are still
+the weak spot. ToolScout saves tokens but takes longer per task, because the agent searches before it calls.
+
+**[See how it all works, with diagrams](https://raghavog.github.io/Toolscout/how-it-works/)**
 
 ## Try it
 

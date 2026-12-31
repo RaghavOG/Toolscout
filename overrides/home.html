@@ -1,0 +1,173 @@
+{% extends "main.html" %}
+
+{# The landing page. Full width: no sidebars. Everything is readable without JavaScript. #}
+{% block htmltitle %}<title>ToolScout: MCP tool search for AI agents, with human approval</title>{% endblock %}
+
+{% block tabs %}{{ super() }}{% endblock %}
+
+{% block container %}
+<div class="lp">
+
+  <section class="lp-hero">
+    <div class="lp-glow" aria-hidden="true"></div>
+    <div class="lp-wrap lp-hero-grid">
+      <div>
+        <span class="lp-pill"><i></i> v{{ config.extra.version }} on PyPI · Python 3.12+ · MIT</span>
+        <h1>Give agents every tool.<br><span class="lp-grad">Show them only the right one.</span></h1>
+        <p class="lp-lead">ToolScout turns approved Python functions into agent tools, found by search over one MCP
+          server. Your code is read, never run, until a person approves it.</p>
+        <div class="lp-actions">
+          <a class="lp-btn lp-btn-solid" href="{{ 'getting-started/' | url }}">Get started</a>
+          <a class="lp-btn" href="{{ 'how-it-works/' | url }}">See how it works</a>
+          <a class="lp-btn" href="https://github.com/RaghavOG/Toolscout">GitHub</a>
+        </div>
+        <button class="lp-install" type="button" data-copy="pip install toolscout">
+          <code>$ pip install toolscout</code><span>copy</span>
+        </button>
+      </div>
+
+      <div class="lp-term" aria-label="Example session">
+        <div class="lp-term-bar"><i></i><i></i><i></i><span>agent session</span></div>
+        <ol class="lp-term-body">
+          <li class="c-user">user: order 1003 was charged twice, fix it</li>
+          <li>→ search_tools("refund a duplicate charge")</li>
+          <li class="c-dim">&nbsp;&nbsp;tools.shop:refund_order · needs approval</li>
+          <li>→ call_tool("tools.shop:refund_order", {"order_id": "1003"})</li>
+          <li class="c-warn">&nbsp;&nbsp;pending_approval · call 4f2a9c</li>
+          <li class="c-you">$ toolscout approve 4f2a9c --by priya</li>
+          <li class="c-ok">✓ ran once, written to the audit log</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-stats" data-reveal>
+    <div><strong data-count="189">189</strong><span>prompt tokens for four tools, however many are behind them</span></div>
+    <div><strong data-count="85" data-suffix="%">85%</strong><span>fewer tokens per task than loading 100 tools</span></div>
+    <div><strong data-count="98.5" data-suffix="%">98.5%</strong><span>right tool in the top 5: plain requests, 1,000 tools</span></div>
+    <div><strong data-count="81" data-suffix="%">81%</strong><span>right tool called by a real agent: plain requests, 1,000 tools</span></div>
+  </section>
+
+  <section class="lp-wrap lp-section" data-reveal>
+    <p class="lp-eyebrow">The problem</p>
+    <h2>Hundreds of tools break agents</h2>
+    <p class="lp-sub">Every tool you load is read on every turn. The OpenAI API refuses more than 128.</p>
+    <div class="lp-funnel">
+      <figure>
+        <div class="lp-dots lp-dots-many" data-dots="128" aria-hidden="true"></div>
+        <figcaption>Loaded up front: 128 tools, 10,235 tokens</figcaption>
+      </figure>
+      <div class="lp-arrow" aria-hidden="true">→</div>
+      <figure>
+        <div class="lp-four">
+          <code>search_tools</code><code>load_tool</code><code>call_tool</code><code>get_call</code>
+        </div>
+        <figcaption>With ToolScout: 4 tools, 189 tokens</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" data-reveal>
+    <p class="lp-eyebrow">How it works</p>
+    <h2>Follow one request</h2>
+    <p class="lp-sub">It plays by itself. Pick a step to stop on it.</p>
+    <div class="lp-flow" data-flow>
+      <div class="lp-track">
+        <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="100" y1="20" x2="900" y2="20" class="lp-wire"/>
+          <line x1="100" y1="20" x2="900" y2="20" class="lp-pulse"/>
+        </svg>
+        <button type="button" data-step="0" data-text="The agent has a task. It only knows four tools, so its context stays small."><b>1</b>Agent asks</button>
+        <button type="button" data-step="1" data-text="Your own login says who is calling. Rate limits and your middleware run next."><b>2</b>Identify</button>
+        <button type="button" data-step="2" data-text="search_tools ranks only the approved tools this caller may use, and returns the best five with parameters."><b>3</b>Search</button>
+        <button type="button" data-step="3" data-text="Approved? Code unchanged? Right role? Arguments match? A change to data then waits for a person."><b>4</b>Check</button>
+        <button type="button" data-step="4" data-text="The function runs in a separate process with a time limit and without ToolScout's secrets. Every step is audited."><b>5</b>Run</button>
+      </div>
+      <p class="lp-flow-text" aria-live="polite">The agent has a task. It only knows four tools, so its context stays small.</p>
+    </div>
+    <p class="lp-center"><a class="lp-btn" href="{{ 'how-it-works/' | url }}">All the flow diagrams →</a></p>
+  </section>
+
+  <section class="lp-wrap lp-section" data-reveal>
+    <p class="lp-eyebrow">Three commands</p>
+    <h2>From function to agent tool</h2>
+    <div class="lp-cols lp-cols-3">
+      <article class="lp-card"><span class="lp-num">1</span><h3>Mark and sync</h3>
+        <pre><code>@tool
+def get_order(order_id: str):
+    """Look up one order."""
+
+$ toolscout sync</code></pre>
+        <p>The source is parsed, not imported. Schemas and effects are worked out from the code.</p></article>
+      <article class="lp-card"><span class="lp-num">2</span><h3>Review</h3>
+        <pre><code>$ toolscout review</code></pre>
+        <p>Approve or block each function in your browser. Change the code and it comes back to you.</p></article>
+      <article class="lp-card"><span class="lp-num">3</span><h3>Serve</h3>
+        <pre><code>$ toolscout mcp
+# or inside FastAPI
+toolscout.mount(app,
+    authenticate=my_login)</code></pre>
+        <p>Claude Code, Claude Desktop, Cursor or any MCP client.</p></article>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" data-reveal>
+    <p class="lp-eyebrow">Measured</p>
+    <h2>Numbers, including the weak one</h2>
+    <p class="lp-sub">gpt-4o-mini on real function descriptions, ToolScout 0.3.1.
+      <a href="{{ 'benchmarks/' | url }}">Method and limits</a>.</p>
+    <div class="lp-cols lp-cols-2">
+      <div class="lp-card">
+        <h3>Right tool called, 100 tools</h3>
+        <div class="lp-bar"><span>All tools loaded</span><i style="--w:75.6%"></i><em>75.6%</em></div>
+        <div class="lp-bar lp-bar-hi"><span>ToolScout</span><i style="--w:91.1%"></i><em>91.1%</em></div>
+        <h3>Tokens per task, 100 tools</h3>
+        <div class="lp-bar"><span>All tools loaded</span><i style="--w:100%"></i><em>7,841</em></div>
+        <div class="lp-bar lp-bar-hi"><span>ToolScout</span><i style="--w:15.5%"></i><em>1,215</em></div>
+        <p class="lp-note">The trade: 3.9 s per task against 1.6 s, because the agent searches first.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Right tool in the top 5, 1,000 tools, plain</h3>
+        <div class="lp-bar"><span>Keywords</span><i style="--w:88.5%"></i><em>88.5%</em></div>
+        <div class="lp-bar"><span>Vectors</span><i style="--w:94.5%"></i><em>94.5%</em></div>
+        <div class="lp-bar lp-bar-hi"><span>+ examples</span><i style="--w:98.5%"></i><em>98.5%</em></div>
+        <h3>The same, vague requests</h3>
+        <div class="lp-bar"><span>Keywords</span><i style="--w:16%"></i><em>16%</em></div>
+        <div class="lp-bar"><span>Vectors</span><i style="--w:51.5%"></i><em>51.5%</em></div>
+        <div class="lp-bar lp-bar-hi"><span>+ examples</span><i style="--w:66%"></i><em>66%</em></div>
+        <p class="lp-note">Vague requests are hard: a real agent picked the right tool only 28% of the time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" data-reveal>
+    <p class="lp-eyebrow">Built in</p>
+    <h2>What a tool server needs</h2>
+    <div class="lp-cols lp-cols-3">
+      <a class="lp-card" href="{{ 'concepts/search/' | url }}"><h3>Search, not a tool dump</h3><p>Keywords, vectors, example requests and optional reranking.</p></a>
+      <a class="lp-card" href="{{ 'concepts/static-analysis/' | url }}"><h3>Reads code without running it</h3><p>Writes, deletes, processes and eval are detected from the call tree.</p></a>
+      <a class="lp-card" href="{{ 'guides/authentication/' | url }}"><h3>Your login, your rules</h3><p>Your own auth function, API keys, a gateway or signed tokens. Roles and ownership.</p></a>
+      <a class="lp-card" href="{{ 'concepts/approvals/' | url }}"><h3>People approve changes</h3><p>Writes wait, run once and expire. Dangerous tools stay off the network.</p></a>
+      <a class="lp-card" href="{{ 'guides/limits/' | url }}"><h3>Limits and middleware</h3><p>Per-user rate, size and concurrency limits, and your checks around each request.</p></a>
+      <a class="lp-card" href="{{ 'guides/custom-backends/' | url }}"><h3>Bring your own parts</h3><p>Embeddings, reranker, vector database, call store and counter are replaceable.</p></a>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-cta" data-reveal>
+    <h2>Try it in five minutes</h2>
+    <p>Two sample tools, a review page, and the settings that connect your agent.</p>
+    <pre><code>pip install toolscout
+toolscout init --sample
+toolscout sync
+toolscout review
+toolscout connect</code></pre>
+    <div class="lp-actions">
+      <a class="lp-btn lp-btn-solid" href="{{ 'getting-started/quickstart/' | url }}">Open the quickstart</a>
+      <a class="lp-btn" href="https://pypi.org/project/toolscout/">PyPI</a>
+    </div>
+    <p class="lp-note">Not a sandbox, and no independent security review yet.
+      <a href="{{ 'concepts/security-model/' | url }}">What it does and does not protect against</a>.</p>
+  </section>
+
+</div>
+{% endblock %}
