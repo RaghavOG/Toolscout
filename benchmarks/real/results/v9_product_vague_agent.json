@@ -1,0 +1,44 @@
+{
+ "examples, plain": {
+  "n": 100,
+  "right_tool_%": 81.0,
+  "no_call": 11,
+  "tokens_avg": 1124,
+  "model_rounds_avg": 2.2,
+  "ms": {
+   "n": 100,
+   "p50": 3887.8,
+   "p95": 8434.2,
+   "p99": 12329.3,
+   "max": 57503.9
+  }
+ },
+ "examples, hard": {
+  "n": 100,
+  "right_tool_%": 28.0,
+  "no_call": 23,
+  "tokens_avg": 1797,
+  "model_rounds_avg": 2.7,
+  "ms": {
+   "n": 100,
+   "p50": 4232.0,
+   "p95": 13831.9,
+   "p99": 15351.5,
+   "max": 15709.6
+  }
+ },
+ "no examples, hard": {
+  "n": 100,
+  "right_tool_%": 25.0,
+  "no_call": 28,
+  "tokens_avg": 2257,
+  "model_rounds_avg": 3.1,
+  "ms": {
+   "n": 100,
+   "p50": 4552.8,
+   "p95": 13469.3,
+   "p99": 14819.9,
+   "max": 14851.2
+  }
+ }
+}

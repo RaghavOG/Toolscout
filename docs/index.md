@@ -21,9 +21,9 @@ Your code is read, never run, until a person approves it.
 
 <div class="ts-stats">
 <div class="ts-stat"><strong>4</strong><span>tools the agent sees, whatever the number behind them</span></div>
-<div class="ts-stat"><strong>−84%</strong><span>tokens per task against loading 100 tools</span></div>
+<div class="ts-stat"><strong>−85%</strong><span>tokens per task against loading 100 tools</span></div>
 <div class="ts-stat"><strong>98.5%</strong><span>right tool in the top 5, plain requests, 1,000 tools</span></div>
-<div class="ts-stat"><strong>61→79%</strong><span>right tool called by a real agent at 1,000 tools</span></div>
+<div class="ts-stat"><strong>81%</strong><span>right tool called by a real agent, plain requests, 1,000 tools</span></div>
 </div>
 
 ```python

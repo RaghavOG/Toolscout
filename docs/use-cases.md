@@ -100,10 +100,10 @@ agent always sees four. Measured with `gpt-4o-mini` ([details](benchmarks.md)):
 
 | | All tools loaded | ToolScout |
 |---|---|---|
-| 100 tools: right tool | 76% | 89% |
-| 100 tools: tokens per task | 7,839 | 1,219 |
-| 100 tools: time per task | 1.5 s | 5.1 s |
-| 1,000 tools | Refused by the API | 79% right tool, plainly worded requests |
+| 100 tools: right tool | 76% | 91% |
+| 100 tools: tokens per task | 7,841 | 1,215 |
+| 100 tools: time per task | 1.6 s | 3.9 s |
+| 1,000 tools | Refused by the API | 81% right tool, plainly worded requests |
 
 Start with `toolscout scan`, which lists functions you could offer and what each one touches.
 

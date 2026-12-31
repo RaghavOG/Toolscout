@@ -1,0 +1,72 @@
+{
+ "all tools loaded, 100 tools": {
+  "n": 45,
+  "right_tool_%": 75.6,
+  "no_call": 10,
+  "tokens_avg": 7841,
+  "model_rounds_avg": 1.0,
+  "ms": {
+   "n": 45,
+   "p50": 1584.3,
+   "p95": 4457.2,
+   "p99": 6434.7,
+   "max": 6434.7
+  }
+ },
+ "ToolScout vector, 100 tools": {
+  "n": 45,
+  "right_tool_%": 91.1,
+  "no_call": 3,
+  "tokens_avg": 1215,
+  "model_rounds_avg": 2.6,
+  "ms": {
+   "n": 45,
+   "p50": 3870.2,
+   "p95": 7220.8,
+   "p99": 13310.7,
+   "max": 13310.7
+  }
+ },
+ "ToolScout vector + rerank, 100 tools": {
+  "n": 45,
+  "right_tool_%": 91.1,
+  "no_call": 3,
+  "tokens_avg": 1079,
+  "model_rounds_avg": 2.4,
+  "ms": {
+   "n": 45,
+   "p50": 5677.7,
+   "p95": 8848.7,
+   "p99": 11868.7,
+   "max": 11868.7
+  }
+ },
+ "ToolScout vector, 1000 tools": {
+  "n": 100,
+  "right_tool_%": 72.0,
+  "no_call": 12,
+  "tokens_avg": 1205,
+  "model_rounds_avg": 2.5,
+  "ms": {
+   "n": 100,
+   "p50": 3704.7,
+   "p95": 9046.0,
+   "p99": 14390.6,
+   "max": 16733.6
+  }
+ },
+ "ToolScout vector + rerank, 1000 tools": {
+  "n": 100,
+  "right_tool_%": 75.0,
+  "no_call": 11,
+  "tokens_avg": 1166,
+  "model_rounds_avg": 2.4,
+  "ms": {
+   "n": 100,
+   "p50": 5037.9,
+   "p95": 10084.5,
+   "p99": 16771.3,
+   "max": 18393.5
+  }
+ }
+}

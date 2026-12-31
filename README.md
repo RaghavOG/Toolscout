@@ -25,8 +25,8 @@ def refund_order(order_id: str, caller: Caller) -> dict:
 lets you approve which functions agents may use, and gives the agent a search tool to find the right one when it
 needs it. Anything that changes data waits for a human, and your app's own login decides who may do what."
 
-Measured with `gpt-4o-mini` on real function descriptions ([details](https://github.com/RaghavOG/Toolscout/tree/main/benchmarks/)): at 100 tools, 84% fewer
-tokens per task than loading every tool (1,219 against 7,839), and the right tool picked 89% of the time against
+Measured with `gpt-4o-mini` on real function descriptions ([details](https://github.com/RaghavOG/Toolscout/tree/main/benchmarks/)): at 100 tools, 85% fewer
+tokens per task than loading every tool (1,215 against 7,841), and the right tool picked 91% of the time against
 76%. At 1,000 tools, with example requests on, the right tool is in the top 5 search results for 98.5% of plainly
 worded requests and 66% of vaguely worded ones ([search](https://raghavog.github.io/Toolscout/concepts/search/)).
 

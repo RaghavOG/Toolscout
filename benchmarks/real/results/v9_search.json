@@ -1,0 +1,50 @@
+{
+ "keywords, plain": {
+  "n": 200,
+  "top1": 63.0,
+  "top3": 84.0,
+  "top5": 88.5,
+  "top10": 93.0,
+  "mrr": 0.744
+ },
+ "keywords, hard": {
+  "n": 200,
+  "top1": 6.5,
+  "top3": 13.0,
+  "top5": 16.5,
+  "top10": 20.0,
+  "mrr": 0.108
+ },
+ "vectors, plain": {
+  "n": 200,
+  "top1": 77.5,
+  "top3": 91.5,
+  "top5": 94.5,
+  "top10": 98.0,
+  "mrr": 0.853
+ },
+ "vectors, hard": {
+  "n": 200,
+  "top1": 19.5,
+  "top3": 39.5,
+  "top5": 51.5,
+  "top10": 64.0,
+  "mrr": 0.329
+ },
+ "vectors + examples, plain": {
+  "n": 200,
+  "top1": 78.0,
+  "top3": 97.0,
+  "top5": 98.5,
+  "top10": 99.0,
+  "mrr": 0.873
+ },
+ "vectors + examples, hard": {
+  "n": 200,
+  "top1": 36.5,
+  "top3": 58.5,
+  "top5": 66.0,
+  "top10": 74.5,
+  "mrr": 0.491
+ }
+}

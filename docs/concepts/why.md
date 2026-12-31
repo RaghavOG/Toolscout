@@ -49,12 +49,12 @@ model turns per task.
 
 | 100 real functions, 45 plainly worded requests | All tools loaded | ToolScout |
 |---|---|---|
-| Right tool called | 75.6% | **88.9%** |
-| Tokens per task | 7,839 | **1,219** (−84%) |
-| Time per task (p50) | **1.5 s** | 5.1 s |
+| Right tool called | 75.6% | **91.1%** |
+| Tokens per task | 7,841 | **1,215** (−85%) |
+| Time per task (p50) | **1.6 s** | 3.9 s |
 
-At 1,000 tools there is nothing to compare with: loading them all is refused. ToolScout 0.2 calls the right tool
-for **79%** of plainly worded requests at that size, in 3.9 s.
+At 1,000 tools there is nothing to compare with: loading them all is refused. ToolScout 0.3.1 calls the right tool
+for **81%** of plainly worded requests at that size, in 3.9 s.
 
 !!! note "The honest trade-off"
     ToolScout is slower per task than loading a handful of tools, because the agent searches before calling. Below

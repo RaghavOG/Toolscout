@@ -23,7 +23,7 @@ Prompt tokens before the user says anything, as reported by the API:
 
 | Setup | Prompt tokens |
 |---|---|
-| ToolScout's four tools, any size | **156** |
+| ToolScout's four tools, any size | **189** |
 | All 100 tools loaded | 7,742 |
 | All 128 tools loaded | 10,235 |
 | 129 or more | refused by the API |
@@ -31,22 +31,20 @@ Prompt tokens before the user says anything, as reported by the API:
 
 ## A real agent
 
-`gpt-4o-mini` given each request with the tools, answering on its own.
+`gpt-4o-mini` given each request with the tools, answering on its own. Measured on 0.3.1.
 
 | Setup | Requests | Right tool called | Tokens per task | Time p50 |
 |---|---|---|---|---|
-| All tools loaded, 100 tools | 45 plain | 75.6% | 7,839 | 1.5 s |
-| ToolScout, 100 tools | 45 plain | **88.9%** | **1,219** | 5.1 s |
-| ToolScout 0.1, 1,000 tools | 100 plain | 61% | 1,257 | 5.4 s |
-| **ToolScout 0.2, 1,000 tools** | 100 plain | **79%** | 1,092 | 3.9 s |
-| ToolScout 0.2, 1,000 tools | 100 vague | 26% | about 1,900 | 3.5 s |
+| All tools loaded, 100 tools | 45 plain | 75.6% | 7,841 | 1.6 s |
+| ToolScout, 100 tools | 45 plain | **91.1%** | **1,215** | 3.9 s |
+| **ToolScout, 1,000 tools** | 100 plain | **81%** | 1,124 | 3.9 s |
+| ToolScout, 1,000 tools | 100 vague | 28% | 1,797 | 4.2 s |
 
-From 0.1 to 0.2 the number of tasks the model answered in words instead of calling fell from 26 to 11 of 100.
-Three changes made that together (server instructions, parameters in search results, example requests); they were
-not measured separately. On vague requests the agent rewords the request before searching, then often picks a
-near-duplicate tool, so better search did not carry through.
+The 1,000-tool rows use example requests. On vague requests the agent rewords the request before searching, then
+often picks a near-duplicate tool, so better search does not carry through. Earlier versions scored 61% (0.1) and
+79% (0.2) on the plain set; 0.2 to 0.3.1 is within noise.
 
-Sources: [v4](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v4_real.md), [v8](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v8_vague.md).
+Sources: [v9](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v9_current.md), [v4](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v4_real.md).
 
 ## Search accuracy
 
@@ -60,6 +58,7 @@ Right tool in the top 5, 1,000 tools, 200 requests of each kind:
 | Vectors + reranking | 98% | 60% | ~1.5 s |
 | Vectors + examples + reranking | 99% | 68% | ~1.5 s |
 
+The first three rows were rerun on 0.3.1 and came out the same; the reranking rows are from 0.2.
 Writing example requests for 1,000 tools took 304 s, once. None of the 200 test requests had a near-copy among the
 examples. Sources: [v4](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v4_real.md), [v8](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v8_vague.md).
 

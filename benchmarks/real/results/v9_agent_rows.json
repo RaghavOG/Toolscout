@@ -1,0 +1,2357 @@
+{
+ "direct 100": [
+  {
+   "picked": "lib.email.quoprimime:body_check",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1584.2856999952346,
+   "answer": "lib.email.quoprimime:body_check"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 7798,
+   "rounds": 1,
+   "ms": 1391.3122999947518,
+   "answer": "lib.http.cookiejar:parse_ns_headers"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1323.3577999053523,
+   "answer": "lib.email.quoprimime:header_check"
+  },
+  {
+   "picked": "lib.logging:getLogger",
+   "tokens": 7801,
+   "rounds": 1,
+   "ms": 1182.6277000363916,
+   "answer": "lib.logging:getLogger"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 7796,
+   "rounds": 1,
+   "ms": 1308.454699930735,
+   "answer": "lib.posixpath:join"
+  },
+  {
+   "picked": null,
+   "tokens": 7949,
+   "rounds": 1,
+   "ms": 4149.91379994899,
+   "answer": "lib.shutil:move"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1249.2441999493167,
+   "answer": "lib.doctest:set_unittest_reportflags"
+  },
+  {
+   "picked": null,
+   "tokens": 7989,
+   "rounds": 1,
+   "ms": 4457.188699976541,
+   "answer": "lib.shutil:ignore_patterns"
+  },
+  {
+   "picked": null,
+   "tokens": 7920,
+   "rounds": 1,
+   "ms": 3546.4596999809146,
+   "answer": "lib.cgitb:lookup"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 7808,
+   "rounds": 1,
+   "ms": 1584.8975999979302,
+   "answer": "lib.shutil:copy2"
+  },
+  {
+   "picked": "lib.genericpath:isfile",
+   "tokens": 7798,
+   "rounds": 1,
+   "ms": 1320.2064000070095,
+   "answer": "lib.genericpath:islink"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 7800,
+   "rounds": 1,
+   "ms": 1584.800900076516,
+   "answer": "lib.locale:getdefaultlocale"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 7807,
+   "rounds": 1,
+   "ms": 1672.213300014846,
+   "answer": "lib.email.utils:format_datetime"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 7799,
+   "rounds": 1,
+   "ms": 2044.3126000463963,
+   "answer": "lib.ipaddress:ip_address"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1281.9117000326514,
+   "answer": "lib.base64:urlsafe_b64decode"
+  },
+  {
+   "picked": null,
+   "tokens": 7910,
+   "rounds": 1,
+   "ms": 3095.2446000883356,
+   "answer": "lib.mailcap:findmatch"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 7801,
+   "rounds": 1,
+   "ms": 3153.2071999972686,
+   "answer": "lib.imghdr:test_tiff"
+  },
+  {
+   "picked": null,
+   "tokens": 7928,
+   "rounds": 1,
+   "ms": 3022.5553999189287,
+   "answer": "lib.tarfile:copyfileobj"
+  },
+  {
+   "picked": "lib.tty:cfmakecbreak",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1506.5557999769226,
+   "answer": "lib.tty:cfmakecbreak"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 7797,
+   "rounds": 1,
+   "ms": 1222.0082000130787,
+   "answer": "lib.multiprocessing.connection:address_type"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 7799,
+   "rounds": 1,
+   "ms": 1232.245899969712,
+   "answer": "lib.typing:Self"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 7794,
+   "rounds": 1,
+   "ms": 1195.836800034158,
+   "answer": "lib.enum:global_str"
+  },
+  {
+   "picked": "lib.typing:NotRequired",
+   "tokens": 7801,
+   "rounds": 1,
+   "ms": 1329.3082000454888,
+   "answer": "lib.typing:NotRequired"
+  },
+  {
+   "picked": null,
+   "tokens": 8137,
+   "rounds": 1,
+   "ms": 6434.665199951269,
+   "answer": "lib.timeit:main"
+  },
+  {
+   "picked": null,
+   "tokens": 7916,
+   "rounds": 1,
+   "ms": 3206.2889999942854,
+   "answer": "lib.inspect:isfunction"
+  },
+  {
+   "picked": "lib.functools:reduce",
+   "tokens": 7825,
+   "rounds": 1,
+   "ms": 1639.7949999663979,
+   "answer": "lib.functools:reduce"
+  },
+  {
+   "picked": "lib.logging:setLogRecordFactory",
+   "tokens": 7800,
+   "rounds": 1,
+   "ms": 1244.0426999237388,
+   "answer": "lib.logging:setLogRecordFactory"
+  },
+  {
+   "picked": "lib.dis:show_code",
+   "tokens": 7839,
+   "rounds": 1,
+   "ms": 2369.941300014034,
+   "answer": "lib.dis:show_code"
+  },
+  {
+   "picked": "lib.xml.dom.domreg:registerDOMImplementation",
+   "tokens": 7799,
+   "rounds": 1,
+   "ms": 1325.530600035563,
+   "answer": "lib.xml.dom.domreg:registerDOMImplementation"
+  },
+  {
+   "picked": "lib.email.utils:localtime",
+   "tokens": 7795,
+   "rounds": 1,
+   "ms": 1739.4425000529736,
+   "answer": "lib.email.utils:localtime"
+  },
+  {
+   "picked": "lib.crypt:mksalt",
+   "tokens": 7793,
+   "rounds": 1,
+   "ms": 1091.2650000536814,
+   "answer": "lib.crypt:mksalt"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_encode",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1812.9453000146896,
+   "answer": "lib.email.quoprimime:header_encode"
+  },
+  {
+   "picked": "lib.pydoc:writedocs",
+   "tokens": 7808,
+   "rounds": 1,
+   "ms": 1288.1939000217244,
+   "answer": "lib.pydoc:writedocs"
+  },
+  {
+   "picked": "lib.warnings:showwarning",
+   "tokens": 7809,
+   "rounds": 1,
+   "ms": 1629.522499977611,
+   "answer": "lib.warnings:showwarning"
+  },
+  {
+   "picked": "lib.shutil:make_archive",
+   "tokens": 7810,
+   "rounds": 1,
+   "ms": 1566.1881000269204,
+   "answer": "lib.shutil:make_archive"
+  },
+  {
+   "picked": "lib.http.server:nobody_uid",
+   "tokens": 7797,
+   "rounds": 1,
+   "ms": 1496.8080000253394,
+   "answer": "lib.http.server:nobody_uid"
+  },
+  {
+   "picked": "lib.locale:resetlocale",
+   "tokens": 7796,
+   "rounds": 1,
+   "ms": 1482.0961999939755,
+   "answer": "lib.locale:resetlocale"
+  },
+  {
+   "picked": "lib.typing:no_type_check_decorator",
+   "tokens": 7802,
+   "rounds": 1,
+   "ms": 1415.0760000338778,
+   "answer": "lib.typing:no_type_check_decorator"
+  },
+  {
+   "picked": null,
+   "tokens": 7924,
+   "rounds": 1,
+   "ms": 3436.228300095536,
+   "answer": "lib.fileinput:input"
+  },
+  {
+   "picked": "lib.heapq:heapify",
+   "tokens": 7796,
+   "rounds": 1,
+   "ms": 1261.5835000760853,
+   "answer": "lib.heapq:heapify"
+  },
+  {
+   "picked": null,
+   "tokens": 8082,
+   "rounds": 1,
+   "ms": 5900.106200017035,
+   "answer": "lib.hashlib:file_digest"
+  },
+  {
+   "picked": null,
+   "tokens": 7993,
+   "rounds": 1,
+   "ms": 3712.1989000588655,
+   "answer": "lib.calendar:timegm"
+  },
+  {
+   "picked": "lib.ctypes.macholib.dyld:dyld_find",
+   "tokens": 7804,
+   "rounds": 1,
+   "ms": 1705.4883999517187,
+   "answer": "lib.ctypes.macholib.dyld:dyld_find"
+  },
+  {
+   "picked": "lib.stat:S_ISBLK",
+   "tokens": 7800,
+   "rounds": 1,
+   "ms": 2415.5231000622734,
+   "answer": "lib.stat:S_ISBLK"
+  },
+  {
+   "picked": "lib.encodings.punycode:insertion_unsort",
+   "tokens": 7800,
+   "rounds": 1,
+   "ms": 1470.714999944903,
+   "answer": "lib.encodings.punycode:insertion_unsort"
+  }
+ ],
+ "scout vector 100": [
+  {
+   "picked": null,
+   "tokens": 1646,
+   "rounds": 3,
+   "ms": 7076.704600010999,
+   "answer": "lib.email.quoprimime:body_check"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 734,
+   "rounds": 2,
+   "ms": 3591.599900042638,
+   "answer": "lib.http.cookiejar:parse_ns_headers"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 778,
+   "rounds": 2,
+   "ms": 3290.800799964927,
+   "answer": "lib.email.quoprimime:header_check"
+  },
+  {
+   "picked": null,
+   "tokens": 1644,
+   "rounds": 3,
+   "ms": 7220.832799910568,
+   "answer": "lib.logging:getLogger"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 739,
+   "rounds": 2,
+   "ms": 3870.188600034453,
+   "answer": "lib.posixpath:join"
+  },
+  {
+   "picked": "lib.shutil:move",
+   "tokens": 816,
+   "rounds": 2,
+   "ms": 3146.4911999646574,
+   "answer": "lib.shutil:move"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 1366,
+   "rounds": 3,
+   "ms": 4759.201799985021,
+   "answer": "lib.doctest:set_unittest_reportflags"
+  },
+  {
+   "picked": null,
+   "tokens": 5937,
+   "rounds": 7,
+   "ms": 13310.73979998473,
+   "answer": "lib.shutil:ignore_patterns"
+  },
+  {
+   "picked": "lib.cgitb:lookup",
+   "tokens": 1401,
+   "rounds": 3,
+   "ms": 5281.81869990658,
+   "answer": "lib.cgitb:lookup"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 816,
+   "rounds": 2,
+   "ms": 3482.295099995099,
+   "answer": "lib.shutil:copy2"
+  },
+  {
+   "picked": "lib.genericpath:islink",
+   "tokens": 747,
+   "rounds": 2,
+   "ms": 3515.566600020975,
+   "answer": "lib.genericpath:islink"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 765,
+   "rounds": 2,
+   "ms": 3030.4608999285847,
+   "answer": "lib.locale:getdefaultlocale"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 781,
+   "rounds": 2,
+   "ms": 3330.941600026563,
+   "answer": "lib.email.utils:format_datetime"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 1444,
+   "rounds": 3,
+   "ms": 4963.396599981934,
+   "answer": "lib.ipaddress:ip_address"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 751,
+   "rounds": 2,
+   "ms": 3584.8983000032604,
+   "answer": "lib.base64:urlsafe_b64decode"
+  },
+  {
+   "picked": "lib.mailcap:findmatch",
+   "tokens": 1493,
+   "rounds": 3,
+   "ms": 5230.672599980608,
+   "answer": "lib.mailcap:findmatch"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 737,
+   "rounds": 2,
+   "ms": 3152.751600020565,
+   "answer": "lib.imghdr:test_tiff"
+  },
+  {
+   "picked": "lib.tarfile:copyfileobj",
+   "tokens": 1523,
+   "rounds": 3,
+   "ms": 6766.525599989109,
+   "answer": "lib.tarfile:copyfileobj"
+  },
+  {
+   "picked": "lib.tty:cfmakecbreak",
+   "tokens": 765,
+   "rounds": 2,
+   "ms": 3299.317999975756,
+   "answer": "lib.tty:cfmakecbreak"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 706,
+   "rounds": 2,
+   "ms": 3436.6553000872955,
+   "answer": "lib.multiprocessing.connection:address_type"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 1422,
+   "rounds": 3,
+   "ms": 7133.210300002247,
+   "answer": "lib.typing:Self"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 756,
+   "rounds": 2,
+   "ms": 3554.592600092292,
+   "answer": "lib.enum:global_str"
+  },
+  {
+   "picked": "lib.typing:NotRequired",
+   "tokens": 1362,
+   "rounds": 3,
+   "ms": 4665.221999981441,
+   "answer": "lib.typing:NotRequired"
+  },
+  {
+   "picked": "lib.traceback:print_exc",
+   "tokens": 4112,
+   "rounds": 5,
+   "ms": 10296.814800007269,
+   "answer": "lib.timeit:main"
+  },
+  {
+   "picked": "lib.inspect:isfunction",
+   "tokens": 727,
+   "rounds": 2,
+   "ms": 3405.1432999549434,
+   "answer": "lib.inspect:isfunction"
+  },
+  {
+   "picked": "lib.functools:reduce",
+   "tokens": 1499,
+   "rounds": 3,
+   "ms": 5334.6818999852985,
+   "answer": "lib.functools:reduce"
+  },
+  {
+   "picked": "lib.logging:setLogRecordFactory",
+   "tokens": 767,
+   "rounds": 2,
+   "ms": 3228.75359992031,
+   "answer": "lib.logging:setLogRecordFactory"
+  },
+  {
+   "picked": "lib.dis:show_code",
+   "tokens": 776,
+   "rounds": 2,
+   "ms": 3264.036100008525,
+   "answer": "lib.dis:show_code"
+  },
+  {
+   "picked": "lib.xml.dom.domreg:registerDOMImplementation",
+   "tokens": 761,
+   "rounds": 2,
+   "ms": 3593.1169000687078,
+   "answer": "lib.xml.dom.domreg:registerDOMImplementation"
+  },
+  {
+   "picked": "lib.email.utils:localtime",
+   "tokens": 769,
+   "rounds": 2,
+   "ms": 3504.7435000305995,
+   "answer": "lib.email.utils:localtime"
+  },
+  {
+   "picked": "lib.crypt:mksalt",
+   "tokens": 1295,
+   "rounds": 3,
+   "ms": 4925.147500005551,
+   "answer": "lib.crypt:mksalt"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_encode",
+   "tokens": 770,
+   "rounds": 2,
+   "ms": 3595.9173999726772,
+   "answer": "lib.email.quoprimime:header_encode"
+  },
+  {
+   "picked": "lib.pydoc:writedocs",
+   "tokens": 779,
+   "rounds": 2,
+   "ms": 4003.026799997315,
+   "answer": "lib.pydoc:writedocs"
+  },
+  {
+   "picked": "lib.warnings:showwarning",
+   "tokens": 1649,
+   "rounds": 3,
+   "ms": 5523.06330006104,
+   "answer": "lib.warnings:showwarning"
+  },
+  {
+   "picked": "lib.shutil:make_archive",
+   "tokens": 818,
+   "rounds": 2,
+   "ms": 3771.053700009361,
+   "answer": "lib.shutil:make_archive"
+  },
+  {
+   "picked": "lib.http.server:nobody_uid",
+   "tokens": 742,
+   "rounds": 2,
+   "ms": 3824.224599986337,
+   "answer": "lib.http.server:nobody_uid"
+  },
+  {
+   "picked": "lib.locale:resetlocale",
+   "tokens": 729,
+   "rounds": 2,
+   "ms": 3264.98689991422,
+   "answer": "lib.locale:resetlocale"
+  },
+  {
+   "picked": "lib.typing:no_type_check_decorator",
+   "tokens": 746,
+   "rounds": 2,
+   "ms": 3394.760499941185,
+   "answer": "lib.typing:no_type_check_decorator"
+  },
+  {
+   "picked": "lib.fileinput:input",
+   "tokens": 1524,
+   "rounds": 3,
+   "ms": 4604.128699982539,
+   "answer": "lib.fileinput:input"
+  },
+  {
+   "picked": "lib.heapq:heapify",
+   "tokens": 737,
+   "rounds": 2,
+   "ms": 4095.1474000466987,
+   "answer": "lib.heapq:heapify"
+  },
+  {
+   "picked": "lib.hashlib:file_digest",
+   "tokens": 1500,
+   "rounds": 3,
+   "ms": 5400.740800076164,
+   "answer": "lib.hashlib:file_digest"
+  },
+  {
+   "picked": "lib.calendar:timegm",
+   "tokens": 1356,
+   "rounds": 3,
+   "ms": 5094.966300064698,
+   "answer": "lib.calendar:timegm"
+  },
+  {
+   "picked": "lib.ctypes.macholib.dyld:dyld_find",
+   "tokens": 1433,
+   "rounds": 3,
+   "ms": 5908.630199963227,
+   "answer": "lib.ctypes.macholib.dyld:dyld_find"
+  },
+  {
+   "picked": "lib.stat:S_ISBLK",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 4138.464599964209,
+   "answer": "lib.stat:S_ISBLK"
+  },
+  {
+   "picked": "lib.encodings.punycode:insertion_unsort",
+   "tokens": 1331,
+   "rounds": 3,
+   "ms": 4502.859000000171,
+   "answer": "lib.encodings.punycode:insertion_unsort"
+  }
+ ],
+ "scout vector + rerank 100": [
+  {
+   "picked": null,
+   "tokens": 1670,
+   "rounds": 3,
+   "ms": 8287.884599994868,
+   "answer": "lib.email.quoprimime:body_check"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 749,
+   "rounds": 2,
+   "ms": 5168.116000015289,
+   "answer": "lib.http.cookiejar:parse_ns_headers"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 788,
+   "rounds": 2,
+   "ms": 4694.828300038353,
+   "answer": "lib.email.quoprimime:header_check"
+  },
+  {
+   "picked": null,
+   "tokens": 1603,
+   "rounds": 3,
+   "ms": 10560.540299979039,
+   "answer": "lib.logging:getLogger"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 758,
+   "rounds": 2,
+   "ms": 4919.159900047816,
+   "answer": "lib.posixpath:join"
+  },
+  {
+   "picked": "lib.shutil:move",
+   "tokens": 802,
+   "rounds": 2,
+   "ms": 4814.495100057684,
+   "answer": "lib.shutil:move"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 1366,
+   "rounds": 3,
+   "ms": 6223.911999957636,
+   "answer": "lib.doctest:set_unittest_reportflags"
+  },
+  {
+   "picked": "lib.shutil:ignore_patterns",
+   "tokens": 830,
+   "rounds": 2,
+   "ms": 4950.554399983957,
+   "answer": "lib.shutil:ignore_patterns"
+  },
+  {
+   "picked": "lib.cgitb:lookup",
+   "tokens": 1434,
+   "rounds": 3,
+   "ms": 8848.717399989255,
+   "answer": "lib.cgitb:lookup"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 1430,
+   "rounds": 3,
+   "ms": 6588.8325000414625,
+   "answer": "lib.shutil:copy2"
+  },
+  {
+   "picked": "lib.genericpath:islink",
+   "tokens": 1303,
+   "rounds": 3,
+   "ms": 6345.870999968611,
+   "answer": "lib.genericpath:islink"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 738,
+   "rounds": 2,
+   "ms": 5244.447999983095,
+   "answer": "lib.locale:getdefaultlocale"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 781,
+   "rounds": 2,
+   "ms": 5236.0275000100955,
+   "answer": "lib.email.utils:format_datetime"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 5984.679399989545,
+   "answer": "lib.ipaddress:ip_address"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 751,
+   "rounds": 2,
+   "ms": 5265.658100019209,
+   "answer": "lib.base64:urlsafe_b64decode"
+  },
+  {
+   "picked": "lib.mailcap:findmatch",
+   "tokens": 803,
+   "rounds": 2,
+   "ms": 5368.830799940042,
+   "answer": "lib.mailcap:findmatch"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 762,
+   "rounds": 2,
+   "ms": 5042.452200083062,
+   "answer": "lib.imghdr:test_tiff"
+  },
+  {
+   "picked": null,
+   "tokens": 2130,
+   "rounds": 3,
+   "ms": 11868.66859998554,
+   "answer": "lib.tarfile:copyfileobj"
+  },
+  {
+   "picked": "lib.tty:cfmakecbreak",
+   "tokens": 765,
+   "rounds": 2,
+   "ms": 4583.055900060572,
+   "answer": "lib.tty:cfmakecbreak"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 746,
+   "rounds": 2,
+   "ms": 4635.420000064187,
+   "answer": "lib.multiprocessing.connection:address_type"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 1422,
+   "rounds": 3,
+   "ms": 8199.446399929002,
+   "answer": "lib.typing:Self"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 756,
+   "rounds": 2,
+   "ms": 4603.107900009491,
+   "answer": "lib.enum:global_str"
+  },
+  {
+   "picked": "lib.typing:NotRequired",
+   "tokens": 1455,
+   "rounds": 3,
+   "ms": 7698.138400097378,
+   "answer": "lib.typing:NotRequired"
+  },
+  {
+   "picked": "lib.logging:critical",
+   "tokens": 1725,
+   "rounds": 3,
+   "ms": 8372.601600014605,
+   "answer": "lib.timeit:main"
+  },
+  {
+   "picked": "lib.inspect:isfunction",
+   "tokens": 1360,
+   "rounds": 3,
+   "ms": 5729.608600027859,
+   "answer": "lib.inspect:isfunction"
+  },
+  {
+   "picked": "lib.functools:reduce",
+   "tokens": 1499,
+   "rounds": 3,
+   "ms": 6819.7236999403685,
+   "answer": "lib.functools:reduce"
+  },
+  {
+   "picked": "lib.logging:setLogRecordFactory",
+   "tokens": 767,
+   "rounds": 2,
+   "ms": 4878.690000041388,
+   "answer": "lib.logging:setLogRecordFactory"
+  },
+  {
+   "picked": "lib.dis:show_code",
+   "tokens": 724,
+   "rounds": 2,
+   "ms": 5677.7157000033185,
+   "answer": "lib.dis:show_code"
+  },
+  {
+   "picked": "lib.xml.dom.domreg:registerDOMImplementation",
+   "tokens": 744,
+   "rounds": 2,
+   "ms": 5003.48389998544,
+   "answer": "lib.xml.dom.domreg:registerDOMImplementation"
+  },
+  {
+   "picked": "lib.email.utils:localtime",
+   "tokens": 769,
+   "rounds": 2,
+   "ms": 4723.852499970235,
+   "answer": "lib.email.utils:localtime"
+  },
+  {
+   "picked": "lib.crypt:mksalt",
+   "tokens": 1295,
+   "rounds": 3,
+   "ms": 5970.614599995315,
+   "answer": "lib.crypt:mksalt"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_encode",
+   "tokens": 1505,
+   "rounds": 3,
+   "ms": 6784.322599996813,
+   "answer": "lib.email.quoprimime:header_encode"
+  },
+  {
+   "picked": "lib.pydoc:writedocs",
+   "tokens": 770,
+   "rounds": 2,
+   "ms": 7330.863600014709,
+   "answer": "lib.pydoc:writedocs"
+  },
+  {
+   "picked": "lib.warnings:showwarning",
+   "tokens": 1460,
+   "rounds": 3,
+   "ms": 6968.4185000369325,
+   "answer": "lib.warnings:showwarning"
+  },
+  {
+   "picked": "lib.shutil:make_archive",
+   "tokens": 1652,
+   "rounds": 3,
+   "ms": 7021.297900006175,
+   "answer": "lib.shutil:make_archive"
+  },
+  {
+   "picked": "lib.http.server:nobody_uid",
+   "tokens": 775,
+   "rounds": 2,
+   "ms": 6709.943000110798,
+   "answer": "lib.http.server:nobody_uid"
+  },
+  {
+   "picked": "lib.locale:resetlocale",
+   "tokens": 726,
+   "rounds": 2,
+   "ms": 5055.326099973172,
+   "answer": "lib.locale:resetlocale"
+  },
+  {
+   "picked": "lib.typing:no_type_check_decorator",
+   "tokens": 763,
+   "rounds": 2,
+   "ms": 4776.119200047106,
+   "answer": "lib.typing:no_type_check_decorator"
+  },
+  {
+   "picked": "lib.fileinput:input",
+   "tokens": 1524,
+   "rounds": 3,
+   "ms": 6328.600400011055,
+   "answer": "lib.fileinput:input"
+  },
+  {
+   "picked": "lib.heapq:heapify",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 4463.650099933147,
+   "answer": "lib.heapq:heapify"
+  },
+  {
+   "picked": "lib.hashlib:file_digest",
+   "tokens": 1502,
+   "rounds": 3,
+   "ms": 5968.569500022568,
+   "answer": "lib.hashlib:file_digest"
+  },
+  {
+   "picked": "lib.calendar:timegm",
+   "tokens": 773,
+   "rounds": 2,
+   "ms": 5094.84620008152,
+   "answer": "lib.calendar:timegm"
+  },
+  {
+   "picked": "lib.ctypes.macholib.dyld:dyld_find",
+   "tokens": 813,
+   "rounds": 2,
+   "ms": 5041.014899965376,
+   "answer": "lib.ctypes.macholib.dyld:dyld_find"
+  },
+  {
+   "picked": "lib.stat:S_ISBLK",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 4969.463999965228,
+   "answer": "lib.stat:S_ISBLK"
+  },
+  {
+   "picked": "lib.encodings.punycode:insertion_unsort",
+   "tokens": 1331,
+   "rounds": 3,
+   "ms": 6298.478199983947,
+   "answer": "lib.encodings.punycode:insertion_unsort"
+  }
+ ],
+ "scout vector 1000": [
+  {
+   "picked": null,
+   "tokens": 9324,
+   "rounds": 8,
+   "ms": 16733.553300029598,
+   "answer": "lib.dataclasses:dataclass"
+  },
+  {
+   "picked": "lib.urllib.request:parse_keqv_list",
+   "tokens": 842,
+   "rounds": 2,
+   "ms": 3648.795099928975,
+   "answer": "lib.urllib.request:parse_keqv_list"
+  },
+  {
+   "picked": "lib.inspect:getfile",
+   "tokens": 766,
+   "rounds": 2,
+   "ms": 3513.2617000490427,
+   "answer": "lib.inspect:getsourcefile"
+  },
+  {
+   "picked": "lib.inspect:getdoc",
+   "tokens": 770,
+   "rounds": 2,
+   "ms": 3692.045700037852,
+   "answer": "lib.pydoc:getdoc"
+  },
+  {
+   "picked": "lib.shutil:register_unpack_format",
+   "tokens": 3557,
+   "rounds": 4,
+   "ms": 8875.893300049938,
+   "answer": "lib.shutil:register_unpack_format"
+  },
+  {
+   "picked": "lib.statistics:quantiles",
+   "tokens": 746,
+   "rounds": 2,
+   "ms": 3859.7256999928504,
+   "answer": "lib.statistics:quantiles"
+  },
+  {
+   "picked": "lib.email.utils:decode_params",
+   "tokens": 798,
+   "rounds": 2,
+   "ms": 3790.9144998993725,
+   "answer": "lib.email.utils:decode_params"
+  },
+  {
+   "picked": "lib.asyncio.events:set_event_loop",
+   "tokens": 741,
+   "rounds": 2,
+   "ms": 3488.1787000922486,
+   "answer": "lib.asyncio.events:set_event_loop"
+  },
+  {
+   "picked": null,
+   "tokens": 1609,
+   "rounds": 3,
+   "ms": 9045.955099980347,
+   "answer": "lib.inspect:currentframe"
+  },
+  {
+   "picked": "lib.asyncio.futures:wrap_future",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 3959.634100086987,
+   "answer": "lib.asyncio.futures:wrap_future"
+  },
+  {
+   "picked": "lib.inspect:iscoroutine",
+   "tokens": 723,
+   "rounds": 2,
+   "ms": 4273.678399971686,
+   "answer": "lib.asyncio.coroutines:iscoroutine"
+  },
+  {
+   "picked": "lib.quopri:needsquoting",
+   "tokens": 868,
+   "rounds": 2,
+   "ms": 5851.0393999749795,
+   "answer": "lib.email.quoprimime:body_check"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 732,
+   "rounds": 2,
+   "ms": 3563.868400058709,
+   "answer": "lib.http.cookiejar:parse_ns_headers"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_command_line",
+   "tokens": 731,
+   "rounds": 2,
+   "ms": 3552.88820003625,
+   "answer": "lib.multiprocessing.spawn:get_command_line"
+  },
+  {
+   "picked": "lib.cgi:print_environ",
+   "tokens": 1366,
+   "rounds": 3,
+   "ms": 5726.743499981239,
+   "answer": "lib.cgi:test"
+  },
+  {
+   "picked": "lib.pydoc:resolve",
+   "tokens": 748,
+   "rounds": 2,
+   "ms": 3967.31830004137,
+   "answer": "lib.pydoc:resolve"
+  },
+  {
+   "picked": "lib.pydoc:visiblename",
+   "tokens": 775,
+   "rounds": 2,
+   "ms": 3537.6461000414565,
+   "answer": "lib.pydoc:visiblename"
+  },
+  {
+   "picked": "lib.dis:dis",
+   "tokens": 1564,
+   "rounds": 3,
+   "ms": 5600.08070000913,
+   "answer": "lib.dis:disassemble"
+  },
+  {
+   "picked": "lib.tokenize:detect_encoding",
+   "tokens": 722,
+   "rounds": 2,
+   "ms": 3668.2841000147164,
+   "answer": "lib.tokenize:detect_encoding"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 3486.7915000068024,
+   "answer": "lib.email.quoprimime:header_check"
+  },
+  {
+   "picked": "lib.logging:getLogger",
+   "tokens": 1288,
+   "rounds": 3,
+   "ms": 4939.43680007942,
+   "answer": "lib.logging:getLogger"
+  },
+  {
+   "picked": null,
+   "tokens": 2204,
+   "rounds": 3,
+   "ms": 12941.759299952537,
+   "answer": "lib.os:execlpe"
+  },
+  {
+   "picked": "lib.pty:fork",
+   "tokens": 746,
+   "rounds": 2,
+   "ms": 3612.2930999845266,
+   "answer": "lib.pty:fork"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 719,
+   "rounds": 2,
+   "ms": 3570.163800031878,
+   "answer": "lib.posixpath:join"
+  },
+  {
+   "picked": "lib.shutil:move",
+   "tokens": 815,
+   "rounds": 2,
+   "ms": 3556.473799981177,
+   "answer": "lib.shutil:move"
+  },
+  {
+   "picked": null,
+   "tokens": 1481,
+   "rounds": 3,
+   "ms": 5458.290499984287,
+   "answer": "lib.http.cookiejar:eff_request_host"
+  },
+  {
+   "picked": "lib.statistics:median_high",
+   "tokens": 738,
+   "rounds": 2,
+   "ms": 3584.6866000210866,
+   "answer": "lib.statistics:median_high"
+  },
+  {
+   "picked": "lib.nturl2path:pathname2url",
+   "tokens": 745,
+   "rounds": 2,
+   "ms": 3594.6982000023127,
+   "answer": "lib.nturl2path:pathname2url"
+  },
+  {
+   "picked": "lib.posixpath:isjunction",
+   "tokens": 726,
+   "rounds": 2,
+   "ms": 3595.735299983062,
+   "answer": "lib.posixpath:isjunction"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 718,
+   "rounds": 2,
+   "ms": 4128.255199990235,
+   "answer": "lib.tty:setcbreak"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 722,
+   "rounds": 2,
+   "ms": 3476.9898999948055,
+   "answer": "lib.doctest:set_unittest_reportflags"
+  },
+  {
+   "picked": "lib.multiprocessing.managers:all_methods",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 3582.7010999200866,
+   "answer": "lib.multiprocessing.managers:all_methods"
+  },
+  {
+   "picked": "lib.html:unescape",
+   "tokens": 769,
+   "rounds": 2,
+   "ms": 3602.6398999383673,
+   "answer": "lib.xml.sax.saxutils:unescape"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 2418,
+   "rounds": 4,
+   "ms": 8187.8232000162825,
+   "answer": "lib.locale:getlocale"
+  },
+  {
+   "picked": "lib.pickletools:read_bytes4",
+   "tokens": 2185,
+   "rounds": 4,
+   "ms": 8032.834499957971,
+   "answer": "lib.pickletools:read_bytes1"
+  },
+  {
+   "picked": "lib.urllib.parse:unquote_to_bytes",
+   "tokens": 806,
+   "rounds": 2,
+   "ms": 4934.4996000872925,
+   "answer": "lib.urllib.parse:unquote_to_bytes"
+  },
+  {
+   "picked": "lib.xml.etree.ElementTree:SubElement",
+   "tokens": 812,
+   "rounds": 2,
+   "ms": 3411.8203000398353,
+   "answer": "lib.xml.etree.ElementTree:SubElement"
+  },
+  {
+   "picked": "lib.platform:machine",
+   "tokens": 701,
+   "rounds": 2,
+   "ms": 4256.242300034501,
+   "answer": "lib.platform:machine"
+  },
+  {
+   "picked": "lib.shutil:copytree",
+   "tokens": 1780,
+   "rounds": 3,
+   "ms": 5933.8089999509975,
+   "answer": "lib.shutil:ignore_patterns"
+  },
+  {
+   "picked": "lib.typing:get_overloads",
+   "tokens": 715,
+   "rounds": 2,
+   "ms": 3551.992099964991,
+   "answer": "lib.typing:get_overloads"
+  },
+  {
+   "picked": "lib.logging.config:dictConfig",
+   "tokens": 7892,
+   "rounds": 8,
+   "ms": 14390.553800039925,
+   "answer": "lib.cgitb:lookup"
+  },
+  {
+   "picked": "lib.inspect:isframe",
+   "tokens": 722,
+   "rounds": 2,
+   "ms": 3798.2743999455124,
+   "answer": "lib.inspect:isframe"
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 762,
+   "rounds": 2,
+   "ms": 3705.868099932559,
+   "answer": "lib.getpass:win_getpass"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 830,
+   "rounds": 2,
+   "ms": 5343.478800030425,
+   "answer": "lib.shutil:copy2"
+  },
+  {
+   "picked": "lib.genericpath:islink",
+   "tokens": 745,
+   "rounds": 2,
+   "ms": 3428.831800003536,
+   "answer": "lib.genericpath:islink"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 744,
+   "rounds": 2,
+   "ms": 3803.4981000237167,
+   "answer": "lib.locale:getdefaultlocale"
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 733,
+   "rounds": 2,
+   "ms": 3510.5595000786707,
+   "answer": "lib.pdb:set_trace"
+  },
+  {
+   "picked": null,
+   "tokens": 1674,
+   "rounds": 3,
+   "ms": 6802.2680000867695,
+   "answer": "lib.email.header:decode_header"
+  },
+  {
+   "picked": "lib.cgitb:enable",
+   "tokens": 1584,
+   "rounds": 3,
+   "ms": 5531.677799997851,
+   "answer": "lib.cgitb:enable"
+  },
+  {
+   "picked": null,
+   "tokens": 1494,
+   "rounds": 3,
+   "ms": 6781.627000076696,
+   "answer": "lib.heapq:nsmallest"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 781,
+   "rounds": 2,
+   "ms": 3566.5745000587776,
+   "answer": "lib.email.utils:format_datetime"
+  },
+  {
+   "picked": "lib.doctest:debug_script",
+   "tokens": 779,
+   "rounds": 2,
+   "ms": 3735.4411999695003,
+   "answer": "lib.doctest:debug_script"
+  },
+  {
+   "picked": null,
+   "tokens": 1983,
+   "rounds": 3,
+   "ms": 9340.166299953125,
+   "answer": "lib.asyncio.tasks:as_completed"
+  },
+  {
+   "picked": "lib.urllib.parse:urlsplit",
+   "tokens": 769,
+   "rounds": 2,
+   "ms": 3604.66080007609,
+   "answer": "lib.urllib.parse:urlparse"
+  },
+  {
+   "picked": "lib.http.cookiejar:iso2time",
+   "tokens": 1410,
+   "rounds": 3,
+   "ms": 6825.335300061852,
+   "answer": "lib.http.cookiejar:iso2time"
+  },
+  {
+   "picked": null,
+   "tokens": 1537,
+   "rounds": 3,
+   "ms": 6661.695199902169,
+   "answer": "lib.types:resolve_bases"
+  },
+  {
+   "picked": "lib.stat:S_ISCHR",
+   "tokens": 747,
+   "rounds": 2,
+   "ms": 3657.184000010602,
+   "answer": "lib.stat:S_ISCHR"
+  },
+  {
+   "picked": "lib.imghdr:test_webp",
+   "tokens": 2377,
+   "rounds": 4,
+   "ms": 6697.901000035927,
+   "answer": "lib.imghdr:test_webp"
+  },
+  {
+   "picked": null,
+   "tokens": 1728,
+   "rounds": 3,
+   "ms": 7392.900499980897,
+   "answer": "lib.inspect:getsourcelines"
+  },
+  {
+   "picked": "lib.logging:debug",
+   "tokens": 742,
+   "rounds": 2,
+   "ms": 3432.1288999635726,
+   "answer": "lib.logging:debug"
+  },
+  {
+   "picked": "lib.warnings:filterwarnings",
+   "tokens": 870,
+   "rounds": 2,
+   "ms": 3534.0309999883175,
+   "answer": "lib.warnings:filterwarnings"
+  },
+  {
+   "picked": "lib.inspect:getgeneratorstate",
+   "tokens": 694,
+   "rounds": 2,
+   "ms": 3896.439000032842,
+   "answer": "lib.inspect:getgeneratorstate"
+  },
+  {
+   "picked": "lib.asyncio.tasks:ensure_future",
+   "tokens": 744,
+   "rounds": 2,
+   "ms": 3752.4961000308394,
+   "answer": "lib.asyncio.tasks:ensure_future"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 745,
+   "rounds": 2,
+   "ms": 3593.846800038591,
+   "answer": "lib.ipaddress:ip_address"
+  },
+  {
+   "picked": "lib.dataclasses:replace",
+   "tokens": 927,
+   "rounds": 2,
+   "ms": 3516.8276999611408,
+   "answer": "lib.dataclasses:replace"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 744,
+   "rounds": 2,
+   "ms": 3459.0861999895424,
+   "answer": "lib.base64:urlsafe_b64decode"
+  },
+  {
+   "picked": "lib.base64:encode",
+   "tokens": 1300,
+   "rounds": 3,
+   "ms": 5197.426600032486,
+   "answer": "lib.base64:encode"
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 771,
+   "rounds": 2,
+   "ms": 3772.4271999904886,
+   "answer": "lib.mimetypes:guess_type"
+  },
+  {
+   "picked": "lib.email.utils:unquote",
+   "tokens": 790,
+   "rounds": 2,
+   "ms": 3280.0635000457987,
+   "answer": "lib.email.utils:unquote"
+  },
+  {
+   "picked": null,
+   "tokens": 1730,
+   "rounds": 3,
+   "ms": 8221.578700002283,
+   "answer": "lib.email:message_from_file"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_preparation_data",
+   "tokens": 743,
+   "rounds": 2,
+   "ms": 3426.0675999103114,
+   "answer": "lib.multiprocessing.spawn:get_preparation_data"
+  },
+  {
+   "picked": "lib.mailcap:findmatch",
+   "tokens": 786,
+   "rounds": 2,
+   "ms": 3703.4973999252543,
+   "answer": "lib.mailcap:findmatch"
+  },
+  {
+   "picked": "lib.logging.config:stopListening",
+   "tokens": 709,
+   "rounds": 2,
+   "ms": 3238.9843000564724,
+   "answer": "lib.logging.config:stopListening"
+  },
+  {
+   "picked": "lib.os:walk",
+   "tokens": 869,
+   "rounds": 2,
+   "ms": 3660.39620002266,
+   "answer": "lib.os:walk"
+  },
+  {
+   "picked": "lib.ast:walk",
+   "tokens": 779,
+   "rounds": 2,
+   "ms": 3290.4429000336677,
+   "answer": "lib.ast:walk"
+  },
+  {
+   "picked": "lib.multiprocessing.util:is_exiting",
+   "tokens": 699,
+   "rounds": 2,
+   "ms": 4134.514500037767,
+   "answer": "lib.multiprocessing.util:is_exiting"
+  },
+  {
+   "picked": "lib.stat:S_ISSOCK",
+   "tokens": 1366,
+   "rounds": 3,
+   "ms": 4682.135500013828,
+   "answer": "lib.stat:S_ISSOCK"
+  },
+  {
+   "picked": "lib.traceback:walk_stack",
+   "tokens": 1822,
+   "rounds": 3,
+   "ms": 5789.91379996296,
+   "answer": "lib.traceback:walk_stack"
+  },
+  {
+   "picked": "lib.pickletools:read_uint2",
+   "tokens": 1301,
+   "rounds": 3,
+   "ms": 5083.003300009295,
+   "answer": "lib.pickletools:read_uint2"
+  },
+  {
+   "picked": "lib.platform:release",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 3367.5506999716163,
+   "answer": "lib.platform:version"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 764,
+   "rounds": 2,
+   "ms": 3422.9018000187352,
+   "answer": "lib.imghdr:test_tiff"
+  },
+  {
+   "picked": "lib.getopt:getopt",
+   "tokens": 2048,
+   "rounds": 4,
+   "ms": 7244.409400038421,
+   "answer": "lib.getopt:getopt"
+  },
+  {
+   "picked": "lib.inspect:getabsfile",
+   "tokens": 753,
+   "rounds": 2,
+   "ms": 3651.955800014548,
+   "answer": "lib.inspect:getabsfile"
+  },
+  {
+   "picked": "lib.shutil:copyfileobj",
+   "tokens": 1457,
+   "rounds": 3,
+   "ms": 5272.132600075565,
+   "answer": "lib.tarfile:copyfileobj"
+  },
+  {
+   "picked": "lib.inspect:getlineno",
+   "tokens": 739,
+   "rounds": 2,
+   "ms": 3555.2309000631794,
+   "answer": "lib.inspect:getlineno"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 746,
+   "rounds": 2,
+   "ms": 3589.4279999192804,
+   "answer": "lib.locale:setlocale"
+  },
+  {
+   "picked": "lib.dis:pretty_flags",
+   "tokens": 747,
+   "rounds": 2,
+   "ms": 3382.3314000619575,
+   "answer": "lib.dis:pretty_flags"
+  },
+  {
+   "picked": "lib.unittest.case:addModuleCleanup",
+   "tokens": 1390,
+   "rounds": 3,
+   "ms": 5819.466899964027,
+   "answer": "lib.unittest.case:addModuleCleanup"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 732,
+   "rounds": 2,
+   "ms": 3503.1471999827772,
+   "answer": "lib.tty:cfmakecbreak"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 718,
+   "rounds": 2,
+   "ms": 3451.171899912879,
+   "answer": "lib.multiprocessing.connection:address_type"
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 783,
+   "rounds": 2,
+   "ms": 3512.8406001022086,
+   "answer": "lib.re:split"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 743,
+   "rounds": 2,
+   "ms": 3863.042199984193,
+   "answer": "lib.typing:Self"
+  },
+  {
+   "picked": "lib.tempfile:gettempprefixb",
+   "tokens": 1556,
+   "rounds": 3,
+   "ms": 6467.338200076483,
+   "answer": "lib.tempfile:gettempprefixb"
+  },
+  {
+   "picked": null,
+   "tokens": 1897,
+   "rounds": 3,
+   "ms": 9182.215900043957,
+   "answer": "lib.ipaddress:get_mixed_type_key"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 695,
+   "rounds": 2,
+   "ms": 3660.5528999352828,
+   "answer": "lib.enum:global_str"
+  },
+  {
+   "picked": "lib.urllib.request:urlopen",
+   "tokens": 791,
+   "rounds": 2,
+   "ms": 3480.1376999821514,
+   "answer": "lib.urllib.request:urlopen"
+  },
+  {
+   "picked": "lib.logging:error",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 3412.3012999771163,
+   "answer": "lib.logging:error"
+  },
+  {
+   "picked": null,
+   "tokens": 1826,
+   "rounds": 3,
+   "ms": 8371.413300046697,
+   "answer": "lib.typing:Never"
+  },
+  {
+   "picked": "lib.inspect:isabstract",
+   "tokens": 707,
+   "rounds": 2,
+   "ms": 3503.5595999797806,
+   "answer": "lib.inspect:isabstract"
+  },
+  {
+   "picked": "lib.inspect:getmodulename",
+   "tokens": 764,
+   "rounds": 2,
+   "ms": 3482.2507000062615,
+   "answer": "lib.inspect:getmodulename"
+  }
+ ],
+ "scout vector + rerank 1000": [
+  {
+   "picked": null,
+   "tokens": 9389,
+   "rounds": 8,
+   "ms": 18393.52180005517,
+   "answer": "lib.dataclasses:dataclass"
+  },
+  {
+   "picked": "lib.urllib.request:parse_keqv_list",
+   "tokens": 821,
+   "rounds": 2,
+   "ms": 4627.487899968401,
+   "answer": "lib.urllib.request:parse_keqv_list"
+  },
+  {
+   "picked": "lib.inspect:getfile",
+   "tokens": 738,
+   "rounds": 2,
+   "ms": 5174.413100001402,
+   "answer": "lib.inspect:getsourcefile"
+  },
+  {
+   "picked": "lib.pydoc:getdoc",
+   "tokens": 761,
+   "rounds": 2,
+   "ms": 4833.587300032377,
+   "answer": "lib.pydoc:getdoc"
+  },
+  {
+   "picked": null,
+   "tokens": 1946,
+   "rounds": 3,
+   "ms": 10084.486400010064,
+   "answer": "lib.shutil:register_unpack_format"
+  },
+  {
+   "picked": "lib.statistics:quantiles",
+   "tokens": 752,
+   "rounds": 2,
+   "ms": 5082.31990004424,
+   "answer": "lib.statistics:quantiles"
+  },
+  {
+   "picked": "lib.email.utils:decode_params",
+   "tokens": 795,
+   "rounds": 2,
+   "ms": 4482.007700018585,
+   "answer": "lib.email.utils:decode_params"
+  },
+  {
+   "picked": null,
+   "tokens": 1919,
+   "rounds": 3,
+   "ms": 9741.448099957779,
+   "answer": "lib.asyncio.events:set_event_loop"
+  },
+  {
+   "picked": "lib.inspect:currentframe",
+   "tokens": 829,
+   "rounds": 2,
+   "ms": 7068.365399958566,
+   "answer": "lib.inspect:currentframe"
+  },
+  {
+   "picked": "lib.asyncio.futures:wrap_future",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 4852.989100036211,
+   "answer": "lib.asyncio.futures:wrap_future"
+  },
+  {
+   "picked": "lib.asyncio.coroutines:iscoroutine",
+   "tokens": 722,
+   "rounds": 2,
+   "ms": 4512.30729999952,
+   "answer": "lib.asyncio.coroutines:iscoroutine"
+  },
+  {
+   "picked": null,
+   "tokens": 1882,
+   "rounds": 3,
+   "ms": 9039.404600043781,
+   "answer": "lib.email.quoprimime:body_check"
+  },
+  {
+   "picked": "lib.http.cookiejar:parse_ns_headers",
+   "tokens": 753,
+   "rounds": 2,
+   "ms": 4929.958199965768,
+   "answer": "lib.http.cookiejar:parse_ns_headers"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_command_line",
+   "tokens": 721,
+   "rounds": 2,
+   "ms": 4467.953099985607,
+   "answer": "lib.multiprocessing.spawn:get_command_line"
+  },
+  {
+   "picked": "lib.cgi:print_environ_usage",
+   "tokens": 1408,
+   "rounds": 3,
+   "ms": 7509.751399978995,
+   "answer": "lib.cgi:test"
+  },
+  {
+   "picked": "lib.pydoc:resolve",
+   "tokens": 767,
+   "rounds": 2,
+   "ms": 4779.1511999676,
+   "answer": "lib.pydoc:resolve"
+  },
+  {
+   "picked": "lib.pydoc:visiblename",
+   "tokens": 808,
+   "rounds": 2,
+   "ms": 5306.844800012186,
+   "answer": "lib.pydoc:visiblename"
+  },
+  {
+   "picked": null,
+   "tokens": 1721,
+   "rounds": 3,
+   "ms": 8454.644500045106,
+   "answer": "lib.dis:disassemble"
+  },
+  {
+   "picked": "lib.tokenize:detect_encoding",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 5112.747099949047,
+   "answer": "lib.tokenize:detect_encoding"
+  },
+  {
+   "picked": "lib.email.quoprimime:header_check",
+   "tokens": 784,
+   "rounds": 2,
+   "ms": 5290.6199001008645,
+   "answer": "lib.email.quoprimime:header_check"
+  },
+  {
+   "picked": "lib.logging:getLogger",
+   "tokens": 725,
+   "rounds": 2,
+   "ms": 4414.676099899225,
+   "answer": "lib.logging:getLogger"
+  },
+  {
+   "picked": "lib.subprocess:run",
+   "tokens": 1680,
+   "rounds": 3,
+   "ms": 7005.29389991425,
+   "answer": "lib.os:execlpe"
+  },
+  {
+   "picked": "lib.pty:fork",
+   "tokens": 1706,
+   "rounds": 3,
+   "ms": 8113.672900013626,
+   "answer": "lib.pty:fork"
+  },
+  {
+   "picked": "lib.posixpath:join",
+   "tokens": 734,
+   "rounds": 2,
+   "ms": 5019.318300066516,
+   "answer": "lib.posixpath:join"
+  },
+  {
+   "picked": "lib.shutil:move",
+   "tokens": 797,
+   "rounds": 2,
+   "ms": 4602.758200024255,
+   "answer": "lib.shutil:move"
+  },
+  {
+   "picked": null,
+   "tokens": 1459,
+   "rounds": 3,
+   "ms": 7473.058699979447,
+   "answer": "lib.http.cookiejar:eff_request_host"
+  },
+  {
+   "picked": null,
+   "tokens": 1405,
+   "rounds": 3,
+   "ms": 6682.279899949208,
+   "answer": "lib.statistics:median_high"
+  },
+  {
+   "picked": "lib.nturl2path:pathname2url",
+   "tokens": 743,
+   "rounds": 2,
+   "ms": 4919.434400042519,
+   "answer": "lib.nturl2path:pathname2url"
+  },
+  {
+   "picked": "lib.posixpath:isjunction",
+   "tokens": 720,
+   "rounds": 2,
+   "ms": 5638.660099939443,
+   "answer": "lib.posixpath:isjunction"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 718,
+   "rounds": 2,
+   "ms": 7036.899499944411,
+   "answer": "lib.tty:setcbreak"
+  },
+  {
+   "picked": "lib.doctest:set_unittest_reportflags",
+   "tokens": 777,
+   "rounds": 2,
+   "ms": 5807.879799976945,
+   "answer": "lib.doctest:set_unittest_reportflags"
+  },
+  {
+   "picked": null,
+   "tokens": 1999,
+   "rounds": 3,
+   "ms": 9574.822700000368,
+   "answer": "lib.multiprocessing.managers:all_methods"
+  },
+  {
+   "picked": "lib.html:unescape",
+   "tokens": 1424,
+   "rounds": 3,
+   "ms": 5924.087700084783,
+   "answer": "lib.xml.sax.saxutils:unescape"
+  },
+  {
+   "picked": "lib.locale:getlocale",
+   "tokens": 2326,
+   "rounds": 4,
+   "ms": 10038.64689997863,
+   "answer": "lib.locale:getlocale"
+  },
+  {
+   "picked": null,
+   "tokens": 7216,
+   "rounds": 8,
+   "ms": 16390.42920002248,
+   "answer": "lib.pickletools:read_bytes1"
+  },
+  {
+   "picked": "lib.urllib.parse:unquote_to_bytes",
+   "tokens": 825,
+   "rounds": 2,
+   "ms": 4380.51709998399,
+   "answer": "lib.urllib.parse:unquote_to_bytes"
+  },
+  {
+   "picked": "lib.xml.etree.ElementTree:SubElement",
+   "tokens": 776,
+   "rounds": 2,
+   "ms": 4648.728200001642,
+   "answer": "lib.xml.etree.ElementTree:SubElement"
+  },
+  {
+   "picked": "lib.platform:machine",
+   "tokens": 700,
+   "rounds": 2,
+   "ms": 5168.1738999905065,
+   "answer": "lib.platform:machine"
+  },
+  {
+   "picked": "lib.shutil:copytree",
+   "tokens": 1833,
+   "rounds": 3,
+   "ms": 7609.646400087513,
+   "answer": "lib.shutil:ignore_patterns"
+  },
+  {
+   "picked": "lib.typing:get_overloads",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 4855.21189996507,
+   "answer": "lib.typing:get_overloads"
+  },
+  {
+   "picked": "lib.cgitb:lookup",
+   "tokens": 4710,
+   "rounds": 6,
+   "ms": 16771.277399966493,
+   "answer": "lib.cgitb:lookup"
+  },
+  {
+   "picked": "lib.inspect:isframe",
+   "tokens": 726,
+   "rounds": 2,
+   "ms": 5037.131399963982,
+   "answer": "lib.inspect:isframe"
+  },
+  {
+   "picked": "lib.getpass:win_getpass",
+   "tokens": 762,
+   "rounds": 2,
+   "ms": 4757.800800027326,
+   "answer": "lib.getpass:win_getpass"
+  },
+  {
+   "picked": "lib.shutil:copy2",
+   "tokens": 865,
+   "rounds": 2,
+   "ms": 4699.106500018388,
+   "answer": "lib.shutil:copy2"
+  },
+  {
+   "picked": "lib.genericpath:islink",
+   "tokens": 723,
+   "rounds": 2,
+   "ms": 4783.531799912453,
+   "answer": "lib.genericpath:islink"
+  },
+  {
+   "picked": "lib.locale:getdefaultlocale",
+   "tokens": 726,
+   "rounds": 2,
+   "ms": 4411.80300002452,
+   "answer": "lib.locale:getdefaultlocale"
+  },
+  {
+   "picked": "lib.pdb:set_trace",
+   "tokens": 729,
+   "rounds": 2,
+   "ms": 4879.545100033283,
+   "answer": "lib.pdb:set_trace"
+  },
+  {
+   "picked": null,
+   "tokens": 2279,
+   "rounds": 3,
+   "ms": 10139.522599987686,
+   "answer": "lib.email.header:decode_header"
+  },
+  {
+   "picked": "lib.traceback:format_exc",
+   "tokens": 1588,
+   "rounds": 3,
+   "ms": 7419.511700049043,
+   "answer": "lib.cgitb:enable"
+  },
+  {
+   "picked": "lib.heapq:nsmallest",
+   "tokens": 1470,
+   "rounds": 3,
+   "ms": 7913.883499917574,
+   "answer": "lib.heapq:nsmallest"
+  },
+  {
+   "picked": "lib.email.utils:format_datetime",
+   "tokens": 784,
+   "rounds": 2,
+   "ms": 4988.881800090894,
+   "answer": "lib.email.utils:format_datetime"
+  },
+  {
+   "picked": "lib.doctest:debug_script",
+   "tokens": 779,
+   "rounds": 2,
+   "ms": 4708.513699937612,
+   "answer": "lib.doctest:debug_script"
+  },
+  {
+   "picked": null,
+   "tokens": 2027,
+   "rounds": 3,
+   "ms": 10865.517999976873,
+   "answer": "lib.asyncio.tasks:as_completed"
+  },
+  {
+   "picked": "lib.urllib.parse:urlsplit",
+   "tokens": 795,
+   "rounds": 2,
+   "ms": 4849.601000081748,
+   "answer": "lib.urllib.parse:urlparse"
+  },
+  {
+   "picked": "lib.http.cookiejar:iso2time",
+   "tokens": 752,
+   "rounds": 2,
+   "ms": 4646.803099894896,
+   "answer": "lib.http.cookiejar:iso2time"
+  },
+  {
+   "picked": "lib.types:resolve_bases",
+   "tokens": 719,
+   "rounds": 2,
+   "ms": 4842.166699934751,
+   "answer": "lib.types:resolve_bases"
+  },
+  {
+   "picked": "lib.stat:S_ISCHR",
+   "tokens": 717,
+   "rounds": 2,
+   "ms": 8518.588099977933,
+   "answer": "lib.stat:S_ISCHR"
+  },
+  {
+   "picked": "lib.imghdr:what",
+   "tokens": 1348,
+   "rounds": 3,
+   "ms": 6229.70400005579,
+   "answer": "lib.imghdr:test_webp"
+  },
+  {
+   "picked": "lib.inspect:getsourcelines",
+   "tokens": 1302,
+   "rounds": 3,
+   "ms": 7582.2735000401735,
+   "answer": "lib.inspect:getsourcelines"
+  },
+  {
+   "picked": "lib.logging:basicConfig",
+   "tokens": 783,
+   "rounds": 2,
+   "ms": 5128.1476999865845,
+   "answer": "lib.logging:debug"
+  },
+  {
+   "picked": "lib.warnings:filterwarnings",
+   "tokens": 873,
+   "rounds": 2,
+   "ms": 5038.681800011545,
+   "answer": "lib.warnings:filterwarnings"
+  },
+  {
+   "picked": "lib.inspect:getgeneratorstate",
+   "tokens": 699,
+   "rounds": 2,
+   "ms": 4392.850200063549,
+   "answer": "lib.inspect:getgeneratorstate"
+  },
+  {
+   "picked": "lib.asyncio.tasks:ensure_future",
+   "tokens": 758,
+   "rounds": 2,
+   "ms": 5257.5429999269545,
+   "answer": "lib.asyncio.tasks:ensure_future"
+  },
+  {
+   "picked": "lib.ipaddress:ip_address",
+   "tokens": 712,
+   "rounds": 2,
+   "ms": 4554.5147999655455,
+   "answer": "lib.ipaddress:ip_address"
+  },
+  {
+   "picked": "lib.dataclasses:replace",
+   "tokens": 854,
+   "rounds": 2,
+   "ms": 6518.181900028139,
+   "answer": "lib.dataclasses:replace"
+  },
+  {
+   "picked": "lib.base64:urlsafe_b64decode",
+   "tokens": 763,
+   "rounds": 2,
+   "ms": 5078.6884999834,
+   "answer": "lib.base64:urlsafe_b64decode"
+  },
+  {
+   "picked": "lib.base64:encode",
+   "tokens": 1318,
+   "rounds": 3,
+   "ms": 6463.229000102729,
+   "answer": "lib.base64:encode"
+  },
+  {
+   "picked": "lib.mimetypes:guess_type",
+   "tokens": 743,
+   "rounds": 2,
+   "ms": 4512.395499972627,
+   "answer": "lib.mimetypes:guess_type"
+  },
+  {
+   "picked": "lib.email.utils:unquote",
+   "tokens": 733,
+   "rounds": 2,
+   "ms": 6616.2934000603855,
+   "answer": "lib.email.utils:unquote"
+  },
+  {
+   "picked": "lib.email:message_from_file",
+   "tokens": 732,
+   "rounds": 2,
+   "ms": 4382.445499999449,
+   "answer": "lib.email:message_from_file"
+  },
+  {
+   "picked": "lib.multiprocessing.spawn:get_preparation_data",
+   "tokens": 761,
+   "rounds": 2,
+   "ms": 4745.667699957266,
+   "answer": "lib.multiprocessing.spawn:get_preparation_data"
+  },
+  {
+   "picked": "lib.mailcap:findmatch",
+   "tokens": 764,
+   "rounds": 2,
+   "ms": 5436.042100074701,
+   "answer": "lib.mailcap:findmatch"
+  },
+  {
+   "picked": "lib.logging.config:stopListening",
+   "tokens": 709,
+   "rounds": 2,
+   "ms": 4751.909599988721,
+   "answer": "lib.logging.config:stopListening"
+  },
+  {
+   "picked": "lib.os:walk",
+   "tokens": 1777,
+   "rounds": 3,
+   "ms": 5881.734800059348,
+   "answer": "lib.os:walk"
+  },
+  {
+   "picked": "lib.ast:walk",
+   "tokens": 773,
+   "rounds": 2,
+   "ms": 6113.681699964218,
+   "answer": "lib.ast:walk"
+  },
+  {
+   "picked": "lib.multiprocessing.util:is_exiting",
+   "tokens": 699,
+   "rounds": 2,
+   "ms": 4975.112000014633,
+   "answer": "lib.multiprocessing.util:is_exiting"
+  },
+  {
+   "picked": "lib.stat:S_ISSOCK",
+   "tokens": 765,
+   "rounds": 2,
+   "ms": 5201.397800003178,
+   "answer": "lib.stat:S_ISSOCK"
+  },
+  {
+   "picked": "lib.traceback:extract_stack",
+   "tokens": 760,
+   "rounds": 2,
+   "ms": 4982.40259999875,
+   "answer": "lib.traceback:walk_stack"
+  },
+  {
+   "picked": "lib.pickletools:read_uint2",
+   "tokens": 1291,
+   "rounds": 3,
+   "ms": 6887.584700016305,
+   "answer": "lib.pickletools:read_uint2"
+  },
+  {
+   "picked": "lib.platform:release",
+   "tokens": 732,
+   "rounds": 2,
+   "ms": 4963.723299908452,
+   "answer": "lib.platform:version"
+  },
+  {
+   "picked": "lib.imghdr:test_tiff",
+   "tokens": 783,
+   "rounds": 2,
+   "ms": 5151.967299985699,
+   "answer": "lib.imghdr:test_tiff"
+  },
+  {
+   "picked": "lib.getopt:getopt",
+   "tokens": 744,
+   "rounds": 2,
+   "ms": 4795.13510002289,
+   "answer": "lib.getopt:getopt"
+  },
+  {
+   "picked": "lib.inspect:getabsfile",
+   "tokens": 745,
+   "rounds": 2,
+   "ms": 4889.478800003417,
+   "answer": "lib.inspect:getabsfile"
+  },
+  {
+   "picked": "lib.shutil:copyfileobj",
+   "tokens": 828,
+   "rounds": 2,
+   "ms": 4723.375800065696,
+   "answer": "lib.tarfile:copyfileobj"
+  },
+  {
+   "picked": "lib.inspect:getlineno",
+   "tokens": 748,
+   "rounds": 2,
+   "ms": 4729.170999955386,
+   "answer": "lib.inspect:getlineno"
+  },
+  {
+   "picked": "lib.locale:setlocale",
+   "tokens": 1222,
+   "rounds": 3,
+   "ms": 7065.0971999857575,
+   "answer": "lib.locale:setlocale"
+  },
+  {
+   "picked": "lib.dis:pretty_flags",
+   "tokens": 762,
+   "rounds": 2,
+   "ms": 4572.114399983548,
+   "answer": "lib.dis:pretty_flags"
+  },
+  {
+   "picked": "lib.unittest.case:addModuleCleanup",
+   "tokens": 704,
+   "rounds": 2,
+   "ms": 4780.1187000004575,
+   "answer": "lib.unittest.case:addModuleCleanup"
+  },
+  {
+   "picked": "lib.tty:setcbreak",
+   "tokens": 732,
+   "rounds": 2,
+   "ms": 4581.932400004007,
+   "answer": "lib.tty:cfmakecbreak"
+  },
+  {
+   "picked": "lib.multiprocessing.connection:address_type",
+   "tokens": 728,
+   "rounds": 2,
+   "ms": 4700.289999949746,
+   "answer": "lib.multiprocessing.connection:address_type"
+  },
+  {
+   "picked": "lib.re:split",
+   "tokens": 813,
+   "rounds": 2,
+   "ms": 4794.947399990633,
+   "answer": "lib.re:split"
+  },
+  {
+   "picked": "lib.typing:Self",
+   "tokens": 742,
+   "rounds": 2,
+   "ms": 4925.147100002505,
+   "answer": "lib.typing:Self"
+  },
+  {
+   "picked": "lib.tempfile:gettempprefixb",
+   "tokens": 780,
+   "rounds": 2,
+   "ms": 5047.020000056364,
+   "answer": "lib.tempfile:gettempprefixb"
+  },
+  {
+   "picked": "lib.ipaddress:get_mixed_type_key",
+   "tokens": 734,
+   "rounds": 2,
+   "ms": 4781.856899964623,
+   "answer": "lib.ipaddress:get_mixed_type_key"
+  },
+  {
+   "picked": "lib.enum:global_str",
+   "tokens": 695,
+   "rounds": 2,
+   "ms": 4308.083300013095,
+   "answer": "lib.enum:global_str"
+  },
+  {
+   "picked": "lib.urllib.request:urlopen",
+   "tokens": 809,
+   "rounds": 2,
+   "ms": 4675.342399976216,
+   "answer": "lib.urllib.request:urlopen"
+  },
+  {
+   "picked": "lib.logging:basicConfig",
+   "tokens": 1608,
+   "rounds": 3,
+   "ms": 6675.066000083461,
+   "answer": "lib.logging:error"
+  },
+  {
+   "picked": "lib.typing:Never",
+   "tokens": 823,
+   "rounds": 2,
+   "ms": 6624.57019998692,
+   "answer": "lib.typing:Never"
+  },
+  {
+   "picked": "lib.inspect:isabstract",
+   "tokens": 707,
+   "rounds": 2,
+   "ms": 4768.477700068615,
+   "answer": "lib.inspect:isabstract"
+  },
+  {
+   "picked": "lib.inspect:getmodulename",
+   "tokens": 740,
+   "rounds": 2,
+   "ms": 4672.189799952321,
+   "answer": "lib.inspect:getmodulename"
+  }
+ ]
+}
