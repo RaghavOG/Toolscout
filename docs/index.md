@@ -7,7 +7,7 @@ hide:
 
 <div class="ts-hero" markdown>
 
-<span class="ts-badge">v0.3.1 · Python 3.12+ · MIT</span>
+<span class="ts-badge">v0.3.2 · Python 3.12+ · MIT</span>
 
 # Give agents every tool.<br>Show them only the right one.
 

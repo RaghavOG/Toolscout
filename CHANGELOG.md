@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.2
+
+The package page only; the code is the same as 0.3.1.
+
+- Installation instructions now say `pip install toolscout`, with links to the package, documentation and source.
+- More keywords and classifiers, so the package is easier to find.
+
 ## 0.3.1
 
 ### Fixed: security
