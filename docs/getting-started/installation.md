@@ -3,30 +3,25 @@
 ToolScout needs **Python 3.12 or newer**. Install it into the **same virtual environment as your project**, so
 your tools can import your project's own libraries.
 
-!!! note "Not on PyPI yet"
-    Until the first PyPI release, install from a copy of the repository (a folder on your machine) or from Git.
+ToolScout is on [PyPI](https://pypi.org/project/toolscout/).
 
 ## Install
 
-=== "Windows (PowerShell)"
+```bash
+pip install toolscout
+```
 
-    ```powershell
-    cd C:\path\to\your\project
-    .\.venv\Scripts\python.exe -m pip install -e "C:\path\to\toolscout[fast]"
-    ```
+With faster vector search:
 
-=== "macOS / Linux"
+```bash
+pip install "toolscout[fast]"
+```
 
-    ```bash
-    cd /path/to/your/project
-    .venv/bin/python -m pip install -e "/path/to/toolscout[fast]"
-    ```
+To work on ToolScout itself, install your copy of the repository:
 
-=== "From Git"
-
-    ```bash
-    python -m pip install "toolscout[fast] @ git+https://github.com/RaghavOG/Toolscout.git"
-    ```
+```bash
+pip install -e "/path/to/toolscout[dev]"
+```
 
 Check it works:
 

@@ -11,12 +11,19 @@ requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Raghav Singla" }]
-keywords = ["mcp", "agents", "llm", "tools", "ast"]
+keywords = [
+    "mcp", "model-context-protocol", "mcp-server", "ai-agents", "agents", "llm", "tools", "tool-calling",
+    "function-calling", "tool-search", "tool-retrieval", "human-in-the-loop", "guardrails", "static-analysis", "ast",
+    "fastmcp", "fastapi", "claude",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 dependencies = ["fastmcp>=3,<4", "pyjwt>=2.8", "starlette"]
 
@@ -27,6 +34,7 @@ dev = ["pytest", "pytest-xdist", "fastapi", "ruff", "numpy>=1.26"]
 docs = ["mkdocs-material>=9.6,<10"]
 
 [project.urls]
+PyPI = "https://pypi.org/project/toolscout/"
 Source = "https://github.com/RaghavOG/Toolscout"
 Issues = "https://github.com/RaghavOG/Toolscout/issues"
 Documentation = "https://raghavog.github.io/Toolscout/"

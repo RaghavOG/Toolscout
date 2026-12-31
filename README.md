@@ -1,5 +1,17 @@
 # ToolScout
 
+[![PyPI](https://img.shields.io/pypi/v/toolscout)](https://pypi.org/project/toolscout/)
+[![Python](https://img.shields.io/pypi/pyversions/toolscout)](https://pypi.org/project/toolscout/)
+[![CI](https://github.com/RaghavOG/Toolscout/actions/workflows/ci.yml/badge.svg)](https://github.com/RaghavOG/Toolscout/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](https://github.com/RaghavOG/Toolscout/blob/main/LICENSE)
+
+**[PyPI](https://pypi.org/project/toolscout/)** · **[Documentation](https://raghavog.github.io/Toolscout/)** ·
+**[Source](https://github.com/RaghavOG/Toolscout)** · **[Issues](https://github.com/RaghavOG/Toolscout/issues)**
+
+```powershell
+pip install toolscout
+```
+
 Turn approved Python functions into agent tools, found by search over one MCP server.
 
 An agent given hundreds of tools gets slower, costlier and more confused, and the OpenAI API refuses more than 128.
@@ -19,7 +31,7 @@ def refund_order(order_id: str, caller: Caller) -> dict:
     """Refund a paid order."""
 ```
 
-## How to explain it
+## In short
 
 "Agents break down when you hand them hundreds of tools. ToolScout reads your Python code without running it,
 lets you approve which functions agents may use, and gives the agent a search tool to find the right one when it
@@ -48,7 +60,7 @@ for you.
 
 If your computer blocks new `.exe` files, use `python -m toolscout.cli` instead of `toolscout`.
 
-> Not on PyPI yet. Until the first release: `pip install git+https://github.com/RaghavOG/Toolscout.git`
+Extras: `pip install "toolscout[fast]"` for faster vector search, `"toolscout[local]"` for embeddings on your own machine.
 
 ## Documentation
 
@@ -147,3 +159,9 @@ MIT. See [LICENSE](https://github.com/RaghavOG/Toolscout/blob/main/LICENSE).
 flows and data stores, with links to the source behind each.
 [UNKNOWNS.md](docs/wayrune/UNKNOWNS.md) lists what is not understood yet.
 <!-- wayrune:end -->
+
+## Keywords
+
+Model Context Protocol (MCP) server, AI agent tools, LLM tool calling, function calling, tool search, tool retrieval,
+too many tools, context window and token cost, human-in-the-loop approval, agent guardrails, static analysis (AST),
+FastAPI, FastMCP, Claude Code, Claude Desktop, Cursor, Python.

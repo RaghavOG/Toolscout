@@ -7,7 +7,7 @@ hide:
 
 <div class="ts-hero" markdown>
 
-<span class="ts-badge">v0.3.0 · Python 3.12+ · MIT</span>
+<span class="ts-badge">v0.3.1 · Python 3.12+ · MIT</span>
 
 # Give agents every tool.<br>Show them only the right one.
 
@@ -16,6 +16,9 @@ Your code is read, never run, until a person approves it.
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
 [How it works](concepts/architecture.md){ .md-button }
+[PyPI](https://pypi.org/project/toolscout/){ .md-button }
+
+`pip install toolscout`
 
 </div>
 
