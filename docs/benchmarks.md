@@ -55,10 +55,10 @@ Right tool in the top 5, 1,000 tools, 200 requests of each kind:
 | Keywords only | 88.5% | 16% | ~20 ms |
 | Vectors | 94.5% | 51.5% | ~310 ms |
 | **Vectors + example requests** | **98.5%** | **66%** | ~310 ms |
-| Vectors + reranking | 98% | 60% | ~1.5 s |
-| Vectors + examples + reranking | 99% | 68% | ~1.5 s |
+| Vectors + reranking | 98% | 61% | ~1.5 s |
+| Vectors + examples + reranking | 99.5% | 67.5% | ~1.5 s |
 
-The first three rows were rerun on 0.3.1 and came out the same; the reranking rows are from 0.2.
+All rows were rerun on 0.3.1; times are from earlier runs.
 Writing example requests for 1,000 tools took 304 s, once. None of the 200 test requests had a near-copy among the
 examples. Sources: [v4](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v4_real.md), [v8](https://github.com/RaghavOG/Toolscout/blob/main/benchmarks/results_v8_vague.md).
 

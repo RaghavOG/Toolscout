@@ -33,3 +33,5 @@ ToolScout's four tools: 189 prompt tokens at any size (156 in v4; the tool descr
 | Keywords | 88.5% | 16.5% |
 | Vectors | 94.5% | 51.5% |
 | Vectors + examples | 98.5% | 66% |
+| Vectors + rerank | 98% | 61% |
+| Vectors + examples + rerank | 99.5% | 67.5% |
