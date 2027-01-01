@@ -5,7 +5,7 @@
 | `toolscout.toml` | You, `toolscout init` | **Yes** | Settings |
 | `toolscout.tools.json` | `sync`, `allow`, `block`, review page | **Yes** | Every tool: file, function, description, parameter schema, effects, writes, roles, dangerous, examples, hashes, status |
 | `.toolscout/state.db` | The server, `approve`, `deny`, `token revoke` | No | Pending calls with arguments and results, the audit log, revocations |
-| `.toolscout/index.db` | Search | No | Tool and example vectors, keyword index |
+| `.toolscout/index.db` | Search | No | Tool and example vectors (the keyword index is kept in memory) |
 | `.toolscout/examples.json` | `sync`, `allow`, server start | No | Example requests written by a model, keyed by a hash of what they were written from |
 | `.env` | You | **Never** | Model API keys |
 

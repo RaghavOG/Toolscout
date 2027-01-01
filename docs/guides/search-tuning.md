@@ -4,7 +4,7 @@
 
 | Setting | Sends to a model | Cost per search | Good for |
 |---|---|---|---|
-| Nothing (keywords, BM25) | Nothing | Nothing, ~2 ms | Requests that use the tool's own words |
+| Nothing (keywords, BM25) | Nothing | Nothing, ~20 ms | Requests that use the tool's own words |
 | `embeddings = "openai"` or `"local"` | Tool texts once; each new request wording | One embedding (or none, locally) | Most uses |
 | + `examples = "openai"`, or `@tool(examples=[...])` | Each approved tool once, when approved | Nothing extra | **Requests worded the way people talk** |
 | + `rerank = "openai"` | The request and the top 20 tool names and first lines | One chat call, about +1 s | When accuracy matters more than speed |
@@ -28,7 +28,7 @@ tools.billing:get_payment  Look up one payment.
 ...
 ```
 
-This runs the same search `search_tools` does, as an unidentified caller.
+This runs the same ranking `search_tools` does, but without filtering by caller: it can list any approved tool.
 
 ## Example requests
 
@@ -76,7 +76,7 @@ count = 5
 | Vectors (new wording) | ~350–450 ms, mostly the embedding request |
 | + reranking | about +1 s |
 
-Example requests add no time per search. With many tools install `toolscout[fast]` (numpy). See
+Example requests add no time per search. With many tools install `toolscout[fast]` (numpy). See [benchmarks](../benchmarks.md).
 
 ## Caching
 

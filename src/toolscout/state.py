@@ -143,7 +143,10 @@ def purge(root: Path, days: int) -> tuple[int, int]:
 
 
 def revoke(root: Path, key: str) -> None:
-    _store(root).revoke(key, time.time())
+    store = _store(root)
+    if not hasattr(store, "revoke"):
+        raise config.ToolError("storage.state needs revoke and revoked_at to revoke tokens.")
+    store.revoke(key, time.time())
 
 
 def revoked_at(root: Path, key: str) -> float | None:

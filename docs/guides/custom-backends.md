@@ -71,8 +71,8 @@ def write_examples(tool_id: str, description: str) -> list[str]: ...       # req
 
 The agent's own model is chosen in your MCP client, not here.
 
-Functions are named as `"module:function"`, imported from the project folder. Each is checked once when the
-server starts.
+Functions are named as `"module:function"`, imported from the project folder. Login, middleware and limit functions are loaded when the
+server starts; the others when they are first needed.
 
 ## Your own search engine or vector database
 

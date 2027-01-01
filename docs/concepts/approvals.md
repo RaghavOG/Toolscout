@@ -42,7 +42,7 @@ The cost is speed: writes are asynchronous. The agent gets a `call_id`, tells th
 - A call runs **at most once**. Approving claims it atomically; a second approval finds nothing pending.
 - What runs is what was asked: the arguments are stored and shown; middleware sees only a copy.
 - What runs is what was approved: the tool's code is checked again at approval time.
-- Revoking a user cancels their pending calls.
+- A revoked user's pending calls do not run: they fail when someone approves them.
 - Every step is in the audit log: `requested`, `approved`, `started`, `succeeded` / `failed`, `denied`, `refused`.
 
 How to run approvals day to day: [approving calls](../guides/approving-calls.md).

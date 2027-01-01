@@ -6,18 +6,19 @@ No independent security review has been done. Before other people use your serve
 ## What ToolScout does
 - A function is callable only after you approve it, and only while its code matches.
 - Tools that change data wait for a person, on the command line or the review page. Each request runs at most once and expires after an hour.
-- Approval is not available through MCP. With `approver_must_differ`, nobody can approve their own call, and the
-  approver is recorded.
+- Approval is not available through MCP. With `approver_must_differ` (off by default), an approval is refused when
+  the approver's name matches the asker's user id. The name is recorded; it is typed, not proven.
 - **Dangerous tools** (detected deletes, processes, `eval`, or marked `dangerous=True`) are not offered over HTTP
-  unless you name them, and always wait for a person, even if listed as trusted.
+  unless you name them (this includes a server of your own using `register()`), and always wait for a person, even if listed as trusted.
 - The review page listens on 127.0.0.1 only, needs a secret that changes on every start, checks the Host header,
   runs no JavaScript, and approves a tool only if it is unchanged since the page was shown.
 - Arguments are checked against the function's type hints.
 - Tools run in a separate process with a time limit (30 seconds by default). The server token and signing
   secret variables are not passed to them.
 - The HTTP route checks every request with the [login you choose](docs/guides/authentication.md): your own function, API keys,
-  a gateway header, signed tokens, or one shared token. It refuses to start when that is not set up, and
-  `mode = "none"` only listens on this computer. Requests from unlisted browser origins are rejected.
+  a gateway header, signed tokens, or one shared token. It refuses to start when that is not set up. With
+  `mode = "none"`, `toolscout mcp` listens only on this computer; `mount()` cannot control where your app listens,
+  so it only logs a warning. Requests from unlisted browser origins are rejected.
 - A login function that fails refuses the request; its error goes to the server log, not to the caller.
 - The HTTP route [limits](docs/guides/limits.md) how often and how much each user can send, and how many of their tools
   run at once. A broken limit or check refuses rather than lets through.

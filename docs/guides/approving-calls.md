@@ -40,7 +40,7 @@ Rules:
 - A call can be approved **once**. Approving it again does nothing.
 - It **expires** after `[run] approval_expiry` seconds (default 3600) if nobody acts.
 - The tool is checked again when approved: if its code changed in the meantime, the call fails.
-- `toolscout token revoke --user asha` also cancels Asha's calls that are still waiting.
+- After `toolscout token revoke --user asha`, Asha's waiting calls stay listed but fail if someone approves them.
 - The agent sees the result with `get_call(call_id)`; only the caller who made the call can see it.
 
 ## Who may approve

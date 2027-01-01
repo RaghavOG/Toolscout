@@ -101,6 +101,7 @@ is a new process. The review page and `show` list what it changes. It does not m
     - What happens **inside installed libraries**. Only the name is judged, so `client.process(order)` looks harmless.
     - Anything decided **at run time**: a function that another function returns, a property that writes when read.
     - Calls through decorators or wrappers it cannot follow.
+    - **Reading files.** Opening or reading a file is not reported at all.
 
     For those, say so yourself with `@tool(writes=True)` or `@tool(dangerous=True)`. The review page shows the
     call tree so a person can judge.

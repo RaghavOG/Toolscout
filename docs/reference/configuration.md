@@ -108,7 +108,7 @@ How tool code runs.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `exclude` | `[]` | Folder names or paths from the root, e.g. `["migrations", "app/legacy"]`. Always skipped: `.venv`, `venv`, `.git`, `__pycache__`, `node_modules`, `.toolscout`, `tests`, `build`, `dist` |
+| `exclude` | `[]` | Folder names or paths from the root, e.g. `["migrations", "app/legacy"]`. Always skipped: `.venv`, `venv`, `.git`, `__pycache__`, `node_modules`, `.toolscout`, `site-packages`, `.tox`, `.nox`, `tests`, `build`, `dist` |
 
 ## `[storage]`
 
@@ -165,7 +165,7 @@ Applied on the HTTP route. See [limits](../guides/limits.md).
 | `TOOLSCOUT_TOKEN` | The shared token (`[server] token_env`) |
 | `TOOLSCOUT_SECRET` | The signing secret (`[auth] secret_env`) |
 | `OPENAI_API_KEY` | Embeddings, rerank and examples at OpenAI's own address |
-| `OPENBLAS_NUM_THREADS` | numpy threads; `toolscout mcp` sets 1 if unset |
+| `OPENBLAS_NUM_THREADS` | numpy threads; with vector search on, `toolscout mcp` loads numpy with 1 unless this or `OMP_NUM_THREADS` is set |
 
 Model API keys may also be put in a `.env` file in the project folder. The token and the signing secret must be
 real environment variables, set when the server starts. ToolScout never prints any of their values.

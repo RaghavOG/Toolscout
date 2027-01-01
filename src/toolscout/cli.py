@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("approve", "deny"):
         decision = commands.add_parser(name, help=f"{name} one waiting call")
         decision.add_argument("call_id")
-        decision.add_argument("--by", default="", help="who is deciding (required with approver_must_differ)")
+        decision.add_argument("--by", default="", help="who is deciding (needed to approve when approver_must_differ is on)")
     commands.add_parser("check", help="list what to fix before going to production")
     commands.add_parser("log", help="show recent activity")
     old = commands.add_parser("purge", help="delete old calls, their arguments and results, and old log entries")
@@ -223,6 +223,8 @@ def _token(root: Path, args) -> None:
         if config.load(root)["auth"]["mode"] != "signed":
             print('note: the server ignores it until [auth] mode = "signed" is set', file=sys.stderr)
     else:
+        if not (args.id or args.user):  # an unset shell variable would otherwise "revoke" nobody
+            raise config.ToolError("--id and --user must not be empty")
         auth.revoke(root, token_id=args.id or "", user=args.user or "")
         print(f"revoked: {'token ' + args.id if args.id else 'all current tokens of ' + args.user}")
 

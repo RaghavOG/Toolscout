@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- `toolscout token revoke` refuses an empty `--id` or `--user` instead of reporting success or crashing, and says so when a custom store cannot revoke.
+- Corrections across the documentation.
+
 ## 0.3.2
 
 The package page only; the code is the same as 0.3.1.

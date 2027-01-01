@@ -13,7 +13,7 @@ flowchart LR
     K -->|yes| V["Embed the request<br>(cached by wording)"]
     V --> C["Score each tool:<br>average of description match<br>and best example match"]
     C --> R{"Rerank on?"}
-    B --> T
+    B --> R
     R -->|no| T["Top N with<br>parameters"]
     R -->|yes| M["A model reorders<br>the top 20"] --> T
 ```

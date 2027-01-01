@@ -6,10 +6,10 @@ for people.
 ## `search_tools`
 
 ```python
-search_tools(query: str, limit: int = 5) -> list[dict]
+search_tools(query: str, limit: int = 0) -> list[dict]
 ```
 
-Finds approved tools this caller may use. `limit` is capped at `[search] max_limit` (20).
+Finds approved tools this caller may use. A `limit` of 0 means `[search] limit` (5); it is capped at `[search] max_limit` (20).
 
 ```json
 [
@@ -62,8 +62,8 @@ call_tool(tool_id: str, arguments: dict) -> dict
      "message": "A person must run: toolscout approve d2b71cd76c8d17d2"}
     ```
 
-The result is whatever the function returned, which must be JSON-serialisable and under
-`[run] max_result_chars`.
+The result is whatever the function returned, which must be under `[run] max_result_chars`. Besides JSON types, dates,
+`Decimal`, `UUID`, paths, enums, sets, dataclasses and Pydantic models are converted; anything else is refused.
 
 ## `get_call`
 

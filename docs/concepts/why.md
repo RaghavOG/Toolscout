@@ -8,7 +8,7 @@ the model's attention.
 
 | Tools loaded | Prompt tokens before the user says anything (`gpt-4o-mini`) |
 |---|---|
-| ToolScout's 4 tools, any number behind them | **156** |
+| ToolScout's 4 tools, any number behind them | **189** |
 | 100 tools | 7,742 |
 | 128 tools | 10,235 |
 | 129 tools | **refused by the API** |

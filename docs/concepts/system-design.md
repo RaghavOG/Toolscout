@@ -195,7 +195,7 @@ enforces the time limit and size limit, and removes ToolScout's own secrets from
 | Keywords (BM25 in SQLite) | Shared words, rare ones count more | 88.5% / 16% |
 | Vectors | Compare meaning, by cosine similarity | 94.5% / 51.5% |
 | + example requests | Each tool also stores ways people ask for it | **98.5% / 66%** |
-| + reranking | A model reorders the top 20 | 99% / 68% |
+| + reranking | A model reorders the top 20 | 99.5% / 67.5% |
 
 A tool's score is the average of its description's similarity and its best example's.
 

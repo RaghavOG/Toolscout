@@ -81,7 +81,7 @@ orders:refund_order  Refund a paid order.
 orders:list_orders  List order ids, optionally only those with one status.
 ```
 
-This is exactly what an agent gets from `search_tools`. Without an embedding model it uses keyword search; see
+This is the ranking an agent gets from `search_tools`, except that the command does not filter by caller. Without an embedding model it uses keyword search; see
 [better search](../guides/search-tuning.md) to turn on vectors.
 
 ## 5. Call it like an agent

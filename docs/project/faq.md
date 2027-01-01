@@ -10,7 +10,8 @@ With any MCP client, whatever model it uses. The model choice is the client's. T
 
 **Does it send my code anywhere?**
 No. Without `[embeddings]`, `[examples]` or `[rerank]` nothing leaves your machine. With them, approved tools' ids,
-descriptions and parameter names are sent to the model you chose; never function bodies.
+descriptions and parameter names are sent to the model you chose, along with example requests and what agents
+search for; never function bodies.
 
 **Why not just give the model all my tools?**
 Below about 20–30 tools, do that. Above, every request carries every definition, accuracy falls, and past 128 tools
@@ -35,5 +36,4 @@ Yes, with a shared [call store and limit counter](../guides/custom-backends.md).
 callers are identified. Only SQLite and in-memory counting are included.
 
 **Is it on PyPI?**
-Not yet. The package is built and tested on every push; the first release is waiting for its author. Until then see
-[installation](../getting-started/installation.md).
+Yes: `pip install toolscout`. See [installation](../getting-started/installation.md).

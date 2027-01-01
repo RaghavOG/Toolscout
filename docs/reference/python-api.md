@@ -113,7 +113,8 @@ register(mcp, root=".", prefix="", *, middleware=(), limits_for=None) -> None
 
 Adds the four tools to a [FastMCP](https://gofastmcp.com) server you already have. `prefix` is put in front of the
 four names to avoid clashes. Your server's own transport and auth apply; ToolScout cannot see who is calling, so
-tools needing a caller are closed and limits do not apply. Use `mount` for identity.
+tools needing a caller are closed and limits do not apply (`limits_for` has no effect here). Over HTTP, dangerous
+tools are not offered unless you name them. Use `mount` for identity and limits.
 
 ### `build`
 

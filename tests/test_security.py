@@ -123,3 +123,9 @@ def test_purge_deletes_old_history_and_nothing_that_can_still_run(project, capsy
     assert [row["call_id"] for row in state.history(root)] == [waiting]
     assert b"old-secret-note" not in (root / ".toolscout" / "state.db").read_bytes()
     assert main(["--root", str(root), "purge", "--days", "0"]) == 1
+
+
+@pytest.mark.parametrize("option", ["--id", "--user"])
+def test_revoking_with_an_empty_value_is_refused(project, capsys, option):
+    assert main(["--root", str(project), "token", "revoke", option, ""]) == 1
+    assert "must not be empty" in capsys.readouterr().err
