@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "toolscout"
-version = "0.3.2"
+version = "0.3.3"
 description = "Turn approved Python functions into agent tools, found by search over MCP."
 readme = "README.md"
 requires-python = ">=3.12"

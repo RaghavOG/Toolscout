@@ -71,7 +71,7 @@ extra_javascript:
 
 # The version shown on the landing page.
 extra:
-  version: 0.3.2
+  version: 0.3.3
 
 markdown_extensions:
   - abbr
